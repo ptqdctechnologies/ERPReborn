@@ -39,7 +39,7 @@
 
             let total = good + reject;
 
-            row.find('[id^="total_"]').text(total);
+            row.find('[id^="total_"]').text(Utils.formatCurrency(total));
 
             if (good && reject && total === system) {
                 row.find('[id^="status_"]')
@@ -86,8 +86,8 @@
         });
 
         // $('#counted_items').text(Utils.formatCurrency(countedItems));
-        $('#shortage_items').text(shortageCount);
-        $('#reject_units').text(totalReject);
+        $('#shortage_items').text(Utils.formatCurrency(shortageCount));
+        $('#reject_units').text(Utils.formatCurrency(totalReject));
     }
 
     function getStockOpnameDetail(warehouseRefID) {
