@@ -222,23 +222,21 @@ class BudgetService
     {
         $token = Session::get('SessionLogin');
 
+        $budgetID = $request->input('budget_id');
         $data = json_decode($request->input('data_store'), true);
 
-        $response = null;
-
-        foreach ($data as $item) {
-            $response = Helper_APICall::setCallAPIGateway(
-                Helper_Environment::getUserSessionID_System(),
-                $token,
-                'transaction.create.budgeting.setCombinedBudgetSectionDetail',
-                'latest',
-                [
-                    'entities' => $item['entities']
+        return Helper_APICall::setCallAPIGateway(
+            Helper_Environment::getUserSessionID_System(),
+            $token,
+            'transaction.mergeModify.budgeting.setCombinedBudgetSectionDetail',
+            'latest',
+            [
+                'recordID' => (int) $budgetID,
+                'entities' => [
+                    'itemList' => $data
                 ]
-            );
-        }
-
-        return $response;
+            ]
+        );
     }
 
     public function createModify($request): mixed
