@@ -47,8 +47,8 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                         [
                         'recordID' => 311000000000001,
                         'entities' => [
-                            'projectSectionItem_RefID' => 91000000000001,
-                            'workStructure_RefID' => 164000000000497,
+                            'projectSectionItem_RefID' => 143000000000305,
+                            'workStructure_RefID' => 302000000000006,
                             'planningStartDateTimeTZ' => '2026-12-20 00:00:00+07',
                             'planningFinishDateTimeTZ' => '2026-12-31 23:59:59+07',
                             'realizationStartDateTimeTZ' => NULL,

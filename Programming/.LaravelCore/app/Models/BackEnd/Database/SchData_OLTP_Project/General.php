@@ -639,7 +639,7 @@ namespace App\Models\Database\SchData_OLTP_Project
         |      ▪ (array)  varReturn                                                                                                |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
-        public function getReport_Form_Resume_UserRolePrivilegesMenuAccess(
+        public function getReport_Form_Resume_ProjectProgress(
             $varUserSession, int $varSysBranch_RefID,
             int $varSysID,
             string $varEffectiveTimeStampTZ = null)
@@ -676,5 +676,60 @@ namespace App\Models\Database\SchData_OLTP_Project
                     [];
                 }
             }
+
+
+        /*
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Method Name     : getReport_Form_Resume_ProjectSchedule                                                                |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-11-30                                                                                           |
+        | ▪ Creation Date   : 2026-11-30                                                                                           |
+        | ▪ Description     : Mendapatkan Laporan Resume - Jadwal Proyek                                                           |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Input Variable  :                                                                                                      |
+        |      ▪ (mixed)  varUserSession ► User Session                                                                            |
+        |      ▪ (int)    varSysBranch_RefID ► Branch ID                                                                           |
+        |      ▪ (int)    varSysID ► Record ID                                                                                     |
+        | ▪ Output Variable :                                                                                                      |
+        |      ▪ (array)  varReturn                                                                                                |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        */
+        public function getReport_Form_Resume_ProjectSchedule(
+            $varUserSession, int $varSysBranch_RefID,
+            int $varSysID)
+            {
+            try {
+                $varReturn =
+                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
+                        $varUserSession,
+                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                            $varUserSession,
+                            'SchData-OLTP-Project.Func_GetReport_Resume_ProjectSchedule',
+                            [
+                                [$varUserSession, 'bigint'],
+                                [$varSysBranch_RefID, 'bigint'],
+                                [$varSysID, 'bigint']
+                            ]
+                            )
+                        );
+
+                $varReturn['data'] = 
+                    \App\Helpers\ZhtHelper\General\Helper_Encode::getJSONDecode(
+                        $varUserSession,
+                        $varReturn['data'][0]['Func_GetReport_Resume_ProjectSchedule']
+                        );
+
+                return
+                     $varReturn;
+                }
+
+            catch (\Exception $ex) {
+                return
+                    [];
+                }
+            }
+
+
         }
     }
