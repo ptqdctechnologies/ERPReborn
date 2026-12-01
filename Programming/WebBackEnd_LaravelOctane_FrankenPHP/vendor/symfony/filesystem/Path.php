@@ -265,8 +265,12 @@ final class Path
         }
 
         if (null !== $extension) {
-            // remove extension and trailing dot
-            return rtrim(basename($path, $extension), '.');
+            $filename = basename($path);
+            if (str_starts_with($extension, '.') || str_ends_with($filename, '.'.$extension)) {
+                $filename = basename($filename, $extension);
+            }
+
+            return rtrim($filename, '.');
         }
 
         return pathinfo($path, \PATHINFO_FILENAME);
@@ -728,6 +732,10 @@ final class Path
      */
     public static function isBasePath(string $basePath, string $ofPath): bool
     {
+        if ('' === $basePath) {
+            trigger_deprecation('symfony/filesystem', '8.2', 'Passing an empty string as the base path to "%s()" is deprecated, pass "/" instead.', __METHOD__);
+        }
+
         $basePath = self::canonicalize($basePath);
         $ofPath = self::canonicalize($ofPath);
 
