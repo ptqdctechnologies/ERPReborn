@@ -68,7 +68,7 @@
                                             }
 
                                             // Hanya tampilkan menu yang diizinkan
-                                            if (!$entity['signAllowedAccess']) {
+                                            if ($entity['signAllowedAccess']) {
                                                 continue;
                                             }
 
@@ -146,7 +146,7 @@
                                                             }
 
                                                             // Hanya tampilkan menu yang diizinkan
-                                                            if (!$entity['signAllowedAccess']) {
+                                                            if ($entity['signAllowedAccess']) {
                                                                 continue;
                                                             }
 
