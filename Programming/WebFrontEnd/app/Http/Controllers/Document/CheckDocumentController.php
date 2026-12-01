@@ -392,20 +392,39 @@ class CheckDocumentController extends Controller
         switch ($DocumentTypeName) {
             case "Budget Form":
                 $varData = [
+                    'metadata' => [
+                        'HTTPStatusCode' => 200
+                    ],
                     'data' => [
                         'data' => [
-                            [
-                                'sys_ID' => 12345678,
-                                'sys_Text' => 'BDT/QDC/2025/000001',
-                                'combinedBudgetCode' => 'Q000196',
-                                'combinedBudgetSectionCode' => 'Q000062 ► 235'
+                            'header' => [
+                                'dataCount' => 1000,
+                                'pagination' => [
+                                    'pageSize' => 10,
+                                    'pageCount' => 80,
+                                    'pageShow' => 1
+                                ]
                             ],
-                            [
-                                'sys_ID' => 23456781,
-                                'sys_Text' => 'BDT/QDC/2025/000002',
-                                'combinedBudgetCode' => 'Q000196',
-                                'combinedBudgetSectionCode' => 'Q000062 ► 235'
-                            ],
+                            'content' => [
+                                'itemList' => [
+                                    [
+                                        'sys_ID' => 12345678,
+                                        'sys_Text' => 'BDT/QDC/2025/000001',
+                                        'additionalData' => [
+                                            'combinedBudgetCode' => 'Q000196',
+                                            'combinedBudgetSectionCode' => '235'
+                                        ]
+                                    ],
+                                    [
+                                        'sys_ID' => 23456781,
+                                        'sys_Text' => 'BDT/QDC/2025/000002',
+                                        'additionalData' => [
+                                            'combinedBudgetCode' => 'Q000196',
+                                            'combinedBudgetSectionCode' => '235'
+                                        ]
+                                    ],
+                                ]
+                            ]
                         ]
                     ]
                 ];
