@@ -747,9 +747,10 @@
     }
 
     function showBudgetSummary() {
-        let dataStore = [];
+        // let dataStore = [];
+        const groupedData = new Map();
         const targetTable = document.getElementById('budget_summary_table').getElementsByTagName('tbody')[0];
-
+        
         targetTable.innerHTML = '';
 
         for (let data of dataExcel) {
@@ -761,15 +762,22 @@
                 data.entities.qty &&
                 data.entities.price
             ) {
-                dataStore.push({
+                if (!groupedData.has(parseInt(data.entities.combinedBudgetSection_RefID))) {
+                    groupedData.set(parseInt(data.entities.combinedBudgetSection_RefID), {
+                        index: groupedData.size + 1,
+                        recordID: parseInt(data.entities.combinedBudgetSection_RefID),
+                        entities: {
+                            itemList: []
+                        }
+                    });
+                }
+
+                const itemList = groupedData.get(parseInt(data.entities.combinedBudgetSection_RefID)).entities.itemList;
+
+                itemList.push({
+                    index: itemList.length + 1,
+                    recordID: data.entities.product_RefID,
                     entities: {
-                        version: 1,
-                        combinedBudget_RefID: parseInt(budgetID.value),
-                        combinedBudgetSection_RefID: parseInt(data.entities.combinedBudgetSection_RefID),
-                        combinedBudgetSubSectionLevel1_RefID: null,
-                        combinedBudgetSubSectionLevel2_RefID: null,
-                        product_RefID: parseInt(data.entities.product_RefID),
-                        description: data.entities.productName,
                         quantity: Utils.parseFloatSafe(data.entities.qty),
                         quantityUnit_RefID: parseInt(data.entities.quantityUnit_RefID),
                         unitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
@@ -794,7 +802,9 @@
             }
         }
 
-        $('#data_store').val(JSON.stringify(dataStore));
+        const groupedDataResult = Array.from(groupedData.values());
+
+        $('#data_store').val(JSON.stringify(groupedDataResult));
     }
 
     function commentWorkflow() {
@@ -902,7 +912,7 @@
             error: function (jqXHR, textStatus, errorThrown) {
                 console.log(jqXHR.responseJSON);
 
-                // Utils.hideLoading();
+                Utils.hideLoading();
 
                 // if (jqXHR.status === 422) {
                 //     let errors = jqXHR.responseJSON.errors;

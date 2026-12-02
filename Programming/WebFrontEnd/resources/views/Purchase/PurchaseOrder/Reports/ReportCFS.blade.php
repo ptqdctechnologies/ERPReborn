@@ -230,12 +230,13 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr>
+                                                    <tr class="cfs-parent-row" data-group="group-1000" style="cursor:pointer; user-select:none;" title="Click to expand/collapse">
                                                         <th colspan="22" style="background-color: #F3F6FA;">
+                                                            <span class="cfs-chevron" style="margin-right:6px; display:inline-block; transition:transform 0.2s;">&#9660;</span>
                                                             1000 OVERHEADS
                                                         </th>
                                                     </tr>
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
                                                         <th>1001</th>
                                                         <th>Overhead</th>
                                                         <th>850,000,000.00</th>
@@ -259,7 +260,7 @@
                                                         <th>170,000,000.00</th>
                                                         <th>20.00%</th>
                                                     </tr>
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
                                                         <th>1002</th>
                                                         <th>Capex</th>
                                                         <th>11,056,882,563.86</th>
@@ -283,7 +284,7 @@
                                                         <th>2,921,321,201.14</th>
                                                         <th>23.49%</th>
                                                     </tr>
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
                                                         <th>1003</th>
                                                         <th>Overhead TE Indorama</th>
                                                         <th>420,000,000.00</th>
@@ -307,7 +308,7 @@
                                                         <th>80,080,000.00</th>
                                                         <th>17.60%</th>
                                                     </tr>
-                                                    <tr style="background-color: #FDF3C4;">
+                                                    <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #FDF3C4;">
                                                         <th></th>
                                                         <th style="border-bottom: 1px solid #dee2e6;">Total 1000</th>
                                                         <th>12,326,882,563.86</th>
@@ -331,15 +332,17 @@
                                                         <th>3,171,401,201.14</th>
                                                         <th>23.08%</th>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-1000">
                                                         <td colspan="22" style="border-bottom: 1px solid #dee2e6;"></td>
                                                     </tr>
 
-                                                    <tr>
-                                                        <th colspan="22" style="background-color: #F3F6FA;">2000 MATERIALS
+                                                    <tr class="cfs-parent-row" data-group="group-2000" style="cursor:pointer; user-select:none;" title="Click to expand/collapse">
+                                                        <th colspan="22" style="background-color: #F3F6FA;">
+                                                            <span class="cfs-chevron" style="margin-right:6px; display:inline-block; transition:transform 0.2s;">&#9660;</span>
+                                                            2000 MATERIALS
                                                         </th>
                                                     </tr>
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
                                                         <th>2001</th>
                                                         <th>Tower T1 – T7</th>
                                                         <th>2,437,654,000.00</th>
@@ -363,7 +366,7 @@
                                                         <th>572,848,690.00</th>
                                                         <th>23.50%</th>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Set of Double OPGW 70</td>
                                                         <td>188,500,000.00</td>
@@ -422,7 +425,7 @@
                                                             23.50% <!-- HERE -->
                                                         </td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Conductor ACSR/AS 450-A1/SA1A-54/7</td>
                                                         <td>304,200,000.00</td>
@@ -433,7 +436,7 @@
                                                         <td>304,200,000.00</td>
                                                         <td>288,990,000.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Tension set quadruple string</td>
                                                         <td>1,111,584,000.00</td>
@@ -444,7 +447,7 @@
                                                         <td>1,111,584,000.00</td>
                                                         <td>1,056,004,800.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Vee Suspension set double string</td>
                                                         <td>833,370,000.00</td>
@@ -456,7 +459,7 @@
                                                         <td>791,701,500.00</td>
                                                     </tr>
 
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
                                                         <th>2002</th>
                                                         <th>Tower T8 – T19</th>
                                                         <th>4,010,717,000.00</th>
@@ -480,7 +483,7 @@
                                                         <th>938,408,285.00</th>
                                                         <th>23.30%</th>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Set of Double OPGW 70</td>
                                                         <td>322,625,000.00</td>
@@ -539,7 +542,7 @@
                                                             23.30% <!-- HERE -->
                                                         </td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Conductor ACSR/AS 450-A1/SA1A-54/7</td>
                                                         <td>520,650,000.00</td>
@@ -550,7 +553,7 @@
                                                         <td>279,864,000.00</td>
                                                         <td>237,884,400.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Tension set quadruple string</td>
                                                         <td>1,667,376,000.00</td>
@@ -561,7 +564,7 @@
                                                         <td>1,067,120,640.00</td>
                                                         <td>907,052,544.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Vee Suspension set double string</td>
                                                         <td>1,500,066,000.00</td>
@@ -573,7 +576,7 @@
                                                         <td>867,038,148.00</td>
                                                     </tr>
 
-                                                    <tr style="background-color: #E6F0DC;">
+                                                    <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
                                                         <th>2003</th>
                                                         <th>Tower T20 – T31</th>
                                                         <th>4,039,142,000.00</th>
@@ -597,7 +600,7 @@
                                                         <th>949,198,370.00</th>
                                                         <th>23.50%</th>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Set of Double OPGW 70</td>
                                                         <td>333,500,000.00</td>
@@ -656,7 +659,7 @@
                                                             23.50% <!-- HERE -->
                                                         </td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Conductor ACSR/AS 450-A1/SA1A-54/7</td>
                                                         <td>538,200,000.00</td>
@@ -667,7 +670,7 @@
                                                         <td>53,820,000.00</td>
                                                         <td>37,674,000.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Tension set quadruple string</td>
                                                         <td>1,667,376,000.00</td>
@@ -678,7 +681,7 @@
                                                         <td>375,159,600.00</td>
                                                         <td>262,611,720.00</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td></td>
                                                         <td>Vee Suspension set double string</td>
                                                         <td>1,500,066,000.00</td>
@@ -690,7 +693,7 @@
                                                         <td>262,511,550.00</td>
                                                     </tr>
 
-                                                    <tr style="background-color: #FDF3C4;">
+                                                    <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #FDF3C4;">
                                                         <th></th>
                                                         <th style="border-bottom: 1px solid #dee2e6;">Total 2000</th>
                                                         <th>10,487,513,000.00</th>
@@ -714,7 +717,7 @@
                                                         <th>2,460,455,345.00</th>
                                                         <th>23.42%</th>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="cfs-child-row" data-parent="group-2000">
                                                         <td colspan="22" style="border-bottom: 1px solid #dee2e6;"></td>
                                                     </tr>
                                                 </tbody>
@@ -801,31 +804,31 @@
                         </table>
                     </div>
                     <!-- <div class="card-body">
-                                                                                        <div class="row">
-                                                                                            <div class="col text-right p-0" style="font-size: 0.77rem; color: #212529; font-weight: 600;">
-                                                                                                Total : <span id="budget_summary_total_table">0.00</span>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div> -->
+                        <div class="row">
+                            <div class="col text-right p-0" style="font-size: 0.77rem; color: #212529; font-weight: 600;">
+                                Total : <span id="budget_summary_total_table">0.00</span>
+                            </div>
+                        </div>
+                    </div> -->
                 </div>
                 <!-- <div class="modal-footer">
-                                                                                    <button type="button" id="cancel_summary" class="btn btn-default btn-sm" data-dismiss="modal"
-                                                                                        aria-label="close_sumamry" style="background-color:#e9ecef;border:1px solid #ced4da;">
-                                                                                        <img src="{{ asset('AdminLTE-master/dist/img/cancel.png') }}" width="13" alt="cancel-summary"
-                                                                                            title="Cancel Summary" /> No, cancel
-                                                                                    </button>
-                                                                                    <button type="button" id="submit_summary" class="btn btn-default btn-sm" data-dismiss="modal"
-                                                                                        onclick="commentWorkflow()"
-                                                                                        style="margin-right: 5px;background-color:#e9ecef;border:1px solid #ced4da;">
-                                                                                        <img src="{{ asset('AdminLTE-master/dist/img/save.png') }}" width="13" alt="submit-summary"
-                                                                                            title="Save Summary" />
-                                                                                        Yes, save it
-                                                                                    </button>
-                                                                                </div> -->
+                    <button type="button" id="cancel_summary" class="btn btn-default btn-sm" data-dismiss="modal"
+                        aria-label="close_sumamry" style="background-color:#e9ecef;border:1px solid #ced4da;">
+                        <img src="{{ asset('AdminLTE-master/dist/img/cancel.png') }}" width="13" alt="cancel-summary"
+                            title="Cancel Summary" /> No, cancel
+                    </button>
+                    <button type="button" id="submit_summary" class="btn btn-default btn-sm" data-dismiss="modal"
+                        onclick="commentWorkflow()"
+                        style="margin-right: 5px;background-color:#e9ecef;border:1px solid #ced4da;">
+                        <img src="{{ asset('AdminLTE-master/dist/img/save.png') }}" width="13" alt="submit-summary"
+                            title="Save Summary" />
+                        Yes, save it
+                    </button>
+                </div> -->
             </div>
         </div>
     </div>
-
+    
     @include('Partials.footer')
     @include('Purchase.PurchaseOrder.Functions.Footer.footerReportCFS')
 @endsection
