@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Helpers\ZhtHelper\System\FrontEnd\Helper_APICall;
 use App\Helpers\ZhtHelper\System\Helper_Environment;
+use Carbon\Carbon;
 
 class BudgetService
 {
@@ -245,6 +246,49 @@ class BudgetService
                 ]
             ]
         );
+    }
+
+    public function createTimeline($request): mixed
+    {
+        $token = Session::get('SessionLogin');
+
+        $data = $request->input('data_timeline');
+
+        $response = null;
+
+        foreach ($data as $item) {
+            $startDate = Carbon::createFromFormat(
+                'd/m/Y',
+                $item['startDate'],
+                'Asia/Jakarta'
+            )->format('Y-m-d 00:00:00+07');
+
+            $endDate = Carbon::createFromFormat(
+                'd/m/Y',
+                $item['endDate'],
+                'Asia/Jakarta'
+            )->format('Y-m-d 00:00:00+07');
+
+            $response = Helper_APICall::setCallAPIGateway(
+                Helper_Environment::getUserSessionID_System(),
+                $token,
+                'transaction.create.project.setProjectSchedule',
+                'latest',
+                [
+                    'entities' => [
+                        'projectSectionItem_RefID' => (int) $item['projectSectionItemRefID'],
+                        'workStructure_RefID' => (int) $item['workStructureRefID'],
+                        'planningStartDateTimeTZ' => $startDate,
+                        'planningFinishDateTimeTZ' => $endDate,
+                        'realizationStartDateTimeTZ' => null,
+                        'realizationFinishDateTimeTZ' => null,
+                        'remarks' => null
+                    ]
+                ]
+            );
+        }
+
+        return $response;
     }
 
     public function createModify($request): mixed

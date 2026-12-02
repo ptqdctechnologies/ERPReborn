@@ -487,29 +487,32 @@
             const findDate = findTimelineDateByCode(row.entities.workCode);
 
             let componentStartDate = `
-                <input type="text" class="form-control datetimepicker-input" name="dateStart" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
             `;
 
             let componentEndDate = `
-                <input type="text" class="form-control datetimepicker-input" name="dateEnd" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
             `;
 
             if (findDate) {
                 componentStartDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="dateStart" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
                 `;
 
                 componentEndDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="dateEnd" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
                 `;
             }
 
             $('#table_timeline tbody').append(`
                 <tr>
+                    <input type="hidden" id="projectSectionItemRefID${index}" name="data_timeline[${index}][projectSectionItemRefID]" class="form-control" value="${row.entities.combinedBudgetSection_RefID}" />
+                    <input type="hidden" id="workStructureRefID${index}" name="data_timeline[${index}][workStructureRefID]" class="form-control" value="${row.entities.work_RefID}" />
+                    
                     <td style="padding: 5px;">
-                        <input id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
+                        <input type="text" id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
                     </td><td style="padding: 5px;">
-                        <input id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
+                        <input type="text" id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
                     </td>
                     <td style="padding: 5px;">
                         <div class="input-group date" id="dateTimelineStart${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
