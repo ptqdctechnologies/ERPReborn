@@ -3471,6 +3471,7 @@ return array(
     'Illuminate\\Foundation\\Cloud\\Events' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/Events.php',
     'Illuminate\\Foundation\\Cloud\\ExceptionReporter' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/ExceptionReporter.php',
     'Illuminate\\Foundation\\Cloud\\FailedJobProvider' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/FailedJobProvider.php',
+    'Illuminate\\Foundation\\Cloud\\LineFormatter' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/LineFormatter.php',
     'Illuminate\\Foundation\\Cloud\\ManagedQueueNotFoundException' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/ManagedQueueNotFoundException.php',
     'Illuminate\\Foundation\\Cloud\\Queue' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/Queue.php',
     'Illuminate\\Foundation\\Cloud\\QueueConnector' => $vendorDir . '/laravel/framework/src/Illuminate/Foundation/Cloud/QueueConnector.php',
