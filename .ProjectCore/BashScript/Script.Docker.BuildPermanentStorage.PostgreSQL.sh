@@ -28,17 +28,17 @@ varDirectory="./../ERPReborn-PermanentStorage/BindMount/PostgreSQL/var/lib/postg
 
 if [ ! -d $varDirectory ]; then
    sudo mkdir -p $varDirectory;
-   sudo cp .ProjectCore/Configuration/Docker/PostgreSQL/ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz ./../ERPReborn-PermanentStorage/BindMount/PostgreSQL/var/lib/ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
-   cd ./../ERPReborn-PermanentStorage/BindMount/PostgreSQL/var/lib;
-   sudo tar xzvf ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
-   sudo rm -rf ./ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
-   cd -;
+#   sudo cp .ProjectCore/Configuration/Docker/PostgreSQL/ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz ./../ERPReborn-PermanentStorage/BindMount/PostgreSQL/var/lib/ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
+#   cd ./../ERPReborn-PermanentStorage/BindMount/PostgreSQL/var/lib;
+#   sudo tar xzvf ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
+#   sudo rm -rf ./ERPReborn-PermanentStorage_PostgreSQL_PostgreDB.tgz;
+#   cd -;
 fi
 
 #sudo chmod 700 $varDirectory/data;
-sudo chmod 700 $varDirectory/18/docker;
+sudo chmod 700 $varDirectory/19/docker;
 #sudo chown 999 $varDirectory/data;
-sudo chown 999 $varDirectory/18/docker;
+sudo chown 999 $varDirectory/19/docker;
 
 #------[ MySQL ]------
 
