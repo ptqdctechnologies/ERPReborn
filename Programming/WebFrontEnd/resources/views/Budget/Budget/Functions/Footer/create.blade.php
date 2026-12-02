@@ -747,8 +747,8 @@
     }
 
     function showBudgetSummary() {
-        // let dataStore = [];
-        const groupedData = new Map();
+        let dataStore = [];
+        // const groupedData = new Map();
         const targetTable = document.getElementById('budget_summary_table').getElementsByTagName('tbody')[0];
         
         targetTable.innerHTML = '';
@@ -762,30 +762,44 @@
                 data.entities.qty &&
                 data.entities.price
             ) {
-                if (!groupedData.has(parseInt(data.entities.combinedBudgetSection_RefID))) {
-                    groupedData.set(parseInt(data.entities.combinedBudgetSection_RefID), {
-                        index: groupedData.size + 1,
-                        recordID: parseInt(data.entities.combinedBudgetSection_RefID),
-                        entities: {
-                            itemList: []
-                        }
-                    });
-                }
-
-                const itemList = groupedData.get(parseInt(data.entities.combinedBudgetSection_RefID)).entities.itemList;
-
-                itemList.push({
-                    index: itemList.length + 1,
-                    recordID: data.entities.product_RefID,
+                dataStore.push({
                     entities: {
+                        combinedBudgetSection_RefID: parseInt(data.entities.combinedBudgetSection_RefID),
+                        workStructure_RefID: parseInt(data.entities.work_RefID),
+                        product_RefID: parseInt(data.entities.product_RefID),
                         quantity: Utils.parseFloatSafe(data.entities.qty),
                         quantityUnit_RefID: parseInt(data.entities.quantityUnit_RefID),
-                        unitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
-                        unitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
-                        unitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
-                        work_RefID: parseInt(data.entities.work_RefID)
+                        productUnitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
+                        productUnitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
+                        productUnitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
+                        remarks: null
                     }
                 });
+
+                // if (!groupedData.has(parseInt(data.entities.combinedBudgetSection_RefID))) {
+                //     groupedData.set(parseInt(data.entities.combinedBudgetSection_RefID), {
+                //         index: groupedData.size + 1,
+                //         recordID: parseInt(data.entities.combinedBudgetSection_RefID),
+                //         entities: {
+                //             itemList: []
+                //         }
+                //     });
+                // }
+
+                // const itemList = groupedData.get(parseInt(data.entities.combinedBudgetSection_RefID)).entities.itemList;
+
+                // itemList.push({
+                //     index: itemList.length + 1,
+                //     recordID: data.entities.product_RefID,
+                //     entities: {
+                //         quantity: Utils.parseFloatSafe(data.entities.qty),
+                //         quantityUnit_RefID: parseInt(data.entities.quantityUnit_RefID),
+                //         unitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
+                //         unitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
+                //         unitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
+                //         work_RefID: parseInt(data.entities.work_RefID)
+                //     }
+                // });
 
                 const newRow = document.createElement('tr');
                 newRow.innerHTML = `
@@ -802,9 +816,9 @@
             }
         }
 
-        const groupedDataResult = Array.from(groupedData.values());
+        // const groupedDataResult = Array.from(groupedData.values());
 
-        $('#data_store').val(JSON.stringify(groupedDataResult));
+        $('#data_store').val(JSON.stringify(dataStore));
     }
 
     function commentWorkflow() {
@@ -894,7 +908,7 @@
                     swalWithBootstrapButtons.fire({
                         title: 'Successful !',
                         type: 'success',
-                        html: 'Data has been saved.',
+                        html: 'Data has been saved. Your transaction number is ' + '<span style="color:#0046FF;font-weight:bold;">' + response.documentNumber + '</span>',
                         showCloseButton: false,
                         showCancelButton: false,
                         focusConfirm: false,

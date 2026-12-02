@@ -85,7 +85,7 @@ class BudgetController extends Controller
             }
 
             $compact = [
-                // "documentNumber" => $response['data']['businessDocument']['documentNumber'],
+                "documentNumber" => $response['data']['businessDocument']['documentNumber'],
                 "status" => $response['metadata']['HTTPStatusCode'] // $responseWorkflow['metadata']['HTTPStatusCode'],
             ];
 

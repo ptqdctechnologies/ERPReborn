@@ -221,6 +221,7 @@ class BudgetService
     public function create($request): mixed
     {
         $token = Session::get('SessionLogin');
+        $careerRefID = Session::get('SessionWorkerCareerInternal_RefID');
 
         $budgetID = $request->input('budget_id');
         $data = json_decode($request->input('data_store'), true);
@@ -228,12 +229,19 @@ class BudgetService
         return Helper_APICall::setCallAPIGateway(
             Helper_Environment::getUserSessionID_System(),
             $token,
-            'transaction.mergeModify.budgeting.setCombinedBudgetSectionDetail',
+            'transaction.create.project.setBillOfQuantity',
             'latest',
             [
-                'recordID' => (int) $budgetID,
                 'entities' => [
-                    'itemList' => $data
+                    "documentDateTimeTZ" => date('Y-m-d'),
+                    "log_FileUpload_Pointer_RefID" => NULL,
+                    "requesterWorkerJobsPosition_RefID" => (int) $careerRefID,
+                    "remarks" => NULL,
+                    "additionalData" => [
+                        "itemList" => [
+                            "items" => $data
+                        ]
+                    ]
                 ]
             ]
         );
