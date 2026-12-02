@@ -18,8 +18,8 @@
 
             journalDetails.push({
                 business_document_id: detail.entities[0].businessDocument_RefID, // 74000000028344,
-                trans_number_preview: detail.entities[0].trans_number_preview || '', // "Adv/QDC/2026/000083",
-                trans_number_id: detail.entities[0].trans_number_id || '', // 76000000000947,
+                trans_number_preview: detail.transactionNumber || '', // "Adv/QDC/2026/000083",
+                trans_number_id: detail.transaction_RefID || '', // 76000000000947,
                 trans_number_quantity_unit_id: detail.entities[0].quantityUnit_RefID, // 73000000000008,
                 trans_number_quantity: detail.entities[0].quantity, // "0.01",
                 trans_number_currency_id: detail.entities[0].amountCurrency_RefID, // 62000000000001,
