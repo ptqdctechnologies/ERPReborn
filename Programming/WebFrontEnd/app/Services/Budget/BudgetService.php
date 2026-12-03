@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Helpers\ZhtHelper\System\FrontEnd\Helper_APICall;
 use App\Helpers\ZhtHelper\System\Helper_Environment;
+use App\Helpers\ZhtHelper\General\Helper_Encode;
 use Carbon\Carbon;
 
 class BudgetService
@@ -251,7 +252,7 @@ class BudgetService
     public function createTimeline($request): mixed
     {
         $token = Session::get('SessionLogin');
-
+        
         $data = $request->input('data_timeline');
 
         $response = null;
@@ -294,29 +295,43 @@ class BudgetService
     public function createModify($request): mixed
     {
         $token = Session::get('SessionLogin');
+        $careerRefID = Session::get('SessionWorkerCareerInternal_RefID');
 
         $budgetID = $request->input('budget_id');
         $subBudgetID = $request->input('sub_budget_id');
+        $remarks = $request->input('reason_for_modify');
+        $fileID = $request->input('modify_budget_attachment');
 
         $data = json_decode($request->input('modify_budget_data'), true);
 
         return Helper_APICall::setCallAPIGateway(
             Helper_Environment::getUserSessionID_System(),
             $token,
-            'transaction.mergeModify.budgeting.setCombinedBudgetSectionDetail',
+            'transaction.create.budgeting.setCombinedBudgetModification',
             'latest',
             [
-                'recordID' => (int) $budgetID,
                 'entities' => [
-                    'itemList' => [
+                    "documentDateTimeTZ" => date('Y-m-d'),
+                    "log_FileUpload_Pointer_RefID" => $fileID ? (int) $fileID : NULL,
+                    "requesterWorkerJobsPosition_RefID" => (int) $careerRefID,
+                    "JSONData" => Helper_Encode::getJSONEncode(
+                        Helper_Environment::getUserSessionID_System(),
                         [
-                            'index' => 1,
-                            'recordID' => (int) $subBudgetID,
+                            'recordID' => (int) $budgetID,
                             'entities' => [
-                                'itemList' => $data
+                                'itemList' => [
+                                    [
+                                        'index' => 1,
+                                        'recordID' => (int) $subBudgetID,
+                                        'entities' => [
+                                            'itemList' => $data
+                                        ]
+                                    ]
+                                ]
                             ]
                         ]
-                    ]
+                    ),
+                    "remarks" => $remarks
                 ]
             ]
         );
