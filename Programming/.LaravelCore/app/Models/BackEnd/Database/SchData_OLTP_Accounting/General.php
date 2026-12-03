@@ -259,6 +259,12 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varReturn['data'][$idxArray1]['transactionType'] = $value["Journal_AccountingEntryRecordType_RefID"];
                         $varReturn['data'][$idxArray1]['transactionNumber'] = $value["TransactionNumber"];
                         $varReturn['data'][$idxArray1]['variance'] = $value["Variance"];
+                        if ((($value["CashDetail_RefID"] / 1000000000000) % 10000) === 192) {
+                            $varReturn['data'][$idxArray1]['cashDisbursement_RefID'] = $value["CashDetail_RefID"];
+
+                        } elseif ((($value["CashDetail_RefID"] / 1000000000000) % 10000) === 290) {
+                            $varReturn['data'][$idxArray1]['cashReceipt_RefID'] = $value["CashDetail_RefID"];
+                        }
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['sys_ID'] = $value["Sys_ID"];
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['chartOfAccount_RefID'] = $value["ChartOfAccount_RefID"];
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['chartOfAccountCode'] = $value["ChartOfAccountCode"];
