@@ -15,6 +15,7 @@
     function initialData() {
         for (const detail of dataJournalDetails) {
             const filterCoa = detail.entities.filter(val => val.accountingEntryRecordType_RefID == detail.transactionType);
+            const getTransactionType = detail.entities.filter(val => val.accountingEntryRecordType_RefID != detail.transactionType);
 
             journalDetails.push({
                 business_document_id: detail.entities[0].businessDocument_RefID, // 74000000028344,
@@ -24,7 +25,7 @@
                 trans_number_quantity: detail.entities[0].quantity, // "0.01",
                 trans_number_currency_id: detail.entities[0].amountCurrency_RefID, // 62000000000001,
                 trans_number_currency_rate: detail.entities[0].amountCurrencyExchangeRate, // "1.00",
-                debit_credit_id: detail.entities[0].combinedBudgetCode,
+                debit_credit_id: getTransactionType[0].accountingEntryRecordType_RefID,
                 budget_preview: `${detail.entities[0].combinedBudgetCode} - ${detail.entities[0].combinedBudgetName}`, // "Q000062 - XL Microcell 2007",
                 budget_id: detail.entities[0].combinedBudget_RefID,
                 budget_code: detail.entities[0].combinedBudgetCode,
