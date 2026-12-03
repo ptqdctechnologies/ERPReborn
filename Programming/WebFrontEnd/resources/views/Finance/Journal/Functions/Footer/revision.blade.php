@@ -49,6 +49,9 @@
 
         addRow();
         renderTable();
+        totalPayments();
+        totalVariance();
+        totalDebitCredit();
     }
 
     function pickTransNumber(index) {
@@ -69,9 +72,9 @@
         let totalVariance = 0;
 
         for (const detail of journalDetails) {
-            if (detail.debit_credit_id === "214000000000002") {
+            if (detail.debit_credit_id == "214000000000002") {
                 totalDebit++;
-            } else if (detail.debit_credit_id === "214000000000001") {
+            } else if (detail.debit_credit_id == "214000000000001") {
                 totalCredit++;
             }
 
@@ -114,11 +117,11 @@
         document.querySelectorAll('input[id^="payment_value"]').forEach(function (input, index) {
             let value = parseFloat(input.value.replace(/,/g, ''));
             if (!isNaN(value)) {
-                if (journalDetails[index].debit_credit_id === "214000000000002") {
+                if (journalDetails[index].debit_credit_id == "214000000000002") {
                     totalCashOut += value;
                     isTypeNotEmpty = true;
                 }
-                if (journalDetails[index].debit_credit_id === "214000000000001") {
+                if (journalDetails[index].debit_credit_id == "214000000000001") {
                     totalCashIn += value;
                     isTypeNotEmpty = true;
                 }
