@@ -8,6 +8,7 @@
     const reasonForModify = document.getElementById('reason_for_modify');
     const subBudgetCodeID = document.getElementById('sub_budget_id');
     const exchangeRate = document.getElementById('exchange_rate');
+    const currencyID = document.getElementById('currency_id');
 
     function coRevisedHandler(e) {
         if (e.value == "no") {
@@ -358,7 +359,6 @@
                     <td style="text-align: center;">
                         <input 
                             id="totalCOInput${index}" 
-                            data-field="totalInput"
                             class="form-control" 
                             autocomplete="off" 
                             style="border-radius:0px;" 
@@ -486,9 +486,13 @@
         const qty = getValue('quantityInput');
         const qtyAvailable = getValue('quantityAvailable');
 
-        if (qty > qtyAvailable) {
+        if (qty > qtyAvailable && budgetDetails[index].isOrigin) {
             $(`#quantityInput${index}`).val('');
             $(`#totalInput${index}`).val('');
+
+            updateField(index, 'qtyInput', '');
+            updateField(index, 'totalInput', '');
+
             ErrorNotif("Qty Req is over budget !");
 
             calculateTotal();
@@ -503,9 +507,13 @@
         const price = getValue('priceInput');
         const priceAvailable = getValue('priceAvailable');
 
-        if (price > priceAvailable) {
+        if (price > priceAvailable && budgetDetails[index].isOrigin) {
             $(`#priceInput${index}`).val('');
             $(`#totalInput${index}`).val('');
+
+            updateField(index, 'priceInput', '');
+            updateField(index, 'totalInput', '');
+
             ErrorNotif("Price Req is over budget !");
 
             calculateTotal();
@@ -516,6 +524,10 @@
         $(`#totalInput${index}`).val(
             currency(qty * price)
         );
+
+        updateField(index, 'qtyInput', qty);
+        updateField(index, 'priceInput', price);
+        updateField(index, 'totalInput', qty * price);
 
         calculateTotal();
     }
@@ -758,6 +770,7 @@
                             autocomplete="off" 
                             style="border-radius:0px;"
                             oninput="calculateTotalLine(${index})"
+                            value="${row.qtyInput ? Utils.formatCurrency(row.qtyInput) : ''}"
                         />
                     </td>
 
@@ -769,6 +782,7 @@
                             autocomplete="off" 
                             style="border-radius:0px;"
                             oninput="calculateTotalLine(${index})"
+                            value="${row.priceInput ? Utils.formatCurrency(row.priceInput) : ''}"
                         />
                     </td>
 
@@ -779,6 +793,7 @@
                             class="form-control" 
                             autocomplete="off" 
                             style="border-radius:0px;" 
+                            value="${row.totalInput ? Utils.formatCurrency(row.totalInput) : ''}"
                             readonly
                         />
                     </td>
@@ -1109,11 +1124,14 @@
             } else {
                 $(`#work_preview${currentWorkRow.index}`).css("background-color", "#e9ecef");
                 $(`#work_preview${currentWorkRow.index}`).val(`${code} - ${name}`);
+                $(`#workRefID${currentWorkRow.index}`).val(id);
+                $(`#unitPriceCurrencyRefID${currentWorkRow.index}`).val(currencyID.value);
 
                 updateField(currentWorkRow.index, 'workPreview', `${code} - ${name}`);
                 updateField(currentWorkRow.index, 'work_RefID', id);
                 updateField(currentWorkRow.index, 'workCode', code);
                 updateField(currentWorkRow.index, 'workName', name);
+                updateField(currentWorkRow.index, 'unitPriceCurrency_RefID', currencyID.value);
             }
         }
 
@@ -1130,6 +1148,7 @@
             const id = dataRow.sys_ID;
             const code = dataRow.code;
             const name = dataRow.name;
+            const quantityUnitRefID = dataRow.quantityUnit_RefID;
 
             if (currentProductRow.type == 'customer_order') {
                 $(`#product_co_preview${currentProductRow.index}`).css("background-color", "#e9ecef");
@@ -1142,11 +1161,16 @@
             } else {
                 $(`#product_preview${currentProductRow.index}`).css("background-color", "#e9ecef");
                 $(`#product_preview${currentProductRow.index}`).val(`${code} - ${name}`);
+                $(`#productRefID${currentProductRow.index}`).val(id);
+                $(`#unitPriceCurrencyRefID${currentProductRow.index}`).val(currencyID.value);
+                $(`#quantityUnitRefID${currentProductRow.index}`).val(quantityUnitRefID);
 
                 updateField(currentProductRow.index, 'productPreview', `${code} - ${name}`);
                 updateField(currentProductRow.index, 'product_RefID', id);
                 updateField(currentProductRow.index, 'productCode', code);
                 updateField(currentProductRow.index, 'productName', name);
+                updateField(currentProductRow.index, 'quantityUnit_RefID', quantityUnitRefID);
+                updateField(currentProductRow.index, 'unitPriceCurrency_RefID', currencyID.value);
             }
         }
 
