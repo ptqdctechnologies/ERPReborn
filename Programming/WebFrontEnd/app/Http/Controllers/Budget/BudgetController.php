@@ -84,9 +84,15 @@ class BudgetController extends Controller
                 throw new \Exception('Failed to fetch Create Budget => ' . $response['data']['message']);
             }
 
+            $responseTimeline = $this->budgetService->createTimeline($request);
+
+            if ($responseTimeline['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Create Timeline Budget => ' . $responseTimeline['data']['message']);
+            }
+
             $compact = [
-                // "documentNumber" => $response['data']['businessDocument']['documentNumber'],
-                "status" => $response['metadata']['HTTPStatusCode'] // $responseWorkflow['metadata']['HTTPStatusCode'],
+                "documentNumber" => $response['data']['businessDocument']['documentNumber'],
+                "status" => $responseTimeline['metadata']['HTTPStatusCode'] // $responseWorkflow['metadata']['HTTPStatusCode'],
             ];
 
             return response()->json($compact);
@@ -191,7 +197,7 @@ class BudgetController extends Controller
             // }
 
             $compact = [
-                // "documentNumber" => $response['data']['businessDocument']['documentNumber'],
+                "documentNumber" => $response['data']['businessDocument']['documentNumber'],
                 "status" => $response['metadata']['HTTPStatusCode'],
             ];
 

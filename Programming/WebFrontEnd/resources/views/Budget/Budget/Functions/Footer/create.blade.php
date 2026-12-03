@@ -487,29 +487,32 @@
             const findDate = findTimelineDateByCode(row.entities.workCode);
 
             let componentStartDate = `
-                <input type="text" class="form-control datetimepicker-input" name="dateStart" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
             `;
 
             let componentEndDate = `
-                <input type="text" class="form-control datetimepicker-input" name="dateEnd" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
             `;
 
             if (findDate) {
                 componentStartDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="dateStart" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
                 `;
 
                 componentEndDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="dateEnd" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
                 `;
             }
 
             $('#table_timeline tbody').append(`
                 <tr>
+                    <input type="hidden" id="projectSectionItemRefID${index}" name="data_timeline[${index}][projectSectionItemRefID]" class="form-control" value="${row.entities.combinedBudgetSection_RefID}" />
+                    <input type="hidden" id="workStructureRefID${index}" name="data_timeline[${index}][workStructureRefID]" class="form-control" value="${row.entities.work_RefID}" />
+                    
                     <td style="padding: 5px;">
-                        <input id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
+                        <input type="text" id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
                     </td><td style="padding: 5px;">
-                        <input id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
+                        <input type="text" id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
                     </td>
                     <td style="padding: 5px;">
                         <div class="input-group date" id="dateTimelineStart${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
@@ -747,8 +750,8 @@
     }
 
     function showBudgetSummary() {
-        // let dataStore = [];
-        const groupedData = new Map();
+        let dataStore = [];
+        // const groupedData = new Map();
         const targetTable = document.getElementById('budget_summary_table').getElementsByTagName('tbody')[0];
         
         targetTable.innerHTML = '';
@@ -762,30 +765,44 @@
                 data.entities.qty &&
                 data.entities.price
             ) {
-                if (!groupedData.has(parseInt(data.entities.combinedBudgetSection_RefID))) {
-                    groupedData.set(parseInt(data.entities.combinedBudgetSection_RefID), {
-                        index: groupedData.size + 1,
-                        recordID: parseInt(data.entities.combinedBudgetSection_RefID),
-                        entities: {
-                            itemList: []
-                        }
-                    });
-                }
-
-                const itemList = groupedData.get(parseInt(data.entities.combinedBudgetSection_RefID)).entities.itemList;
-
-                itemList.push({
-                    index: itemList.length + 1,
-                    recordID: data.entities.product_RefID,
+                dataStore.push({
                     entities: {
+                        combinedBudgetSection_RefID: parseInt(data.entities.combinedBudgetSection_RefID),
+                        workStructure_RefID: parseInt(data.entities.work_RefID),
+                        product_RefID: parseInt(data.entities.product_RefID),
                         quantity: Utils.parseFloatSafe(data.entities.qty),
                         quantityUnit_RefID: parseInt(data.entities.quantityUnit_RefID),
-                        unitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
-                        unitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
-                        unitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
-                        work_RefID: parseInt(data.entities.work_RefID)
+                        productUnitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
+                        productUnitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
+                        productUnitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
+                        remarks: null
                     }
                 });
+
+                // if (!groupedData.has(parseInt(data.entities.combinedBudgetSection_RefID))) {
+                //     groupedData.set(parseInt(data.entities.combinedBudgetSection_RefID), {
+                //         index: groupedData.size + 1,
+                //         recordID: parseInt(data.entities.combinedBudgetSection_RefID),
+                //         entities: {
+                //             itemList: []
+                //         }
+                //     });
+                // }
+
+                // const itemList = groupedData.get(parseInt(data.entities.combinedBudgetSection_RefID)).entities.itemList;
+
+                // itemList.push({
+                //     index: itemList.length + 1,
+                //     recordID: data.entities.product_RefID,
+                //     entities: {
+                //         quantity: Utils.parseFloatSafe(data.entities.qty),
+                //         quantityUnit_RefID: parseInt(data.entities.quantityUnit_RefID),
+                //         unitPriceCurrency_RefID: parseInt(data.entities.currency_RefID),
+                //         unitPriceCurrencyValue: Utils.parseFloatSafe(data.entities.price),
+                //         unitPriceCurrencyExchangeRate: Utils.parseFloatSafe(data.entities.currencyExchangeRate),
+                //         work_RefID: parseInt(data.entities.work_RefID)
+                //     }
+                // });
 
                 const newRow = document.createElement('tr');
                 newRow.innerHTML = `
@@ -802,9 +819,9 @@
             }
         }
 
-        const groupedDataResult = Array.from(groupedData.values());
+        // const groupedDataResult = Array.from(groupedData.values());
 
-        $('#data_store').val(JSON.stringify(groupedDataResult));
+        $('#data_store').val(JSON.stringify(dataStore));
     }
 
     function commentWorkflow() {
@@ -894,7 +911,7 @@
                     swalWithBootstrapButtons.fire({
                         title: 'Successful !',
                         type: 'success',
-                        html: 'Data has been saved.',
+                        html: 'Data has been saved. Your transaction number is ' + '<span style="color:#0046FF;font-weight:bold;">' + response.documentNumber + '</span>',
                         showCloseButton: false,
                         showCancelButton: false,
                         focusConfirm: false,
