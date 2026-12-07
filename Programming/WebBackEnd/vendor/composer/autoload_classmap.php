@@ -4054,6 +4054,8 @@ return array(
     'Aws\\PI\\PIClient' => $vendorDir . '/aws/aws-sdk-php/src/PI/PIClient.php',
     'Aws\\PartnerCentralAccount\\Exception\\PartnerCentralAccountException' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralAccount/Exception/PartnerCentralAccountException.php',
     'Aws\\PartnerCentralAccount\\PartnerCentralAccountClient' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralAccount/PartnerCentralAccountClient.php',
+    'Aws\\PartnerCentralAnalytics\\Exception\\PartnerCentralAnalyticsException' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralAnalytics/Exception/PartnerCentralAnalyticsException.php',
+    'Aws\\PartnerCentralAnalytics\\PartnerCentralAnalyticsClient' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralAnalytics/PartnerCentralAnalyticsClient.php',
     'Aws\\PartnerCentralBenefits\\Exception\\PartnerCentralBenefitsException' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralBenefits/Exception/PartnerCentralBenefitsException.php',
     'Aws\\PartnerCentralBenefits\\PartnerCentralBenefitsClient' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralBenefits/PartnerCentralBenefitsClient.php',
     'Aws\\PartnerCentralChannel\\Exception\\PartnerCentralChannelException' => $vendorDir . '/aws/aws-sdk-php/src/PartnerCentralChannel/Exception/PartnerCentralChannelException.php',

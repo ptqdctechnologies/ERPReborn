@@ -1746,6 +1746,8 @@ class ComposerStaticInitf3f23b9bfc4c5027395f1f35d83d1125
         'Aws\\PI\\PIClient' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PI/PIClient.php',
         'Aws\\PartnerCentralAccount\\Exception\\PartnerCentralAccountException' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralAccount/Exception/PartnerCentralAccountException.php',
         'Aws\\PartnerCentralAccount\\PartnerCentralAccountClient' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralAccount/PartnerCentralAccountClient.php',
+        'Aws\\PartnerCentralAnalytics\\Exception\\PartnerCentralAnalyticsException' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralAnalytics/Exception/PartnerCentralAnalyticsException.php',
+        'Aws\\PartnerCentralAnalytics\\PartnerCentralAnalyticsClient' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralAnalytics/PartnerCentralAnalyticsClient.php',
         'Aws\\PartnerCentralBenefits\\Exception\\PartnerCentralBenefitsException' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralBenefits/Exception/PartnerCentralBenefitsException.php',
         'Aws\\PartnerCentralBenefits\\PartnerCentralBenefitsClient' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralBenefits/PartnerCentralBenefitsClient.php',
         'Aws\\PartnerCentralChannel\\Exception\\PartnerCentralChannelException' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/PartnerCentralChannel/Exception/PartnerCentralChannelException.php',
