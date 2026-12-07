@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Sales;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Session;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\CombinedCustomerOrderBudgetImport;
 use Illuminate\Support\Facades\Log;
 use App\Services\Sales\CombinedCustomerOrderBudgetService;
 
@@ -23,6 +25,19 @@ class CombinedCustomerOrderBudgetController extends Controller
 
     public function import(Request $request)
     {
+        $request->validate([
+            'excel_file' => 'required|mimes:xlsx,xls'
+        ]);
+
+        $import = new CombinedCustomerOrderBudgetImport;
+        $data = Excel::toCollection($import, $request->file('excel_file'));
+
+        $rows = $data[0];
+
+        return response()->json([
+            'status' => true,
+            'rows' => $rows,
+        ]);
     }
 
     public function index()
@@ -32,7 +47,15 @@ class CombinedCustomerOrderBudgetController extends Controller
 
     public function create(Request $request)
     {
-        return view('Sales.CombinedCustomerOrderBudget.Transactions.create');
+        $token = Session::get('SessionLogin');
+        $documentTypeRefID = $this->GetBusinessDocumentsTypeFromRedis('Budget Form');
+
+        $compact = [
+            'token' => $token,
+            'documentTypeRefID' => $documentTypeRefID
+        ];
+
+        return view('Sales.CombinedCustomerOrderBudget.Transactions.create', $compact);
     }
 
     public function store(Request $request)
