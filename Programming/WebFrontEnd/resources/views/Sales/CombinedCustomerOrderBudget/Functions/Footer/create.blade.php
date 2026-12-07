@@ -484,22 +484,10 @@
                                 value="${row.entities.product_RefID}">
                             <input 
                                 type="text" 
-                                id="productCode${index}" 
-                                class="form-control" 
-                                readonly 
-                                value="${row.entities.productCode || '-'}" 
-                                onchange="updateField(${index}, 'productCode', this.value)" 
-                                style="background-color: ${row.entities.productCode ? '#e9ecef' : 'white'}; border: ${row.entities.product_RefID ? '1px solid #ced4da' : '1px solid red'}">
-                        </div>
-                    </td>
-                    <td style="padding: 5px;">
-                        <div class="input-group">
-                            <input 
-                                type="text" 
                                 id="productName${index}" 
                                 class="form-control" 
                                 readonly 
-                                value="${row.entities.productName || '-'}" 
+                                value="${row.entities.productCode || '-'}${row.entities.productName ? ' - ' + row.entities.productName : ''}" 
                                 onchange="updateField(${index}, 'productName', this.value)" 
                                 style="background-color: ${row.entities.productName ? '#e9ecef' : 'white'}; border: ${row.entities.product_RefID ? '1px solid #ced4da' : '1px solid red'}">
                         </div>
