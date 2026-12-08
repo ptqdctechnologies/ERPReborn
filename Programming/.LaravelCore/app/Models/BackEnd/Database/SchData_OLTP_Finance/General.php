@@ -1804,7 +1804,7 @@ namespace App\Models\Database\SchData_OLTP_Finance
                     $varReturn['data'][$idxArray]['beneficiaryBankAcronym'] = $value["BeneficiaryBankAcronym"];
                     $varReturn['data'][$idxArray]['notes'] = $value["Notes"];
                     $varReturn['data'][$idxArray]['totalUnsettled'] = $value["TotalUnsettled"];
-                    $varReturn['data'][$idxArray]['totalPayment'] = $totalPayment;
+                    $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment, 2, '.', '');
                     $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
                     $varReturn['data'][$idxArray]['orderSequence'] = $value["OrderSequence"];   
                 }
