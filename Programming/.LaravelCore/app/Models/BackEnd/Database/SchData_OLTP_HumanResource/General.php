@@ -1483,25 +1483,25 @@ namespace App\Models\Database\SchData_OLTP_HumanResource
                             ]
                             )
                         );
-                $resultArray = $varReturn['data'];
-
                 // Description: Generate API.
-                $varReturn['data'] = [];
-                $idxArray = 0;
+                $resultArray = $varReturn['data'];
+                $idxArray0 = 0;
                 $sys_ID = 0;
 		        $totalPayment = 0;
 
                 foreach ($resultArray as $key => $value) {
-                    $varReturn['data'][$idxArray]['ID'] = $sys_ID;
-
-                    if ($sys_ID != $value["Sys_ID"]) {
+                    if ($sys_ID != $value["PersonBusinessTrip_RefID"]) {
                         $totalPayment += $value["TotalPayment"];
-                        $sys_ID = $value["Sys_ID"];
-                        $idxArray++;
+                        $sys_ID = $value["PersonBusinessTrip_RefID"];
+                        $idxArray0++;
                     } else {
                         $totalPayment += $value["TotalPayment"];
                     }
                 }
+                
+                // Description: Generate API.
+                $varReturn['data'] = [];
+                $idxArray = 0;
 
                 foreach ($resultArray as $key => $value) {
                     $varReturn['data'][$idxArray]['sys_ID'] = $value["Sys_ID"];
