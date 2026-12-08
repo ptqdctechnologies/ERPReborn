@@ -8,7 +8,8 @@
     let indexSubBudget = null;
     let indexWork = null;
     let indexProduct = null;
-    let indexCurrency = null;
+    let indexCurrencyCO = null;
+    let indexCurrencyBudget = null;
     let indexStartDate = null;
     const documentTypeRefID = {!! json_encode($documentTypeRefID ?? '') !!};
     const defaultRow = {
@@ -44,9 +45,15 @@
         return JSON.parse(JSON.stringify(defaultRow));
     }
 
+    function addRow() {
+        dataExcel.push(getDefaultRow());
+
+        renderDetailTable();
+    }
+
     function removeRow(index) {
         dataExcel.splice(index, 1);
-        renderBudgetTable();
+        renderDetailTable();
     }
 
     function updateField(index, field, value) {
@@ -87,8 +94,12 @@
         indexProduct = index;
     }
 
-    function pickCurrency(index) {
-        indexCurrency = index;
+    function pickCurrencyCO(index) {
+        indexCurrencyCO = index;
+    }
+
+    function pickCurrencyBudget(index) {
+        indexCurrencyBudget = index;
     }
 
     function getCustomSites(projectRefID) {
@@ -542,7 +553,7 @@
         });
     }
 
-    function renderBudgetTable() {
+    function renderDetailTable() {
         const tbody = document.getElementById("tbody_table_import_from_excel");
         tbody.innerHTML = "";
 
@@ -690,7 +701,7 @@
                     <td style="padding: 5px;">
                         <div class="input-group">
                             <div class="input-group-append">
-                                <span style="border-radius:0;cursor:pointer;" class="input-group-text form-control" data-toggle="modal" data-target="#myCurrencies" onclick="pickCurrency(${index})">
+                                <span style="border-radius:0;cursor:pointer;" class="input-group-text form-control" data-toggle="modal" data-target="#myCurrencies" onclick="pickCurrencyCO(${index})">
                                     <img src="{{ asset('AdminLTE-master/dist/img/box.png') }}" width="13" alt="box${index}">
                                 </span>
                             </div>
@@ -748,7 +759,7 @@
                     <td style="padding: 5px;">
                         <div class="input-group">
                             <div class="input-group-append">
-                                <span style="border-radius:0;cursor:pointer;" class="input-group-text form-control" data-toggle="modal" data-target="#myCurrencies" onclick="pickCurrency(${index})">
+                                <span style="border-radius:0;cursor:pointer;" class="input-group-text form-control" data-toggle="modal" data-target="#myCurrencies" onclick="pickCurrencyBudget(${index})">
                                     <img src="{{ asset('AdminLTE-master/dist/img/box.png') }}" width="13" alt="box${index}">
                                 </span>
                             </div>
@@ -770,20 +781,51 @@
             }
 
             tbody.appendChild(tr);
+
+            $(`#qtyCO${index}`).on('keyup', function () {
+                const value = $(this).val().replace(/,/g, '');
+                const priceValue = $(`#priceCO${index}`).val().replace(/,/g, '');
+                const total = parseFloat(value || 0) * parseFloat(priceValue || 0);
+
+                $(`#totalCO${index}`).val(Utils.formatCurrency(total));
+                updateField(index, 'totalCO', Number(total.toFixed(2)));
+            });
+
+            $(`#priceCO${index}`).on('keyup', function () {
+                const value = $(this).val().replace(/,/g, '');
+                const qtyValue = $(`#qtyCO${index}`).val().replace(/,/g, '');
+                const total = parseFloat(value || 0) * parseFloat(qtyValue || 0);
+
+                $(`#totalCO${index}`).val(Utils.formatCurrency(total));
+                updateField(index, 'totalCO', Number(total.toFixed(2)));
+            });
+
+            $(`#qtyBudget${index}`).on('keyup', function () {
+                const value = $(this).val().replace(/,/g, '');
+                const priceValue = $(`#priceBudget${index}`).val().replace(/,/g, '');
+                const total = parseFloat(value || 0) * parseFloat(priceValue || 0);
+
+                $(`#totalBudget${index}`).val(Utils.formatCurrency(total));
+                updateField(index, 'totalBudget', Number(total.toFixed(2)));
+            });
+
+            $(`#priceBudget${index}`).on('keyup', function () {
+                const value = $(this).val().replace(/,/g, '');
+                const qtyValue = $(`#qtyBudget${index}`).val().replace(/,/g, '');
+                const total = parseFloat(value || 0) * parseFloat(qtyValue || 0);
+
+                $(`#totalBudget${index}`).val(Utils.formatCurrency(total));
+                updateField(index, 'totalBudget', Number(total.toFixed(2)));
+            });
         });
 
         renderTimeline();
     }
 
-    $('#excel_file').on('change', function () {
-        let fileName = this.files[0].name;
-        $('#excel_name').val(fileName);
-        $('#excel_name').css('background-color', '#e9ecef');
-    });
-
     $('#uploadFile input[type=file]').on('change', function () {
+        let files = this.files[0];
         let formData = new FormData();
-        formData.append("excel_file", this.files[0]);
+        formData.append("excel_file", files);
         formData.append("_token", "{{ csrf_token() }}");
 
         dataExcel = [];
@@ -798,6 +840,8 @@
                 $('#table_import_from_excel tbody').empty();
 
                 if (res.rows[0].length != 13) {
+                    $("#excel_file").val("");
+
                     Swal.fire("Error", "The Excel file format is invalid. Please check the file format.", "error");
                 } else {
                     res.rows.slice(1).forEach((row, index) => {
@@ -840,13 +884,15 @@
 
                     dataExcel.push(getDefaultRow());
 
-                    renderBudgetTable();
+                    renderDetailTable();
+
+                    $('#excel_name').val(files.name);
+                    $('#excel_name').css('background-color', '#e9ecef');
+                    $("#excel_file").prop("disabled", true);
+                    $("#uploadFile").css("cursor", "not-allowed");
                 }
             }
         });
-
-        $("#excel_file").prop("disabled", true);
-        $("#uploadFile").css("cursor", "not-allowed");
     });
 
     $('#budget_code_list_table').on('click', 'tbody tr', function () {
@@ -884,7 +930,7 @@
         updateField(indexSubBudget, 'combinedBudgetSectionCode', siteCode);
         updateField(indexSubBudget, 'combinedBudgetSectionName', siteName);
 
-        renderBudgetTable();
+        renderDetailTable();
 
         $('#mySites').modal('toggle');
     });
@@ -910,7 +956,7 @@
             updateField(indexWork, 'workCode', workCode);
             updateField(indexWork, 'workName', workName);
 
-            renderBudgetTable();
+            renderDetailTable();
         }
     });
 
@@ -940,7 +986,7 @@
     });
 
     $('#tableCurrencies tbody').on('click', 'tr', function () {
-        if (indexCurrency === null) return;
+        if (indexCurrencyCO === null && indexCurrencyBudget === null) return;
 
         const table = $('#tableCurrencies').DataTable();
         const dataRow = table.row(this).data();
@@ -956,14 +1002,29 @@
 
                 return;
             } else {
-                $(`#currency_RefID${indexCurrency}`).val(currencyRefID);
-                $(`#currencyName${indexCurrency}`).val(`${currencyISOCode ?? ''} - ${currencyName ?? ''}`);
-                $(`#currencyName${indexCurrency}`).css({ "background-color": "#e9ecef", "border": "1px solid #ced4da" });
+                if (indexCurrencyCO) {
+                    $(`#currencyCO_RefID${indexCurrencyCO}`).val(currencyRefID);
+                    $(`#currencyCOName${indexCurrencyCO}`).val(`${currencyISOCode ?? ''} - ${currencyName ?? ''}`);
+                    $(`#currencyCOName${indexCurrencyCO}`).css({ "background-color": "#e9ecef", "border": "1px solid #ced4da" });
 
-                updateField(indexCurrency, 'currency_RefID', currencyRefID);
-                updateField(indexCurrency, 'currrencyISOCode', currencyISOCode);
-                updateField(indexCurrency, 'currencyName', currencyName);
-                updateField(indexCurrency, 'currencyExchangeRate', currencyExchangeRate);
+                    updateField(indexCurrencyCO, 'currencyCO_RefID', currencyRefID);
+                    updateField(indexCurrencyCO, 'currencyCOISOCode', currencyISOCode);
+                    updateField(indexCurrencyCO, 'currencyCOName', currencyName);
+                    updateField(indexCurrencyCO, 'currencyCOExchangeRate', currencyExchangeRate);
+
+                    indexCurrencyCO = null;
+                } else {
+                    $(`#currencyBudget_RefID${indexCurrencyBudget}`).val(currencyRefID);
+                    $(`#currencyBudgetName${indexCurrencyBudget}`).val(`${currencyISOCode ?? ''} - ${currencyName ?? ''}`);
+                    $(`#currencyBudgetName${indexCurrencyBudget}`).css({ "background-color": "#e9ecef", "border": "1px solid #ced4da" });
+
+                    updateField(indexCurrencyBudget, 'currencyBudget_RefID', currencyRefID);
+                    updateField(indexCurrencyBudget, 'currencyBudgetISOCode', currencyISOCode);
+                    updateField(indexCurrencyBudget, 'currencyBudgetName', currencyName);
+                    updateField(indexCurrencyBudget, 'currencyBudgetExchangeRate', currencyExchangeRate);
+
+                    indexCurrencyBudget = null;
+                }
             }
 
             $("#myCurrencies").modal('toggle');
