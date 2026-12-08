@@ -21,6 +21,9 @@ class CombinedCustomerOrderBudgetController extends Controller
 
     public function download(Request $request)
     {
+        $file = public_path('files/template-customer-order-budget.xlsx');
+
+        return response()->download($file);
     }
 
     public function import(Request $request)
