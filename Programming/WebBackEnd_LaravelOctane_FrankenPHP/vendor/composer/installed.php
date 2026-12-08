@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'aws/aws-sdk-php' => array(
-            'pretty_version' => '3.412.0',
-            'version' => '3.412.0.0',
-            'reference' => '7c50a367dec51d78d3d82c0df232dc25fdf035ad',
+            'pretty_version' => '3.412.1',
+            'version' => '3.412.1.0',
+            'reference' => 'e9fbd996791ec73d336abbbeb5e1117e8a5b241b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../aws/aws-sdk-php',
             'aliases' => array(),
