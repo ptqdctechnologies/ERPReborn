@@ -1562,7 +1562,7 @@ namespace App\Models\Database\SchData_OLTP_HumanResource
                     $varReturn['data'][$idxArray]['totalBrf'] = $value["TotalBrf"];
                     $varReturn['data'][$idxArray]['totalSettlement'] = $value["TotalSettlement"];
                     $varReturn['data'][$idxArray]['totalUnsettled'] = $value["TotalUnsettled"];
-                    $varReturn['data'][$idxArray]['totalPayment'] = $totalPayment;
+                    $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment, 2, '.', '');
                     $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
                     $varReturn['data'][$idxArray]['orderSequence'] = $value["OrderSequence"];
                 }
