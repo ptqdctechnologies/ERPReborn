@@ -151,6 +151,46 @@ namespace App\Models\Database\SchSysAsset
 
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Method Name     : getData_LDAPObject_IsUserExist                                                                       |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-08                                                                                           |
+        | ▪ Creation Date   : 2026-12-08                                                                                           |
+        | ▪ Description     : Memeriksa Eksistensi LDAP User pada data Database                                                    |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Input Variable  :                                                                                                      |
+        |      ▪ (mixed)  varUserSession ► User Session                                                                            |
+        |      ▪ (string) varUserID ► LDAP User ID                                                                                 |
+        | ▪ Output Variable :                                                                                                      |
+        |      ▪ (bolean) varReturn                                                                                                | 
+        +--------------------------------------------------------------------------------------------------------------------------+
+        */
+        public function getData_LDAPObject_IsUserExist(
+            $varUserSession, 
+            string $varUserID = null)
+            {
+            $varReturn = 
+                \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
+                    $varUserSession, 
+                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                        $varUserSession,
+                        'SchSysAsset.Func_GetData_LDAPObject_IsUserExist',
+                        [
+                            [$varUserID, 'varchar']
+                        ]
+                        )
+                    );
+
+            return 
+                \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBooleanConvertion(
+                    $varUserSession, 
+                    $varReturn['data'][0]['Func_GetData_LDAPObject_IsUserExist']
+                    );
+            }
+
+
+        /*
+        +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : getData_WorkFlow_IsUserAllowed                                                                       |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000000                                                                                       |

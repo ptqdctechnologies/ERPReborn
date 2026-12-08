@@ -189,8 +189,32 @@ namespace App\Http\Controllers\Application\BackEnd\System\Authentication\Engines
                                         $varSignLoginSuccess =
                                             true;
                                         }
+                                    else
+                                        {
+                                        if (app()->isLocal()) {
+                                            //---> Checking User Existence on Database and in DEVELOPMENT MODE
+                                                if (
+                                                    ((new \App\Models\Database\SchSysAsset\General())->getData_LDAPObject_IsUserExist(
+                                                        6000000000001,
+                                                        $varUserName
+                                                        ) === true)
+                                                    && 
+                                                    (strcmp(
+                                                        $varUserPassword,
+                                                        \App\Helpers\ZhtHelper\System\Helper_Environment::getBackEndConfigEnvironment(
+                                                            $varUserSession,
+                                                            'LDAP_DEVELOPMENTMODE_DEFAULT_PASS'
+                                                            )
+                                                        ) == 0)
+                                                    )
+                                                    {
+                                                    $varSignLoginSuccess =
+                                                        true;
+                                                    }
+                                            }
+                                        }
                                 }
-
+                            
                         //---> Jika Otentikasi berhasil
                             if ($varSignLoginSuccess == true) {
                                 //---> Initializing : varSessionIntervalInSeconds
