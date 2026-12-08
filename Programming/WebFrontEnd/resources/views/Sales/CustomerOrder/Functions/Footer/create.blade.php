@@ -1142,6 +1142,9 @@
                 });
 
                 addRow();
+
+                $("#uploadCOFile").css("cursor", "not-allowed");
+                $("#excel_file").prop("disabled", true);
             }
         });
     });

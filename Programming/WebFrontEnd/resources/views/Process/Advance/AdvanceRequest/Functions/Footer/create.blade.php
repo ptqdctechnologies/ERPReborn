@@ -220,7 +220,7 @@
             success: function (data) {
                 $("#budget_details_loading_table").hide();
 
-                let unspecifiedProducts = data.filter(item => item.productName === "Unspecified Product");
+                let unspecifiedProducts = data.filter(item => item.productName === "UNSPECIFIED PRODUCT");
 
                 if (unspecifiedProducts.length > 1) {
                     let maxBudgetProduct = unspecifiedProducts.reduce((max, item) => {
@@ -229,8 +229,8 @@
                     });
 
                     data = data.filter(item =>
-                        item.productName !== "Unspecified Product" ||
-                        (item.productName === "Unspecified Product" && item === maxBudgetProduct)
+                        item.productName !== "UNSPECIFIED PRODUCT" ||
+                        (item.productName === "UNSPECIFIED PRODUCT" && item === maxBudgetProduct)
                     );
                 }
 
@@ -244,12 +244,12 @@
                             -
                         </td>
                         
-                        <td data-field="product" style="text-align: left;">
+                        <td data-field="product" style="text-align: left; text-wrap: auto; line-height: normal;">
                             ${value.productCode} - ${value.productName}
                         </td>
                     `;
 
-                    if (value.productName === "Unspecified Product") {
+                    if (value.productName === "UNSPECIFIED PRODUCT") {
                         isUnspecified = 'disabled';
                         balanced = '-';
                         productColumn = `
@@ -259,12 +259,12 @@
 
                             <td style="padding: 8px;">
                                 <div class="input-group">
-                                    <input type="text" id="product_preview${key}" data-field="product" class="form-control" style="border-radius:0;width:130px;background-color:white;" readonly />
                                     <div class="input-group-append">
                                         <span id="product_container${key}" class="input-group-text form-control" data-toggle="modal" data-target="#myProductss" style="border-radius:0;cursor:pointer;" onclick="pickProduct(${key})">
                                             <i id="product_icon${key}" class="fas fa-gift"></i>
                                         </span>
                                     </div>
+                                    <input type="text" id="product_preview${key}" data-field="product" class="form-control" style="border-radius:0;width:130px;background-color:white;" readonly />
                                 </div>
                             </td>
                         `;
@@ -340,7 +340,7 @@
                             </td>
                             
                             <td style="text-align: center;">
-                                ${value.productName === "Unspecified Product" ? '-' : currency(value.quantityRemaining)}
+                                ${value.productName === "UNSPECIFIED PRODUCT" ? '-' : currency(value.quantityRemaining)}
                             </td>
                             
                             <td data-field="uom" style="text-align: center;">
@@ -787,8 +787,10 @@
             const id = dataRow.sys_ID;
             const code = dataRow.code;
             const name = dataRow.name;
-
+            const quantityUnitRefID = dataRow.quantityUnit_RefID;
+            
             $(`#product_RefID${indexProduct}`).val(id);
+            $(`#quantityUnit_RefID${indexProduct}`).val(quantityUnitRefID);
             $(`#product_preview${indexProduct}`).val(`${code} - ${name}`);
             $(`#quantity${indexProduct}`).prop('disabled', false);
             $(`#price${indexProduct}`).prop('disabled', false);

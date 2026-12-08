@@ -30,6 +30,7 @@ use App\Http\Controllers\Purchase\PurchaseRequisitionController;
 use App\Http\Controllers\Register\PrivilegeMenu\PrivilegeMenuController;
 
 use App\Http\Controllers\Sales\CustomerOrderController;
+use App\Http\Controllers\Sales\CombinedCustomerOrderBudgetController;
 
 use App\Http\Controllers\Process\Advance\AdvanceRequestController;
 use App\Http\Controllers\Process\Advance\AdvanceSettlementController;
@@ -1200,6 +1201,16 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
             ->name('CustomerOrder.ReportCustomerOrderToInvoice');
     });
     Route::resource('CustomerOrder', CustomerOrderController::class);
+
+    // COMBINED CUSTOMER ORDER & BUDGET
+    Route::controller(CombinedCustomerOrderBudgetController::class)->group(function () {
+        Route::post('CombinedCustomerOrderBudget/import', 'import')
+            ->name('CombinedCustomerOrderBudget.Import');
+
+        Route::get('CombinedCustomerOrderBudget/download', 'download')
+            ->name('CombinedCustomerOrderBudget.Download');
+    });
+    Route::resource('CombinedCustomerOrderBudget', CombinedCustomerOrderBudgetController::class);
 
     // SETTING
     Route::get('ColorMode', 'Setting\Mode\ColorModeController@ColorMode')->name('ColorMode');
