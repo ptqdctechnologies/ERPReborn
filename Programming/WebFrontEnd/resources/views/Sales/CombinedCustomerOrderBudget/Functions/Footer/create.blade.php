@@ -4,6 +4,12 @@
     let dataWorks = [];
     let dataCurrencies = [];
     let dataExcel = [];
+    let dataTimelineDate = [];
+    let indexSubBudget = null;
+    let indexWork = null;
+    let indexProduct = null;
+    let indexCurrency = null;
+    let indexStartDate = null;
     const documentTypeRefID = {!! json_encode($documentTypeRefID ?? '') !!};
     const defaultRow = {
         entities: {
@@ -63,6 +69,10 @@
 
     function findCurrencyByISOCode(codeToFind) {
         return dataCurrencies.find(item => item.ISOCode == codeToFind);
+    }
+
+    function findTimelineDateByCode(codeToFind) {
+        return dataTimelineDate.find(item => item && item.code == codeToFind);
     }
 
     function pickSubBudget(index) {
@@ -384,6 +394,154 @@
         });
     }
 
+    function renderTimeline() {
+        $('#table_timeline tbody').empty();
+
+        const groupingDataExcelByWork = dataExcel.reduce((acc, currentItem) => {
+            const validateSubBudgetValue = findSubBudgetByCode(
+                currentItem.entities.combinedBudgetSectionCode
+            );
+
+            const validateValue = findWorkByCode(
+                currentItem.entities.workCode
+            );
+
+            const isExist = acc.some(item =>
+                item.entities.combinedBudgetSectionCode === currentItem.entities.combinedBudgetSectionCode &&
+                item.entities.workCode === currentItem.entities.workCode
+            );
+
+            if (!isExist && validateSubBudgetValue && validateValue) {
+                acc.push(currentItem);
+            }
+
+            return acc;
+        }, []);
+
+        groupingDataExcelByWork.forEach((row, index) => {
+            const findDate = findTimelineDateByCode(row.entities.workCode);
+
+            let componentStartDate = `
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
+            `;
+
+            let componentEndDate = `
+                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
+            `;
+
+            if (findDate) {
+                componentStartDate = `
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                `;
+
+                componentEndDate = `
+                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
+                `;
+            }
+
+            $('#table_timeline tbody').append(`
+                <tr>
+                    <input type="hidden" id="projectSectionItemRefID${index}" name="data_timeline[${index}][projectSectionItemRefID]" class="form-control" value="${row.entities.combinedBudgetSection_RefID}" />
+                    <input type="hidden" id="workStructureRefID${index}" name="data_timeline[${index}][workStructureRefID]" class="form-control" value="${row.entities.work_RefID}" />
+                    
+                    <td style="padding: 5px;">
+                        <input type="text" id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
+                    </td><td style="padding: 5px;">
+                        <input type="text" id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
+                    </td>
+                    <td style="padding: 5px;">
+                        <div class="input-group date" id="dateTimelineStart${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
+                            <div>
+                                <div class="input-group-append" data-target="#dateTimelineStart${index}" data-toggle="datetimepicker" style="width: 27.78px; height: 21.8px;">
+                                    <div class="input-group-text" style="border-radius: unset; justify-content: center; width: inherit;">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="flex: 100%;">
+                                ${componentStartDate}
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 5px;">
+                        <div class="input-group date" id="dateTimelineEnd${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
+                            <div>
+                                <div class="input-group-append" data-target="#dateTimelineEnd${index}" data-toggle="datetimepicker" style="width: 27.78px; height: 21.8px;">
+                                    <div class="input-group-text" style="border-radius: unset; justify-content: center; width: inherit;">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="flex: 100%;">
+                                ${componentEndDate}
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+
+            $(`#dateTimelineStart${index}`).datetimepicker({
+                format: 'L',
+                widgetPositioning: {
+                    horizontal: 'auto',
+                    vertical: 'bottom'
+                }
+            });
+
+            $(`#dateTimelineStart${index}`).on('change.datetimepicker', function (e) {
+                const dateTimelineStart = document.getElementById(`dateStart${index}`);
+
+                if (dateTimelineStart.value) {
+                    const existingIndex = dataTimelineDate.findIndex(item => item.code === row.entities.workCode);
+
+                    if (existingIndex !== -1) {
+                        dataTimelineDate[existingIndex].start = dateTimelineStart.value;
+                    } else {
+                        dataTimelineDate.push({
+                            code: row.entities.workCode,
+                            start: dateTimelineStart.value
+                        });
+                    }
+
+                    $(`#dateStart${index}`).css({
+                        "background-color": "#e9ecef",
+                        "border": "1px solid #ced4da"
+                    });
+                }
+            });
+
+            $(`#dateTimelineEnd${index}`).datetimepicker({
+                format: 'L',
+                widgetPositioning: {
+                    horizontal: 'auto',
+                    vertical: 'bottom'
+                }
+            });
+
+            $(`#dateTimelineEnd${index}`).on('change.datetimepicker', function (e) {
+                const dateTimelineEnd = document.getElementById(`dateEnd${index}`);
+
+                if (dateTimelineEnd.value) {
+                    const existingIndex = dataTimelineDate.findIndex(item => item.code === row.entities.workCode);
+
+                    if (existingIndex !== -1) {
+                        dataTimelineDate[existingIndex].end = dateTimelineEnd.value;
+                    } else {
+                        dataTimelineDate.push({
+                            code: row.entities.workCode,
+                            end: dateTimelineEnd.value
+                        });
+                    }
+
+                    $(`#dateEnd${index}`).css({
+                        "background-color": "#e9ecef",
+                        "border": "1px solid #ced4da"
+                    });
+                }
+            });
+        });
+    }
+
     function renderBudgetTable() {
         const tbody = document.getElementById("tbody_table_import_from_excel");
         tbody.innerHTML = "";
@@ -613,6 +771,8 @@
 
             tbody.appendChild(tr);
         });
+
+        renderTimeline();
     }
 
     $('#excel_file').on('change', function () {
@@ -635,8 +795,6 @@
             processData: false,
             contentType: false,
             success: function (res) {
-                console.log('res', res);
-
                 $('#table_import_from_excel tbody').empty();
 
                 if (res.rows[0].length != 13) {
