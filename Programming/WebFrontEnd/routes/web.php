@@ -307,6 +307,9 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
 
         Route::get('SubBudgetCode/Group/create', 'createGroup')
             ->name('SubBudgetCode.Group.create');
+
+        Route::post('SubBudgetCode/Group/store', 'storeGroup')
+            ->name('SubBudgetCode.Group.store');
     });
     Route::resource('SubBudgetCode', SubBudgetCodeController::class);
 
