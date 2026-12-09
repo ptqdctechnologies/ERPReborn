@@ -69,7 +69,7 @@ namespace App\Models\Database\SchData_OLTP_Project
         public function setDataInsert(
             $varUserSession,
             string $varSysDataAnnotation = null, string $varSysDataValidityStartDateTimeTZ = null, string $varSysDataValidityFinishDateTimeTZ = null, int $varSysPartitionRemovableRecordKeyRefType = null, int $varSysBranch_RefID = null, $varSysBaseCurrency_RefID = null,
-            int $varProject_RefID = null, int $varProjectSectionType_RefID = null, string $varName = null, string $varCode = null
+            string $varDocumentDateTimeTZ = null, int $varLog_FileUpload_Pointer_RefID = null, int $varRequesterWorkerJobsPosition_RefID = null, int $varProject_RefID = null, int $varProjectSectionType_RefID = null, string $varName = null, string $varCode = null
             )
             {
             $varReturn =
@@ -89,6 +89,9 @@ namespace App\Models\Database\SchData_OLTP_Project
                             [$varSysBranch_RefID, 'bigint'],
                             [$varSysBaseCurrency_RefID, 'bigint'],
 
+                            [$varDocumentDateTimeTZ, 'timestamptz'],
+                            [$varLog_FileUpload_Pointer_RefID, 'bigint'],
+                            [$varRequesterWorkerJobsPosition_RefID, 'bigint'],
                             [$varProject_RefID, 'bigint'],
                             [$varProjectSectionType_RefID, 'bigint'],
                             [$varName, 'varchar'],

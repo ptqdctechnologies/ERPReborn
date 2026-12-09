@@ -89,6 +89,9 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\cr
                                         )
                                     ),
 
+                                    $varData['entities']['documentDateTimeTZ'],
+                                    $varData['entities']['log_FileUpload_Pointer_RefID'],
+                                    $varData['entities']['requesterWorkerJobsPosition_RefID'],
                                     $varData['entities']['project_RefID'],
                                     $varData['entities']['projectSectionType_RefID'],
                                     $varData['entities']['name'],
