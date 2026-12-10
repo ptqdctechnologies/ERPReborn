@@ -1907,9 +1907,75 @@ namespace App\Models\Database\SchData_OLTP_Finance
                             ]
                             )
                         );
+                // Description: Generate API.
+                $resultArray = $varReturn['data'];
+		        $totalPayment = 0;
+                foreach ($resultArray as $value) {
+                    $totalPayment += $value["TotalPayment"];
+                }
+                
+                // Description: Generate API.
+                $varReturn['data'] = [];
+                $idxArray = 0;
+                $sys_ID = 0;
+                foreach ($resultArray as $value) {
+                    if ($sys_ID != $value["Sys_ID_Detail"]) {
+                        $varReturn['data'][$idxArray]['Sys_ID_Header'] = $value["Sys_ID_Header"];
+                        $varReturn['data'][$idxArray]['BusinessDocument_RefID'] = $value["BusinessDocument_RefID"];
+                        $varReturn['data'][$idxArray]['BusinessDocumentNumber'] = $value["BusinessDocumentNumber"];
+                        $varReturn['data'][$idxArray]['BusinessDocumentTypeName'] = $value["BusinessDocumentTypeName"];
+                        $varReturn['data'][$idxArray]['Log_FileUpload_Pointer_RefID'] = $value["Log_FileUpload_Pointer_RefID"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetSectionDetail_RefID'] = $value["CombinedBudgetSectionDetail_RefID"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetCode'] = $value["CombinedBudgetCode"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetName'] = $value["CombinedBudgetName"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetSection_RefID'] = $value["CombinedBudgetSection_RefID"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetSectionCode'] = $value["CombinedBudgetSectionCode"];
+                        $varReturn['data'][$idxArray]['CombinedBudgetSectionName'] = $value["CombinedBudgetSectionName"];
+                        $varReturn['data'][$idxArray]['Date'] = $value["Date"];
+                        $varReturn['data'][$idxArray]['DateUpdate'] = $value["DateUpdate"];
+                        $varReturn['data'][$idxArray]['Requester_RefID'] = $value["Requester_RefID"];
+                        $varReturn['data'][$idxArray]['RequesterName'] = $value["RequesterName"];
+                        $varReturn['data'][$idxArray]['RequesterCode'] = $value["RequesterCode"];
+                        $varReturn['data'][$idxArray]['Beneficiary_RefID'] = $value["Beneficiary_RefID"];
+                        $varReturn['data'][$idxArray]['BeneficiaryName'] = $value["BeneficiaryName"];
+                        $varReturn['data'][$idxArray]['BeneficiaryCode'] = $value["BeneficiaryCode"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBankAccountNumber'] = $value["BeneficiaryBankAccountNumber"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBankAccountName'] = $value["BeneficiaryBankAccountName"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBankAccount_RefID'] = $value["BeneficiaryBankAccount_RefID"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBank_RefID'] = $value["BeneficiaryBank_RefID"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBankName'] = $value["BeneficiaryBankName"];
+                        $varReturn['data'][$idxArray]['BeneficiaryBankAcronym'] = $value["BeneficiaryBankAcronym"];
+                        $varReturn['data'][$idxArray]['Remarks_Header'] = $value["Remarks_Header"];
+                        $varReturn['data'][$idxArray]['Sys_ID_Detail'] = $value["Sys_ID_Detail"];
+                        $varReturn['data'][$idxArray]['Product_RefID'] = $value["Product_RefID"];
+                        $varReturn['data'][$idxArray]['ProductName'] = $value["ProductName"];
+                        $varReturn['data'][$idxArray]['ProductCode'] = $value["ProductCode"];
+                        $varReturn['data'][$idxArray]['Quantity'] = $value["Quantity"];
+                        $varReturn['data'][$idxArray]['QuantityUnit_RefID'] = $value["QuantityUnit_RefID"];
+                        $varReturn['data'][$idxArray]['QuantityUnitName'] = $value["QuantityUnitName"];
+                        $varReturn['data'][$idxArray]['ProductUnitPriceCurrency_RefID'] = $value["ProductUnitPriceCurrency_RefID"];
+                        $varReturn['data'][$idxArray]['ProductUnitPriceCurrencyISOCode'] = $value["ProductUnitPriceCurrencyISOCode"];
+                        $varReturn['data'][$idxArray]['productUnitPriceCurrencySymbol'] = $value["productUnitPriceCurrencySymbol"];
+                        $varReturn['data'][$idxArray]['ProductUnitPriceCurrencyValue'] = $value["ProductUnitPriceCurrencyValue"];
+                        $varReturn['data'][$idxArray]['ProductUnitPriceCurrencyExchangeRate'] = $value["ProductUnitPriceCurrencyExchangeRate"];
+                        $varReturn['data'][$idxArray]['ProductUnitPriceBaseCurrencyValue'] = $value["ProductUnitPriceBaseCurrencyValue"];
+                        $varReturn['data'][$idxArray]['PriceFinalCurrency_RefID'] = $value["PriceFinalCurrency_RefID"];
+                        $varReturn['data'][$idxArray]['PriceFinalCurrencyISOCode'] = $value["PriceFinalCurrencyISOCode"];
+                        $varReturn['data'][$idxArray]['PriceFinalCurrencySymbol'] = $value["PriceFinalCurrencySymbol"];
+                        $varReturn['data'][$idxArray]['PriceFinalCurrencyValue'] = $value["PriceFinalCurrencyValue"];
+                        $varReturn['data'][$idxArray]['PriceFinalCurrencyExchangeRate'] = $value["PriceFinalCurrencyExchangeRate"];
+                        $varReturn['data'][$idxArray]['PriceFinalBaseCurrencyValue'] = $value["PriceFinalBaseCurrencyValue"];
+                        $varReturn['data'][$idxArray]['CombinedBudget_RefID'] = $value["CombinedBudget_RefID"];
+                        $varReturn['data'][$idxArray]['DN_Value'] = $value["DN_Value"];
+                        $varReturn['data'][$idxArray]['TotalDebitNote'] = $value["TotalDebitNote"];
+                        $varReturn['data'][$idxArray]['TotalPayment'] = number_format($totalPayment, 2, '.', '');
+                        $sys_ID = $value["Sys_ID_Detail"];
+                        $idxArray++;
+                    }
+                }
 
                 return
-                    $varReturn;
+                    $varReturn['data'];
                 }
 
             catch (\Exception $ex) {
@@ -2098,7 +2164,7 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         $varReturn['data'][$idxArray]['combinedBudgetName'] = $value["CombinedBudgetName"];
                         $varReturn['data'][$idxArray]['combinedBudgetCode'] = $value["CombinedBudgetCode"];
                         $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
-                        $varReturn['data'][$idxArray]['totalPayment'] = $value["TotalPayment"];
+                        $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment, 2, '.', '');
                         $sys_ID = $value["Sys_ID"];
                         $idxArray++;
                     }
