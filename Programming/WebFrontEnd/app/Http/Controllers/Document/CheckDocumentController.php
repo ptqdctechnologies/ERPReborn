@@ -79,6 +79,7 @@ class CheckDocumentController extends Controller
                 $documentType === 'Supplier Form' ||
                 $documentType === 'Stock Opname Form' ||
                 $documentType === 'Material Disposal Form' ||
+                $documentType === 'Customer Order & Budget Form' ||
                 $documentType === 'Tax Recon Form'
             ) {
                 // JUST FOR TRIGGER, WHEN API KEY NOT READY
@@ -418,6 +419,45 @@ class CheckDocumentController extends Controller
                                     [
                                         'sys_ID' => 23456781,
                                         'sys_Text' => 'BDT/QDC/2025/000002',
+                                        'additionalData' => [
+                                            'combinedBudgetCode' => 'Q000196',
+                                            'combinedBudgetSectionCode' => '235'
+                                        ]
+                                    ],
+                                ]
+                            ]
+                        ]
+                    ]
+                ];
+                break;
+            case "Customer Order & Budget Form":
+                $varData = [
+                    'metadata' => [
+                        'HTTPStatusCode' => 200
+                    ],
+                    'data' => [
+                        'data' => [
+                            'header' => [
+                                'dataCount' => 1000,
+                                'pagination' => [
+                                    'pageSize' => 10,
+                                    'pageCount' => 80,
+                                    'pageShow' => 1
+                                ]
+                            ],
+                            'content' => [
+                                'itemList' => [
+                                    [
+                                        'sys_ID' => 12345678,
+                                        'sys_Text' => 'CBF/QDC/2026/000001',
+                                        'additionalData' => [
+                                            'combinedBudgetCode' => 'Q000196',
+                                            'combinedBudgetSectionCode' => '235'
+                                        ]
+                                    ],
+                                    [
+                                        'sys_ID' => 23456781,
+                                        'sys_Text' => 'CBF/QDC/2026/000002',
                                         'additionalData' => [
                                             'combinedBudgetCode' => 'Q000196',
                                             'combinedBudgetSectionCode' => '235'
