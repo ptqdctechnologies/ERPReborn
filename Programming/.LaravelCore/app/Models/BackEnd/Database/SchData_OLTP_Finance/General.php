@@ -1715,25 +1715,17 @@ namespace App\Models\Database\SchData_OLTP_Finance
 		    );
                 // Description: Generate API.
                 $resultArray = $varReturn['data'];
-                $idxArray0 = 0;
-                $sys_ID = 0;
 		        $totalPayment = 0;
-
-                foreach ($resultArray as $key => $value) {
-                    if ($sys_ID != $value["Sys_ID"]) {
-                        $totalPayment += $value["TotalPayment"];
-                        $sys_ID = $value["Sys_ID"];
-                        $idxArray0++;
-                    } else {
-                        $totalPayment += $value["TotalPayment"];
-                    }
+                foreach ($resultArray as $value) {
+                    $totalPayment += $value["TotalPayment"];
                 }
                 
                 // Description: Generate API.
                 $varReturn['data'] = [];
                 $idxArray = 0;
-
-                foreach ($resultArray as $key => $value) {
+                $sys_ID = 0;
+                foreach ($resultArray as $value) {
+                    if ($sys_ID != $value["Sys_ID"]) {
                     $varReturn['data'][$idxArray]['sys_ID'] = $value["Sys_ID"];
                     $varReturn['data'][$idxArray]['sys_PID'] = $value["Sys_PID"];
                     $varReturn['data'][$idxArray]['sys_SID'] = $value["Sys_SID"];
@@ -1806,7 +1798,10 @@ namespace App\Models\Database\SchData_OLTP_Finance
                     $varReturn['data'][$idxArray]['totalUnsettled'] = $value["TotalUnsettled"];
                     $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment, 2, '.', '');
                     $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
-                    $varReturn['data'][$idxArray]['orderSequence'] = $value["OrderSequence"];   
+                    $varReturn['data'][$idxArray]['orderSequence'] = $value["OrderSequence"];
+                    $sys_ID = $value["Sys_ID"];
+                    $idxArray++;
+                    }
                 }
 
                 return
