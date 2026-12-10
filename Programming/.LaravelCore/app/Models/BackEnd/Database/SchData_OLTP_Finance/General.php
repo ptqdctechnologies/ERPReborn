@@ -2278,10 +2278,17 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         }
                     }
 
+                    $totalPayment = 0;
+                    foreach ($resultArray as $value) {
+                        $totalPayment += $value["TotalPayment"];
+                    }
+
                     // Description: Generate API.
                     $varReturn['data'] = [];
                     $idxArray = 0;
+                $sys_ID = 0;
                     foreach ($resultArray as $key => $value) {
+                    if ($sys_ID != $value["Sys_ID"]) { 
                         $varReturn['data'][$idxArray]['documentNumber'] = $value["DocumentNumber"];
                         $varReturn['data'][$idxArray]['date'] = $value["Date"];
                         $varReturn['data'][$idxArray]['po_Number'] = $value["PO_Number"];
@@ -2355,12 +2362,14 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         $varReturn['data'][$idxArray]['workCode'] = $value["WorkCode"];
                         $varReturn['data'][$idxArray]['workName'] = $value["WorkName"];
                         $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
-                        $varReturn['data'][$idxArray]['totalPayment'] = $value["TotalPayment"];
+                        $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment, 2, '.', '');
                         $varReturn['data'][$idxArray]['combinedBudgetCode'] = $value["CombinedBudgetCode"];
                         $varReturn['data'][$idxArray]['combinedBudgetName'] = $value["CombinedBudgetName"];
                         $varReturn['data'][$idxArray]['combinedBudgetSectionCode'] = $value["CombinedBudgetSectionCode"];
-                        $varReturn['data'][$idxArray]['combinedBudgetSectionName'] = $value["CombinedBudgetSectionName"];
+			$varReturn['data'][$idxArray]['combinedBudgetSectionName'] = $value["CombinedBudgetSectionName"];
+			$sys_ID = $value["Sys_ID"];
                         $idxArray++;
+                    }
                     }
 
                 return
