@@ -2048,9 +2048,64 @@ namespace App\Models\Database\SchData_OLTP_Finance
                             ]
                             )
                         );
+                // Description: Generate API.
+                $resultArray = $varReturn['data'];
+		        $totalPayment = 0;
+                foreach ($resultArray as $value) {
+                    $totalPayment += $value["TotalPayment"];
+                }
+                
+                // Description: Generate API.
+                $varReturn['data'] = [];
+                $idxArray = 0;
+                $sys_ID = 0;
+                foreach ($resultArray as $value) {
+                    if ($sys_ID != $value["Sys_ID"]) {                        
+                        $varReturn['data'][$idxArray]['sys_ID'] = $value["Sys_ID"];
+                        $varReturn['data'][$idxArray]['businessDocument_RefID'] = $value["BusinessDocument_RefID"];
+                        $varReturn['data'][$idxArray]['businessDocumentNumber'] = $value["BusinessDocumentNumber"];
+                        $varReturn['data'][$idxArray]['businessDocumentTypeName'] = $value["BusinessDocumentTypeName"];
+                        $varReturn['data'][$idxArray]['log_FileUpload_Pointer_RefID'] = $value["Log_FileUpload_Pointer_RefID"];
+                        $varReturn['data'][$idxArray]['date'] = $value["Date"];
+                        $varReturn['data'][$idxArray]['dateUpdate'] = $value["DateUpdate"];
+                        $varReturn['data'][$idxArray]['creditor_RefID'] = $value["Creditor_RefID"];
+                        $varReturn['data'][$idxArray]['creditorName'] = $value["CreditorName"];
+                        $varReturn['data'][$idxArray]['debitor_RefID'] = $value["Debitor_RefID"];
+                        $varReturn['data'][$idxArray]['debitorName'] = $value["DebitorName"];
+                        $varReturn['data'][$idxArray]['notes'] = $value["Notes"];
+                        $varReturn['data'][$idxArray]['principleLoan'] = $value["PrincipleLoan"];
+                        $varReturn['data'][$idxArray]['lendingRate'] = $value["LendingRate"];
+                        $varReturn['data'][$idxArray]['currency_RefID'] = $value["Currency_RefID"];
+                        $varReturn['data'][$idxArray]['isoCode'] = $value["ISOCode"];
+                        $varReturn['data'][$idxArray]['symbol'] = $value["Symbol"];
+                        $varReturn['data'][$idxArray]['currencyExchangeRate'] = $value["CurrencyExchangeRate"];
+                        $varReturn['data'][$idxArray]['coa_Code'] = $value["COA_Code"];
+                        $varReturn['data'][$idxArray]['coa_Name'] = $value["COA_Name"];
+                        $varReturn['data'][$idxArray]['coa_RefID'] = $value["COA_RefID"];
+                        $varReturn['data'][$idxArray]['currencyName'] = $value["CurrencyName"];
+                        $varReturn['data'][$idxArray]['totalLoan'] = $value["TotalLoan"];
+                        $varReturn['data'][$idxArray]['loanTerm'] = $value["LoanTerm"];
+                        $varReturn['data'][$idxArray]['loanDate'] = $value["LoanDate"];
+                        $varReturn['data'][$idxArray]['bank_RefID'] = $value["Bank_RefID"];
+                        $varReturn['data'][$idxArray]['bankCode'] = $value["BankCode"];
+                        $varReturn['data'][$idxArray]['bankName'] = $value["BankName"];
+                        $varReturn['data'][$idxArray]['bankAccount_RefID'] = $value["BankAccount_RefID"];
+                        $varReturn['data'][$idxArray]['bankAccountNumber'] = $value["BankAccountNumber"];
+                        $varReturn['data'][$idxArray]['bankAccountName'] = $value["BankAccountName"];
+                        $varReturn['data'][$idxArray]['loan_RefID'] = $value["Loan_RefID"];
+                        $varReturn['data'][$idxArray]['loanType'] = $value["LoanType"];
+                        $varReturn['data'][$idxArray]['combinedBudget_RefID'] = $value["CombinedBudget_RefID"];
+                        $varReturn['data'][$idxArray]['combinedBudgetName'] = $value["CombinedBudgetName"];
+                        $varReturn['data'][$idxArray]['combinedBudgetCode'] = $value["CombinedBudgetCode"];
+                        $varReturn['data'][$idxArray]['totalTransactions'] = $value["TotalTransactions"];
+                        $varReturn['data'][$idxArray]['totalPayment'] = $value["TotalPayment"];
+                        $sys_ID = $value["Sys_ID"];
+                        $idxArray++;
+                    }
+                }
 
                 return
-                    $varReturn;
+                    $varReturn['data'];
                 }
 
             catch (\Exception $ex) {
