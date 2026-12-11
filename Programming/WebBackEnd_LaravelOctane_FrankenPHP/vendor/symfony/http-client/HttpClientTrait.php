@@ -17,6 +17,7 @@ use Symfony\Component\HttpClient\Internal\ArrayBodyCaster;
 use Symfony\Component\HttpClient\Internal\Dechunker;
 use Symfony\Component\HttpClient\Response\StreamWrapper;
 use Symfony\Component\Mime\MimeTypes;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * Provides the common logic from writing HttpClientInterface implementations.
@@ -33,6 +34,7 @@ trait HttpClientTrait
     {
         $clone = clone $this;
         $clone->defaultOptions = self::mergeDefaultOptions($options, $this->defaultOptions);
+        $clone->defaultOptions['query'] = self::mergeDefaultQuery($clone->defaultOptions['query'], $this->defaultOptions['query'] ?? []);
 
         return $clone;
     }
@@ -149,7 +151,7 @@ trait HttpClientTrait
                 throw new InvalidArgumentException(\sprintf('Option "auth_bearer" must be a string, "%s" given.', get_debug_type($options['auth_bearer'])));
             }
             if (preg_match('{[^\x21-\x7E]}', $options['auth_bearer'])) {
-                throw new InvalidArgumentException('Invalid character found in option "auth_bearer": '.json_encode($options['auth_bearer']).'.');
+                throw new InvalidArgumentException('Invalid character found in option "auth_bearer".');
             }
         }
 
@@ -208,7 +210,8 @@ trait HttpClientTrait
      */
     private static function mergeDefaultOptions(array $options, array $defaultOptions, bool $allowExtraOptions = false): array
     {
-        $options['normalized_headers'] = self::normalizeHeaders($options['headers'] ?? []);
+        // Headers removed before a decorator forwarded the options must not get their default value back
+        $options['normalized_headers'] = self::normalizeHeaders($options['headers'] ?? []) + array_filter($options['normalized_headers'] ?? [], static fn ($h) => [] === $h);
 
         if ($options['extra']['skip_default_credentials'] ?? false) {
             // Set by NoPrivateNetworkHttpClient on redirects to other origins, for the decorated client and the ones it decorates
@@ -237,6 +240,11 @@ trait HttpClientTrait
 
         // Option "query" is never inherited from defaults
         $options['query'] ??= [];
+
+        if (isset($options['extra']['on_default_max_redirects'], $defaultOptions['max_redirects']) && HttpClientInterface::OPTIONS_DEFAULTS['max_redirects'] !== $defaultOptions['max_redirects']) {
+            // Set by NoPrivateNetworkHttpClient, which follows redirects itself, to apply the limit that the client it decorates sets by default
+            $options['extra']['on_default_max_redirects']((int) $defaultOptions['max_redirects']);
+        }
 
         $options += $defaultOptions;
 
@@ -315,13 +323,14 @@ trait HttpClientTrait
     private static function normalizeHeaders(array $headers): array
     {
         $normalizedHeaders = [];
+        $lines = [];
 
         foreach ($headers as $name => $values) {
             if ($values instanceof \Stringable) {
                 $values = (string) $values;
             }
 
-            if (\is_int($name)) {
+            if ($isLine = \is_int($name)) {
                 if (!\is_string($values)) {
                     throw new InvalidArgumentException(\sprintf('Invalid value for header "%s": expected string, "%s" given.', $name, get_debug_type($values)));
                 }
@@ -336,13 +345,18 @@ trait HttpClientTrait
             }
 
             $lcName = strtolower($name);
-            $normalizedHeaders[$lcName] = [];
+
+            // A line adds a value to the previous lines of the same header, anything else replaces the previous values
+            if (!$isLine || !($lines[$lcName] ?? false)) {
+                $normalizedHeaders[$lcName] = [];
+            }
+            $lines[$lcName] = $isLine;
 
             foreach ($values as $value) {
                 $normalizedHeaders[$lcName][] = $value = $name.': '.$value;
 
                 if (\strlen($value) !== strcspn($value, "\r\n\0")) {
-                    throw new InvalidArgumentException(\sprintf('Invalid header: CR/LF/NUL found in "%s".', $value));
+                    throw new InvalidArgumentException(\strlen($name) !== strcspn($name, "\r\n\0") ? 'Invalid header name: CR/LF/NUL found.' : \sprintf('Invalid value for header "%s": CR/LF/NUL found.', $name));
                 }
             }
         }
@@ -360,12 +374,9 @@ trait HttpClientTrait
     private static function normalizeBody($body, array &$normalizedHeaders = [])
     {
         if (\is_array($body)) {
-            static $cookie;
-
             $streams = [];
-            $body = ArrayBodyCaster::cast($body, static function ($stream) use (&$streams, &$cookie) {
-                $cookie = hash('xxh128', $cookie ??= random_bytes(8), true);
-                $k = substr(strtr(base64_encode($cookie), '+/', '-_'), 0, -2);
+            $body = ArrayBodyCaster::cast($body, static function ($stream) use (&$streams) {
+                $k = substr(strtr(base64_encode(random_bytes(16)), '+/', '-_'), 0, -2);
                 $streams[$k] = $stream;
 
                 return $k;
@@ -386,7 +397,7 @@ trait HttpClientTrait
             if (preg_match('{multipart/form-data; boundary=(?|"([^"\r\n]++)"|([-!#$%&\'*+.^_`|~_A-Za-z0-9]++))}', $normalizedHeaders['content-type'][0] ?? '', $boundary)) {
                 $boundary = $boundary[1];
             } else {
-                $boundary = substr(strtr(base64_encode($cookie ??= random_bytes(8)), '+/', '-_'), 0, -2);
+                $boundary = substr(strtr(base64_encode(random_bytes(16)), '+/', '-_'), 0, -2);
                 $normalizedHeaders['content-type'] = ['Content-Type: multipart/form-data; boundary='.$boundary];
             }
 
@@ -590,11 +601,11 @@ trait HttpClientTrait
         $givenUrl = $url;
 
         if (null !== $base && '' === ($base['scheme'] ?? '').($base['authority'] ?? '')) {
-            throw new InvalidArgumentException(\sprintf('Invalid "base_uri" option: host or scheme is missing in "%s".', implode('', $base)));
+            throw new InvalidArgumentException(\sprintf('Invalid "base_uri" option: host or scheme is missing%s.', self::quoteUrlForMessage(implode('', $base), ' in ')));
         }
 
         if (null === $url['scheme'] && (null === $base || null === $base['scheme'])) {
-            throw new InvalidArgumentException(\sprintf('Invalid URL: scheme is missing in "%s". Did you forget to add "http(s)://"?', implode('', $base ?? $url)));
+            throw new InvalidArgumentException(\sprintf('Invalid URL: scheme is missing%s. Did you forget to add "http(s)://"?', self::quoteUrlForMessage(implode('', $base ?? $url), ' in ')));
         }
 
         if (null === $base && '' === $url['scheme'].$url['authority']) {
@@ -643,7 +654,7 @@ trait HttpClientTrait
         }
 
         if (null !== $url['scheme'] && null === $url['authority']) {
-            throw new InvalidArgumentException(\sprintf('Invalid URL: host is missing in "%s".', implode('', $givenUrl)));
+            throw new InvalidArgumentException(\sprintf('Invalid URL: host is missing%s.', self::quoteUrlForMessage(implode('', $givenUrl), ' in ')));
         }
 
         return $url;
@@ -657,19 +668,19 @@ trait HttpClientTrait
     private static function parseUrl(string $url, array $query = [], array $allowedSchemes = ['http' => 80, 'https' => 443]): array
     {
         if (false !== ($i = strpos($url, '\\')) && $i < strcspn($url, '?#')) {
-            throw new InvalidArgumentException(\sprintf('Malformed URL "%s": backslashes are not allowed.', $url));
+            throw new InvalidArgumentException(\sprintf('Malformed URL%s: backslashes are not allowed.', self::quoteUrlForMessage($url)));
         }
         if (\strlen($url) !== strcspn($url, "\r\n\t")) {
-            throw new InvalidArgumentException(\sprintf('Malformed URL "%s": CR/LF/TAB characters are not allowed.', $url));
+            throw new InvalidArgumentException(\sprintf('Malformed URL%s: CR/LF/TAB characters are not allowed.', self::quoteUrlForMessage($url)));
         }
         if ('' !== $url && (\ord($url[0]) <= 32 || \ord($url[-1]) <= 32)) {
-            throw new InvalidArgumentException(\sprintf('Malformed URL "%s": leading/trailing ASCII control characters or spaces are not allowed.', $url));
+            throw new InvalidArgumentException(\sprintf('Malformed URL%s: leading/trailing ASCII control characters or spaces are not allowed.', self::quoteUrlForMessage($url)));
         }
 
         $tail = '';
 
         if (false === $parts = parse_url(\strlen($url) !== strcspn($url, '?#') ? $url : $url.$tail = '#')) {
-            throw new InvalidArgumentException(\sprintf('Malformed URL "%s".', $url));
+            throw new InvalidArgumentException(\sprintf('Malformed URL%s.', self::quoteUrlForMessage($url)));
         }
 
         if ($query) {
@@ -689,7 +700,7 @@ trait HttpClientTrait
 
         if (null !== $scheme) {
             if (!isset($allowedSchemes[$scheme = strtolower($scheme)])) {
-                throw new InvalidArgumentException(\sprintf('Unsupported scheme in "%s": "%s" expected.', $url, implode('" or "', array_keys($allowedSchemes))));
+                throw new InvalidArgumentException(\sprintf('Unsupported scheme%s: "%s" expected.', self::quoteUrlForMessage($url, ' in '), implode('" or "', array_keys($allowedSchemes))));
             }
 
             $port = $allowedSchemes[$scheme] === $port ? 0 : $port;
@@ -735,25 +746,30 @@ trait HttpClientTrait
      */
     private static function removeDotSegments(string $path): string
     {
-        $result = '';
+        if (str_ends_with($path, '/.') || str_ends_with($path, '/..')) {
+            $path .= '/';
+        }
 
-        while (!\in_array($path, ['', '.', '..'], true)) {
-            if ('.' === $path[0] && (str_starts_with($path, $p = '../') || str_starts_with($path, $p = './'))) {
-                $path = substr($path, \strlen($p));
-            } elseif ('/.' === $path || str_starts_with($path, '/./')) {
-                $path = substr_replace($path, '/', 0, 3);
-            } elseif ('/..' === $path || str_starts_with($path, '/../')) {
-                $i = strrpos($result, '/');
-                $result = $i ? substr($result, 0, $i) : '';
-                $path = substr_replace($path, '/', 0, 4);
+        // Read the path at an offset and collect the result as a list of segments, to keep the cost linear
+        $segments = [];
+        $i = 0;
+
+        while (!\in_array($p = substr($path, $i, 4), ['', '.', '..'], true)) {
+            if ('.' === $p[0] && (str_starts_with($p, $s = '../') || str_starts_with($p, $s = './'))) {
+                $i += \strlen($s);
+            } elseif (str_starts_with($p, '/./')) {
+                $i += 2;
+            } elseif ('/../' === $p) {
+                array_pop($segments);
+                $i += 3;
             } else {
-                $i = strpos($path, '/', 1) ?: \strlen($path);
-                $result .= substr($path, 0, $i);
-                $path = substr($path, $i);
+                $j = strpos($path, '/', 1 + $i) ?: \strlen($path);
+                $segments[] = substr($path, $i, $j - $i);
+                $i = $j;
             }
         }
 
-        return $result;
+        return implode('', $segments);
     }
 
     /**
@@ -813,6 +829,14 @@ trait HttpClientTrait
         }
 
         return implode('&', $replace ? array_replace($query, $queryArray) : ($query + $queryArray));
+    }
+
+    /**
+     * Merges the "query" option with the one of the default options, the former taking precedence.
+     */
+    private static function mergeDefaultQuery(array $query, array $defaultQuery): array
+    {
+        return $query + $defaultQuery;
     }
 
     /**
@@ -877,5 +901,13 @@ trait HttpClientTrait
         }
 
         return $contentType && preg_match('#^(?:text/|application/(?:.+\+)?(?:json|xml)$)#i', $contentType);
+    }
+
+    /**
+     * Quotes a URL for an exception message, or returns an empty string when the URL might contain credentials.
+     */
+    private static function quoteUrlForMessage(string $url, string $prefix = ' '): string
+    {
+        return str_contains($url, '@') ? '' : $prefix.'"'.$url.'"';
     }
 }

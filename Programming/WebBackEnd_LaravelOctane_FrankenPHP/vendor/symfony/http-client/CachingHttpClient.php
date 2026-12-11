@@ -149,7 +149,15 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
             return $this->client->request($method, $url, $options);
         }
 
+        $givenOptions = $options;
         [$url, $options] = self::prepareRequest($method, $url, $options, $this->defaultOptions);
+
+        // Credentials removed by the request must not be added back by the decorated client
+        foreach (['auth_basic', 'auth_bearer'] as $name) {
+            if (\array_key_exists($name, $givenOptions) && !$givenOptions[$name]) {
+                $options[$name] = null;
+            }
+        }
 
         $url = implode('', $url);
         $fullUrlTag = self::hash($url);
@@ -266,6 +274,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
             static $attemptTag = null;
             static $firstChunkKey = null;
             static $chunkKey = null;
+            static $buffer = '';
 
             if (null !== $chunk->getError() || $chunk->isTimeout()) {
                 null !== $attemptTag && $this->cache->invalidateTags([$attemptTag]);
@@ -298,10 +307,9 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                 return;
             }
 
-            $headers = $context->getHeaders();
-
             if ($chunk->isFirst()) {
                 $statusCode = $context->getStatusCode();
+                $headers = $context->getHeaders();
 
                 $attemptTag = self::generateChunkKey();
 
@@ -422,6 +430,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                 }, \INF);
 
                 $firstChunkKey = $chunkKey = self::generateChunkKey();
+                $buffer = '';
 
                 yield $chunk;
 
@@ -436,6 +445,8 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
             }
 
             if ($chunk->isLast()) {
+                $headers = $context->getHeaders();
+
                 // The last chunk comes before the full body when the response is canceled or destructed, or when the decorated client cancels it, unless there is no body
                 $canceled = $context->getInfo('canceled') || $context->getResponse()->getInfo('canceled');
 
@@ -447,11 +458,12 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                     return;
                 }
 
-                $this->cache->get($chunkKey, static function (ItemInterface $item) use ($expiresAt, $fullUrlTag, $metadataKey, $chunk, $attemptTag): array {
+                $buffer .= $chunk->getContent();
+                $this->cache->get($chunkKey, static function (ItemInterface $item) use ($expiresAt, $fullUrlTag, $metadataKey, $buffer, $attemptTag): array {
                     $item->tag([$fullUrlTag, $metadataKey, $attemptTag])->expiresAt($expiresAt);
 
                     return [
-                        'content' => $chunk->getContent(),
+                        'content' => $buffer,
                         'next_chunk' => null,
                     ];
                 }, \INF);
@@ -477,16 +489,26 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                 return;
             }
 
+            // the number of cache items must not depend on how the server chunks the body
+            $buffer .= $chunk->getContent();
+
+            if (\strlen($buffer) < self::$CHUNK_SIZE) {
+                yield $chunk;
+
+                return;
+            }
+
             $nextChunkKey = self::generateChunkKey();
-            $this->cache->get($chunkKey, static function (ItemInterface $item) use ($expiresAt, $fullUrlTag, $metadataKey, $attemptTag, $chunk, $nextChunkKey): array {
+            $this->cache->get($chunkKey, static function (ItemInterface $item) use ($expiresAt, $fullUrlTag, $metadataKey, $attemptTag, $buffer, $nextChunkKey): array {
                 $item->tag([$fullUrlTag, $metadataKey, $attemptTag])->expiresAt($expiresAt);
 
                 return [
-                    'content' => $chunk->getContent(),
+                    'content' => $buffer,
                     'next_chunk' => $nextChunkKey,
                 ];
             }, \INF);
             $chunkKey = $nextChunkKey;
+            $buffer = '';
 
             yield $chunk;
         };
@@ -513,6 +535,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
         }
 
         $clone->defaultOptions = self::mergeDefaultOptions($defaultOptions, $this->defaultOptions, true);
+        $clone->defaultOptions['query'] = self::mergeDefaultQuery($clone->defaultOptions['query'], $this->defaultOptions['query'] ?? []);
 
         // Requests are forwarded with the body computed from the "json" option, so the decorated client must not get it
         unset($options['json']);
@@ -1244,18 +1267,26 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
         }
 
         $body = [];
+        $buffer = '';
         $chunk = $cachedData;
 
         try {
             while (null !== $chunk['next_chunk']) {
                 $chunk = $cache->get($chunk['next_chunk'], $callback, $beta);
+                $buffer .= $chunk['content'];
 
-                if ('' !== $chunk['content']) {
-                    $body[] = $chunk['content'];
+                // entries stored by previous versions can have one item per received chunk
+                if (\strlen($buffer) >= self::$CHUNK_SIZE) {
+                    $body[] = $buffer;
+                    $buffer = '';
                 }
             }
         } catch (ChunkCacheItemNotFoundException) {
             return null;
+        }
+
+        if ('' !== $buffer) {
+            $body[] = $buffer;
         }
 
         return $body;

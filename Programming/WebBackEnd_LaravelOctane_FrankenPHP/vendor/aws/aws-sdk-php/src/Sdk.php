@@ -832,6 +832,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionSsm(array $args = [])
  * @method \Aws\SsmSap\SsmSapClient createSsmSap(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionSsmSap(array $args = [])
+ * @method \Aws\Startups\StartupsClient createStartups(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionStartups(array $args = [])
  * @method \Aws\StorageGateway\StorageGatewayClient createStorageGateway(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionStorageGateway(array $args = [])
  * @method \Aws\Sts\StsClient createSts(array $args = [])
@@ -917,7 +919,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.412.1';
+    const VERSION = '3.413.2';
 
     /** @var array Arguments for creating clients */
     private $args;
