@@ -58,6 +58,11 @@ class DocumentTypeMapper
                 'key' => 'transaction.read.dataList.finance.getCreditNoteDetail',
                 'parameter' => ['creditNote_RefID' => (int) $referenceId]
             ],
+            'Customer Order & Budget Form' => [
+                'key' => '',
+                'parameter' => [],
+                'businessDocument_RefID' => (int) 74000000021494
+            ],
             'Debit Note Form' => [
                 'key' => 'transaction.read.dataList.finance.getDebitNoteDetail',
                 'parameter' => ['debitNote_RefID' => (int) $referenceId]
@@ -289,6 +294,27 @@ class DocumentTypeMapper
                 ],
                 'transactionType' => 'CREDIT NOTE',
                 'businessDocument_RefID' => $dataDetail['BusinessDocument_RefID'] ?? '',
+            ],
+            'Customer Order & Budget Form' => [
+                'dataHeader' => [
+                    'date' => date('Y-m-d'),
+                    'dateUpdate' => '',
+                    'budgetCode' => 'Q000062',
+                    'budgetName' => 'XL Microcell 2007',
+                    'fileID' => null
+                ],
+                'components' => [
+                    'detail' => 'Components.CombinedCustomerOrderBudgetDetailDocument',
+                    'table' => 'Components.CombinedCustomerOrderBudgetDetailDocumentTable',
+                    'additional_two' => 'Components.CombinedCustomerOrderBudgetDetailDocumentTimelineTable',
+                ],
+                'resubmit' => [
+                    'url' => '',
+                    'name' => '',
+                    'value' => ''
+                ],
+                'transactionType' => 'Combined Customer Order & Budget',
+                'businessDocument_RefID' => '',
             ],
             'Debit Note Form' => [
                 'dataHeader' => [
