@@ -99,6 +99,13 @@
                                                                 ],
                                                                 "minimum": 0
                                                             },
+                                                            "qtyLoss": {
+                                                                "type": [
+                                                                    "number",
+                                                                    "null"
+                                                                ],
+                                                                "minimum": 0
+                                                            },
                                                             "quantityUnit_RefID": {
                                                                 "type": [
                                                                     "integer",
@@ -135,6 +142,7 @@
                                                         "required": [
                                                             "qtyGood",
                                                             "qtyReject",
+                                                            "qtyLoss",
                                                             "quantityUnit_RefID",
                                                             "product_RefID",
                                                             "remarks",
