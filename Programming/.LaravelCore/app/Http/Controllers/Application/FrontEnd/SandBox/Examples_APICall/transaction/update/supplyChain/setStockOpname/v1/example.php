@@ -44,7 +44,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
 
                     //-----[ DATA ]-----( START )-----
                     [
-                        'recordID' => 303000000000005,
+                        'recordID' => 303000000000008,
                         'entities' => [
                             "documentDateTimeTZ" => '2026-11-12',
                             "type" => 'WAREHOUSE',
@@ -52,13 +52,26 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                 "itemList" => [
                                     "items" => [
                                         [
-                                            "recordID" => 316000000000001,
+                                            "recordID" => 316000000000006,
                                             "entities" => [
                                                 "qtyGood" => 1.00,
                                                 "qtyReject" => 1.00,
+                                                "qtyLoss" => 1.00,
                                                 "quantityUnit_RefID" => 73000000000001,
                                                 "product_RefID" => 88000000000002,
                                                 "remarks" => 'Catatan Pertama',
+                                                "warehouse_RefID" => 173000000000001
+                                            ]
+                                        ],
+                                        [
+                                            "recordID" => 316000000000005,
+                                            "entities" => [
+                                                "qtyGood" => 1.00,
+                                                "qtyReject" => 1.00,
+                                                "qtyLoss" => 1.00,
+                                                "quantityUnit_RefID" => 73000000000001,
+                                                "product_RefID" => 88000000000002,
+                                                "remarks" => 'Catatan Kedua',
                                                 "warehouse_RefID" => 173000000000001
                                             ]
                                         ]

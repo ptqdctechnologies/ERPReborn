@@ -54,6 +54,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             "entities" => [
                                                 "qtyGood" => 1.00,
                                                 "qtyReject" => 1.00,
+                                                "qtyLoss" => 1.00,
                                                 "quantityUnit_RefID" => 73000000000001,
                                                 "product_RefID" => 88000000000002,
                                                 "remarks" => 'Catatan Pertama',
@@ -64,6 +65,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             "entities" => [
                                                 "qtyGood" => 2.00,
                                                 "qtyReject" => 2.00,
+                                                "qtyLoss" => 2.00,
                                                 "quantityUnit_RefID" => 73000000000001,
                                                 "product_RefID" => 88000000000002,
                                                 "remarks" => 'Catatan Keduua',

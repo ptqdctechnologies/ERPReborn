@@ -447,23 +447,23 @@
                 Utils.removeCommas($(`#${field}${index}`).val())
             );
 
-        const transValue = getValue('trans_value');
+        const unpaidValue = getValue('unpaid_value');
         const paymentValue = getValue('payment_value');
 
-        if (paymentValue > transValue) {
+        if (paymentValue > unpaidValue) {
             paymentInput.val('');
             $(`#balance_value${index}`).val('');
 
             updateField(index, 'payment_value', '');
             updateField(index, 'balance_value', '');
 
-            ErrorNotif("Payment is over Transaction Value !");
+            ErrorNotif("Payment is over Unpaid Value !");
 
             return;
         }
 
         const balanceValue =
-            (Math.round(transValue * 100) -
+            (Math.round(unpaidValue * 100) -
                 Math.round(paymentValue * 100)) / 100;
 
         $(`#balance_value${index}`).val(currency(balanceValue));

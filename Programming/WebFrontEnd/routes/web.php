@@ -1212,6 +1212,9 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
 
         Route::get('CombinedCustomerOrderBudget/download', 'download')
             ->name('CombinedCustomerOrderBudget.Download');
+
+        Route::get('CombinedCustomerOrderBudget/report/summary', 'summary')
+            ->name('CombinedCustomerOrderBudget.Report.Summary');
     });
     Route::resource('CombinedCustomerOrderBudget', CombinedCustomerOrderBudgetController::class);
 

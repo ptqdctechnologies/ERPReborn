@@ -80,4 +80,19 @@ class CombinedCustomerOrderBudgetController extends Controller
     public function destroy($id)
     {
     }
+
+    public function summary()
+    {
+        $documentTypeRefID = $this->GetBusinessDocumentsTypeFromRedis('Advance Form');
+        $sessionOrganizationalDepartmentName = Session::get('SessionOrganizationalDepartmentName');
+        $sessionOrganizationalJobPositionName = Session::get('SessionOrganizationalJobPositionName');
+
+        $compact = [
+            'documentTypeRefID' => $documentTypeRefID,
+            'sessionOrganizationalDepartmentName' => $sessionOrganizationalDepartmentName,
+            'sessionOrganizationalJobPositionName' => $sessionOrganizationalJobPositionName
+        ];
+
+        return view('Sales.CombinedCustomerOrderBudget.Reports.summary', $compact);
+    }
 }

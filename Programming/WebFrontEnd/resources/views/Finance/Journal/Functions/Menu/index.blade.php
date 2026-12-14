@@ -18,13 +18,13 @@
                                 <li class="nav-item">
                                     <a id="create_journal" href="{{ route('Journal.create') }}" class="nav-link"
                                         style="color:white;padding-bottom:10px;">
-                                        <i class="far fa-file nav-icon-sm"> Create Journal</i>
+                                        <i class="far fa-file nav-icon-sm"> Create Cash & Bank</i>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a id="revision_journal" href="javascript:;" class="nav-link" data-toggle="modal"
                                         data-target="#journalRevisionModal" style="color:white;padding-bottom:10px;">
-                                        <i class="far fa-file nav-icon-sm"> Revision Journal</i>
+                                        <i class="far fa-file nav-icon-sm"> Revision Cash & Bank</i>
                                     </a>
                                 </li>
                             </ul>
