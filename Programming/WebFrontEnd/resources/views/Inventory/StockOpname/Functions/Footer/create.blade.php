@@ -22,7 +22,7 @@
             $('.containerTypeAll').hide();
         }
     }
-
+    
     function calculateStockOpname() {
         let shortageCount = 0;
         let totalReject = 0;
@@ -31,11 +31,11 @@
         $('#tableStockOpname tbody tr').each(function () {
             let row = $(this);
 
-            let good = Utils.parseFloatSafe(Utils.removeCommas(row.find('.qty-good').val() || 0));
+            let good = parseFloat(String(row.find('.qty-good').val() || 0).replace(/,/g, '')) || 0;
 
-            let reject = Utils.parseFloatSafe(Utils.removeCommas(row.find('.qty-reject').val() || 0));
+            let reject = parseFloat(String(row.find('.qty-reject').val() || 0).replace(/,/g, '')) || 0;
 
-            let system = Utils.parseFloatSafe(Utils.removeCommas(row.find('[id^="system_"]').text() || 0));
+            let system = parseFloat(String(row.find('[id^="system_"]').text() || 0).replace(/,/g, '')) || 0;
 
             let total = good + reject;
 
@@ -50,19 +50,7 @@
                     });
 
                 countedItems++;
-
-            } else {
-                row.find('[id^="status_"]')
-                    .text('-')
-                    .css({
-                        'color': 'green',
-                        'font-weight': 'bold'
-                    });
-
-                countedItems++;
-            }
-
-            if (good && reject && total !== system) {
+            } else if (good && reject && total !== system) {
                 row.find('[id^="status_"]')
                     .text('Shortage')
                     .css({
@@ -71,6 +59,7 @@
                     });
 
                 shortageCount++;
+                countedItems++;
             } else {
                 row.find('[id^="status_"]')
                     .text('-')
@@ -78,14 +67,11 @@
                         'color': 'green',
                         'font-weight': 'bold'
                     });
-
-                countedItems++;
             }
 
             totalReject += reject;
         });
 
-        // $('#counted_items').text(Utils.formatCurrency(countedItems));
         $('#shortage_items').text(Utils.formatCurrency(shortageCount));
         $('#reject_units').text(Utils.formatCurrency(totalReject));
     }
