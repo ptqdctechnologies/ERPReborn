@@ -11,6 +11,7 @@
     let indexCurrencyCO = null;
     let indexCurrencyBudget = null;
     let indexStartDate = null;
+    const budgetID = document.getElementById("budget_id");
     const documentTypeRefID = {!! json_encode($documentTypeRefID ?? '') !!};
     const defaultRow = {
         entities: {
@@ -22,7 +23,7 @@
             product_RefID: '',
             productCode: '',
             productName: '',
-            quantityUnitCO_RefID: '',
+            quantityUnit_RefID: '',
             qtyCO: '',
             priceCO: '',
             totalCO: '',
@@ -59,6 +60,7 @@
     function updateField(index, field, value) {
         dataExcel[index].entities[field] = value;
 
+        renderTimeline();
         console.log("Updated:", dataExcel); // untuk debugging
     }
 
@@ -408,89 +410,191 @@
     function renderTimeline() {
         $('#table_timeline tbody').empty();
 
+        // 1. Simpan data timeline sebelumnya agar tanggal tidak hilang
+        const previousTimeline = new Map();
+
+        dataTimelineDate.forEach(item => {
+            const key = `${item.entities.combinedSubBudget_RefID}_${item.entities.workStructure_RefID}`;
+
+            previousTimeline.set(key, {
+                startDateTimeTZ: item.entities.scheduleItemList[0].entities.startDateTimeTZ,
+                finishDateTimeTZ: item.entities.scheduleItemList[0].entities.finishDateTimeTZ
+            });
+        });
+
+        // 2. Grouping data berdasarkan kombinasi Sub-Budget dan Work
         const groupingDataExcelByWork = dataExcel.reduce((acc, currentItem) => {
-            const validateSubBudgetValue = findSubBudgetByCode(
-                currentItem.entities.combinedBudgetSectionCode
-            );
+            const subBudgetCode = currentItem.entities.combinedBudgetSectionCode;
+            const workCode = currentItem.entities.workCode;
 
-            const validateValue = findWorkByCode(
-                currentItem.entities.workCode
-            );
+            const validateSubBudget = findSubBudgetByCode(subBudgetCode);
+            const validateWork = findWorkByCode(workCode);
 
-            const isExist = acc.some(item =>
-                item.entities.combinedBudgetSectionCode === currentItem.entities.combinedBudgetSectionCode &&
-                item.entities.workCode === currentItem.entities.workCode
-            );
+            const key = `${currentItem.entities.combinedBudgetSection_RefID}_${currentItem.entities.work_RefID}`;
 
-            if (!isExist && validateSubBudgetValue && validateValue) {
-                acc.push(currentItem);
+            const isExist = acc.some(item => item.key === key);
+
+            if (!isExist && validateSubBudget && validateWork) {
+                acc.push({
+                    key,
+                    row: currentItem
+                });
             }
 
             return acc;
         }, []);
 
-        groupingDataExcelByWork.forEach((row, index) => {
-            const findDate = findTimelineDateByCode(row.entities.workCode);
+        // 3. Bangun ulang dataTimelineDate
+        dataTimelineDate = groupingDataExcelByWork.map((group, index) => {
+            const row = group.row;
 
-            let componentStartDate = `
-                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" autocomplete="off" style="border-radius: unset;" />
+            const filterData = dataExcel.filter(val =>
+                val.entities.combinedBudgetSection_RefID == row.entities.combinedBudgetSection_RefID &&
+                val.entities.work_RefID == row.entities.work_RefID
+            );
+
+            const previousDate = previousTimeline.get(group.key);
+
+            return {
+                index: index + 1,
+                entities: {
+                    combinedSubBudget_RefID: Number(row.entities.combinedBudgetSection_RefID),
+                    workStructure_RefID: Number(row.entities.work_RefID),
+
+                    productItemList: filterData.map((item, productIndex) => ({
+                        index: productIndex + 1,
+                        recordID: Number(item.entities.product_RefID),
+                        entities: {
+                            productName: item.entities.productName,
+                            customerOrder: {
+                                recordID: null,
+                                entities: {
+                                    customerProductName: null,
+                                    quantityUnit_RefID: item.entities.quantityUnit_RefID,
+                                    quantity: item.entities.qtyCO,
+                                    productUnitPriceCurrency_RefID: item.entities.currencyCO_RefID,
+                                    productUnitPriceCurrencyValue: item.entities.priceCO,
+                                    productUnitPriceCurrencyExchangeRate: item.entities.currencyCOExchangeRate
+                                }
+                            },
+                            budget: {
+                                recordID: null,
+                                entities: {
+                                    quantityUnit_RefID: item.entities.quantityUnit_RefID,
+                                    quantity: item.entities.qtyBudget,
+                                    productUnitPriceCurrency_RefID: item.entities.currencyBudget_RefID,
+                                    productUnitPriceCurrencyValue: item.entities.priceBudget,
+                                    productUnitPriceCurrencyExchangeRate: item.entities.currencyBudgetExchangeRate
+                                }
+                            }
+                        }
+                    })),
+
+                    scheduleItemList: [
+                        {
+                            index: 1,
+                            entities: {
+                                startDateTimeTZ: previousDate?.startDateTimeTZ ?? null,
+                                finishDateTimeTZ: previousDate?.finishDateTimeTZ ?? null
+                            }
+                        }
+                    ]
+                }
+            };
+        });
+
+        // 4. Render timeline
+        dataTimelineDate.forEach((timeline, index) => {
+            const row = groupingDataExcelByWork[index].row;
+
+            const startDate = timeline.entities.scheduleItemList[0].entities.startDateTimeTZ;
+            const endDate = timeline.entities.scheduleItemList[0].entities.finishDateTimeTZ;
+
+            const componentStartDate = `
+                <input
+                    type="text"
+                    class="form-control datetimepicker-input"
+                    name="data_timeline[${index}][startDate]"
+                    id="dateStart${index}"
+                    onkeydown="return false"
+                    data-target="#dateTimelineStart${index}"
+                    value="${startDate ?? ''}"
+                    autocomplete="off"
+                    style="border-radius: unset; ${startDate ? 'background-color: #E9ECEF;' : ''}"
+                />
             `;
 
-            let componentEndDate = `
-                <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" autocomplete="off" style="border-radius: unset;" />
+            const componentEndDate = `
+                <input
+                    type="text"
+                    class="form-control datetimepicker-input"
+                    name="data_timeline[${index}][endDate]"
+                    id="dateEnd${index}"
+                    onkeydown="return false"
+                    data-target="#dateTimelineEnd${index}"
+                    value="${endDate ?? ''}"
+                    autocomplete="off"
+                    style="border-radius: unset; ${endDate ? 'background-color: #E9ECEF;' : ''}"
+                />
             `;
-
-            if (findDate) {
-                componentStartDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][startDate]" id="dateStart${index}" onkeydown="return false" data-target="#dateTimelineStart${index}" value="${findDate.start}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
-                `;
-
-                componentEndDate = `
-                    <input type="text" class="form-control datetimepicker-input" name="data_timeline[${index}][endDate]" id="dateEnd${index}" onkeydown="return false" data-target="#dateTimelineEnd${index}" value="${findDate.end}" autocomplete="off" style="border-radius: unset; background-color: #E9ECEF;" />
-                `;
-            }
 
             $('#table_timeline tbody').append(`
                 <tr>
-                    <input type="hidden" id="projectSectionItemRefID${index}" name="data_timeline[${index}][projectSectionItemRefID]" class="form-control" value="${row.entities.combinedBudgetSection_RefID}" />
-                    <input type="hidden" id="workStructureRefID${index}" name="data_timeline[${index}][workStructureRefID]" class="form-control" value="${row.entities.work_RefID}" />
-                    
+                    <input
+                        type="hidden"
+                        name="data_timeline[${index}][projectSectionItemRefID]"
+                        value="${row.entities.combinedBudgetSection_RefID}"
+                    />
+
+                    <input
+                        type="hidden"
+                        name="data_timeline[${index}][workStructureRefID]"
+                        value="${row.entities.work_RefID}"
+                    />
+
                     <td style="padding: 5px;">
-                        <input type="text" id="timeline_sub_budget${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}" />
-                    </td><td style="padding: 5px;">
-                        <input type="text" id="timeline_work_name${index}" style="border-radius:0;" class="form-control" readonly value="${row.entities.workCode} - ${row.entities.workName}" />
+                        <input
+                            type="text"
+                            class="form-control"
+                            readonly
+                            value="${row.entities.combinedBudgetSectionCode} - ${row.entities.combinedBudgetSectionName}"
+                        />
                     </td>
+
                     <td style="padding: 5px;">
-                        <div class="input-group date" id="dateTimelineStart${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
-                            <div>
-                                <div class="input-group-append" data-target="#dateTimelineStart${index}" data-toggle="datetimepicker" style="width: 27.78px; height: 21.8px;">
-                                    <div class="input-group-text" style="border-radius: unset; justify-content: center; width: inherit;">
-                                        <i class="fa fa-calendar"></i>
-                                    </div>
+                        <input
+                            type="text"
+                            class="form-control"
+                            readonly
+                            value="${row.entities.workCode} - ${row.entities.workName}"
+                        />
+                    </td>
+
+                    <td style="padding: 5px;">
+                        <div class="input-group date" id="dateTimelineStart${index}" data-target-input="nearest">
+                            <div class="input-group-append" data-target="#dateTimelineStart${index}" data-toggle="datetimepicker">
+                                <div class="input-group-text">
+                                    <i class="fa fa-calendar"></i>
                                 </div>
                             </div>
-                            <div style="flex: 100%;">
-                                ${componentStartDate}
-                            </div>
+                            ${componentStartDate}
                         </div>
                     </td>
+
                     <td style="padding: 5px;">
-                        <div class="input-group date" id="dateTimelineEnd${index}" data-target-input="nearest" style="flex-wrap: nowrap;">
-                            <div>
-                                <div class="input-group-append" data-target="#dateTimelineEnd${index}" data-toggle="datetimepicker" style="width: 27.78px; height: 21.8px;">
-                                    <div class="input-group-text" style="border-radius: unset; justify-content: center; width: inherit;">
-                                        <i class="fa fa-calendar"></i>
-                                    </div>
+                        <div class="input-group date" id="dateTimelineEnd${index}" data-target-input="nearest">
+                            <div class="input-group-append" data-target="#dateTimelineEnd${index}" data-toggle="datetimepicker">
+                                <div class="input-group-text">
+                                    <i class="fa fa-calendar"></i>
                                 </div>
                             </div>
-                            <div style="flex: 100%;">
-                                ${componentEndDate}
-                            </div>
+                            ${componentEndDate}
                         </div>
                     </td>
                 </tr>
             `);
 
+            // 5. Initialize Start Date picker
             $(`#dateTimelineStart${index}`).datetimepicker({
                 format: 'L',
                 widgetPositioning: {
@@ -499,21 +603,12 @@
                 }
             });
 
-            $(`#dateTimelineStart${index}`).on('change.datetimepicker', function (e) {
-                const dateTimelineStart = document.getElementById(`dateStart${index}`);
+            $(`#dateTimelineStart${index}`).on('change.datetimepicker', function () {
+                const value = $(`#dateStart${index}`).val();
 
-                if (dateTimelineStart.value) {
-                    const existingIndex = dataTimelineDate.findIndex(item => item.code === row.entities.workCode);
+                dataTimelineDate[index].entities.scheduleItemList[0].entities.startDateTimeTZ = value || null;
 
-                    if (existingIndex !== -1) {
-                        dataTimelineDate[existingIndex].start = dateTimelineStart.value;
-                    } else {
-                        dataTimelineDate.push({
-                            code: row.entities.workCode,
-                            start: dateTimelineStart.value
-                        });
-                    }
-
+                if (value) {
                     $(`#dateStart${index}`).css({
                         "background-color": "#e9ecef",
                         "border": "1px solid #ced4da"
@@ -521,6 +616,7 @@
                 }
             });
 
+            // 6. Initialize End Date picker
             $(`#dateTimelineEnd${index}`).datetimepicker({
                 format: 'L',
                 widgetPositioning: {
@@ -529,21 +625,12 @@
                 }
             });
 
-            $(`#dateTimelineEnd${index}`).on('change.datetimepicker', function (e) {
-                const dateTimelineEnd = document.getElementById(`dateEnd${index}`);
+            $(`#dateTimelineEnd${index}`).on('change.datetimepicker', function () {
+                const value = $(`#dateEnd${index}`).val();
 
-                if (dateTimelineEnd.value) {
-                    const existingIndex = dataTimelineDate.findIndex(item => item.code === row.entities.workCode);
+                dataTimelineDate[index].entities.scheduleItemList[0].entities.finishDateTimeTZ = value || null;
 
-                    if (existingIndex !== -1) {
-                        dataTimelineDate[existingIndex].end = dateTimelineEnd.value;
-                    } else {
-                        dataTimelineDate.push({
-                            code: row.entities.workCode,
-                            end: dateTimelineEnd.value
-                        });
-                    }
-
+                if (value) {
                     $(`#dateEnd${index}`).css({
                         "background-color": "#e9ecef",
                         "border": "1px solid #ced4da"
@@ -862,7 +949,7 @@
                                 product_RefID: validateProduct ? validateProduct.sys_ID : '',
                                 productCode: validateProduct ? validateProduct.code : row[3],
                                 productName: validateProduct ? validateProduct.name : row[4],
-                                quantityUnitCO_RefID: validateProduct ? validateProduct.quantityUnit_RefID : '',
+                                quantityUnit_RefID: validateProduct ? validateProduct.quantityUnit_RefID : '',
                                 qtyCO: row[5] > 0 ? Utils.parseFloatSafe(row[5]) : Utils.parseFloatSafe(0),
                                 priceCO: row[6] > 0 ? Utils.parseFloatSafe(row[6]) : Utils.parseFloatSafe(0),
                                 totalCO: row[7] > 0 ? Utils.parseFloatSafe(row[7]) : Utils.parseFloatSafe(0),
@@ -982,6 +1069,8 @@
             updateField(indexProduct, 'product_RefID', productRefID);
             updateField(indexProduct, 'productCode', productCode);
             updateField(indexProduct, 'productName', productName);
+
+            renderDetailTable();
         }
     });
 
@@ -1027,6 +1116,7 @@
                 }
             }
 
+            renderDetailTable();
             $("#myCurrencies").modal('toggle');
         }
     });
