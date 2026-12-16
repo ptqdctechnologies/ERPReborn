@@ -16,6 +16,7 @@ use App\Http\Controllers\HumanResource\PieceMealController;
 use App\Http\Controllers\HumanResource\TimesheetController;
 
 use App\Http\Controllers\Inventory\DeliveryOrderRequestController;
+use App\Http\Controllers\Inventory\StockOpnameController;
 
 use App\Http\Controllers\Master\BankController;
 use App\Http\Controllers\Master\BudgetCodeController;
@@ -1153,7 +1154,11 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
     Route::resource('MaterialDisposal', 'Inventory\MaterialDisposalController');
 
     // STOCK OPNAME
-    Route::resource('StockOpname', 'Inventory\StockOpnameController');
+    Route::controller(StockOpnameController::class)->group(function () {
+        Route::get('StockOpname/picklist', 'picklist')
+            ->name('StockOpname.picklist');
+    });
+    Route::resource('StockOpname', StockOpnameController::class);
 
     // SALLARY ALLOCATION
     Route::resource('SallaryAllocation', 'HumanResource\SallaryAllocationController');
