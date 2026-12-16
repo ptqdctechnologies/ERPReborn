@@ -6565,7 +6565,7 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         $varUserSession,
                         \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
                             $varUserSession,
-                            'SchData-OLTP-Finance.Func_GetReport_DocForm_AdvanceToAdvanceSettlementSummary',
+                            'SchData-OLTP-Finance.Func_GetReport_DocForm_AdvanceToAdvanceSettlementSummary5',
                             [
                                 [$varCombinedBudgetCode, 'varchar' ],
                                 [$varCombinedBudgetSectionCode, 'varchar' ],
@@ -6579,9 +6579,62 @@ namespace App\Models\Database\SchData_OLTP_Finance
                             ]
                             )
 		    );
-                // Set total records count dari first record
-                $varReturn['totalRecords'] = $varReturn['data'][0]['TotalRecords'];
-		
+                // Description: Generate API.
+                $resultArray = $varReturn['data'];
+		        $totalPayment = [];
+                $rowCount = 0;
+		        $Sys_PID_Advance = '';
+                foreach ($resultArray as $value) {
+                    if ($value["Sys_PID_Advance"] === $Sys_PID_Advance) {
+                        $totalPayment[$value["Sys_PID_Advance"]] += $value["ARF_Payment"];
+                        $totalPayment[$value["Sys_PID_Advance"] . '/Settlement'] += $value["TotalPaymentSettlement"];
+                    } else {
+                        $totalPayment[$value["Sys_PID_Advance"]] = $value["ARF_Payment"];
+                        $totalPayment[$value["Sys_PID_Advance"] . '/Settlement'] = $value["TotalPaymentSettlement"];
+                        $Sys_PID_Advance = $value["Sys_PID_Advance"];
+                        $rowCount++;
+                    }
+                }
+                
+                // Description: Generate API.
+                $varReturn['data'] = [];
+                $idxArray = 0;
+                $Sys_PID_Advance = '';
+                foreach ($resultArray as $value) {
+                    if ($Sys_PID_Advance != $value["Sys_PID_Advance"]) {                        
+                        $varReturn['data'][$idxArray]['combinedBudgetName'] = $value["CombinedBudgetName"];
+                        $varReturn['data'][$idxArray]['combinedBudgetCode'] = $value["CombinedBudgetCode"];
+                        $varReturn['data'][$idxArray]['budget_Requester'] = $value["Budget_Requester"];
+                        $varReturn['data'][$idxArray]['ARF_Number'] = $value["ARF_Number"];
+                        $varReturn['data'][$idxArray]['ARF_Date'] = $value["ARF_Date"];
+                        $varReturn['data'][$idxArray]['ARF_Requester'] = $value["ARF_Requester"];
+                        $varReturn['data'][$idxArray]['ARF_Total_IDR'] = $value["ARF_Total_IDR"];
+                        $varReturn['data'][$idxArray]['ARF_Total_Other_Currency'] = $value["ARF_Total_Other_Currency"];
+                        $varReturn['data'][$idxArray]['ARF_Total_Equivalent_IDR'] = $value["ARF_Total_Equivalent_IDR"];
+                        $varReturn['data'][$idxArray]['ARF_Payment'] = number_format($totalPayment[$value["Sys_PID_Advance"]], 2, '.', '');
+                        $varReturn['data'][$idxArray]['ARF_Status'] = $value["ARF_Status"];
+                        $varReturn['data'][$idxArray]['ASF_Number'] = $value["ASF_Number"];
+                        $varReturn['data'][$idxArray]['ASF_Date'] = $value["ASF_Date"];
+                        $varReturn['data'][$idxArray]['expense_Claim_IDR'] = $value["Expense_Claim_IDR"];
+                        $varReturn['data'][$idxArray]['expense_Claim_Other_Currency'] = $value["Expense_Claim_Other_Currency"];
+                        $varReturn['data'][$idxArray]['expense_Claim_Equivalent_IDR'] = $value["Expense_Claim_Equivalent_IDR"];
+                        $varReturn['data'][$idxArray]['amount_Due_Company_IDR'] = $value["Amount_Due_Company_IDR"];
+                        $varReturn['data'][$idxArray]['amount_Due_Company_Other_Currency'] = $value["Amount_Due_Company_Other_Currency"];
+                        $varReturn['data'][$idxArray]['amount_Due_Company_Equivalent_IDR'] = $value["Amount_Due_Company_Equivalent_IDR"];
+                        $varReturn['data'][$idxArray]['ASF_Total'] = $value["ASF_Total"];
+                        $varReturn['data'][$idxArray]['ASF_Status'] = $value["ASF_Status"];
+                        $varReturn['data'][$idxArray]['advance_ToPayment'] = $value["Advance_ToPayment"];
+                        $varReturn['data'][$idxArray]['advance_ToSettlement'] = $value["Advance_ToSettlement"];
+                        $varReturn['data'][$idxArray]['totalRecords'] = $value["TotalRecords"];
+                        $varReturn['data'][$idxArray]['currencyCode'] = $value["CurrencyCode"];
+                        $varReturn['data'][$idxArray]['totalPayment'] = number_format($totalPayment[$value["Sys_PID_Advance"]], 2, '.', '');
+                        $varReturn['data'][$idxArray]['totalPaymentSettlement'] = number_format($totalPayment[$value["Sys_PID_Advance"] . '/Settlement'], 2, '.', '');
+                        $Sys_PID_Advance = $value["Sys_PID_Advance"];
+                        $idxArray++;
+                    }
+                }
+                $varReturn['totalRecords'] = $varReturn['data'][0]['totalRecords'];
+                $varReturn['rowCount'] = $rowCount;
                 return $varReturn;
                 }
             catch (\Exception $ex) {
