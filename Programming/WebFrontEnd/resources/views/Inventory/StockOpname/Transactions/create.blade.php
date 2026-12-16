@@ -3,7 +3,9 @@
     @include('Partials.navbar')
     @include('Partials.sidebar')
     @include('getFunction.getWarehouses')
+    @include('getFunction.getStockOpname')
     @include('Inventory.StockOpname.Functions.PopUp.create')
+    @include('Inventory.StockOpname.Functions.PopUp.revision')
 
     <div class="content-wrapper">
         <section class="content">
@@ -288,4 +290,5 @@
 
     @include('Partials.footer')
     @include('Inventory.StockOpname.Functions.Footer.create')
+    @include('Inventory.StockOpname.Functions.Footer.index')
 @endsection

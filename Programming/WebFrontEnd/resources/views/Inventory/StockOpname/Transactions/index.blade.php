@@ -3,6 +3,8 @@
     @include('Partials.navbar')
     @include('Partials.sidebar')
     @include('getFunction.getWarehouses')
+    @include('getFunction.getStockOpname')
+    @include('Inventory.StockOpname.Functions.PopUp.revision')
 
     <div class="content-wrapper">
         <section class="content">
