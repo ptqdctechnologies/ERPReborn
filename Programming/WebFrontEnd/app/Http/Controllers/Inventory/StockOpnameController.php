@@ -71,6 +71,46 @@ class StockOpnameController extends Controller
     {
     }
 
+    public function picklist(Request $request)
+    {
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 10);
+        $offset = floor($start / $length) + 1;
+        $limit = $length;
+
+        $searchValue = $request->input('search.value');
+
+        $formatted = [
+            'pagination' => [
+                'pageSize' => (int) $limit,
+                'pageShow' => (int) $offset
+            ],
+            'dataFilter' => [
+                'businessDocumentNumber' => $searchValue
+            ],
+        ];
+
+        $response = $this->stockOpnameService->picklist($formatted);
+
+        if ($response['metadata']['HTTPStatusCode'] !== 200) {
+            return response()->json([
+                'draw' => intval($request->input('draw')),
+                'recordsTotal' => 0,
+                'recordsFiltered' => 0,
+                'data' => []
+            ]);
+        }
+
+        $stockOpnameData = $response['data']['data'];
+
+        return response()->json([
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => $stockOpnameData['header']['dataCount'],
+            'recordsFiltered' => $stockOpnameData['header']['dataCount'],
+            'data' => $stockOpnameData['content']['itemList']
+        ]);
+    }
+
     public function destroy($id)
     {
     }
