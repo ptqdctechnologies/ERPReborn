@@ -43,7 +43,7 @@ class StockOpnameController extends Controller
             $response = $this->stockOpnameService->create($request);
 
             if ($response['metadata']['HTTPStatusCode'] !== 200) {
-                throw new \Exception('Failed to fetch Create Stock Opname => ' . $response['data']['message']);
+                throw new \Exception('Failed to fetch Create Stock Opname');
             }
 
             $compact = [
@@ -61,14 +61,89 @@ class StockOpnameController extends Controller
 
     public function show($id)
     {
+        try {
+            $response = $this->stockOpnameService->detail($id);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Detail Stock Opname');
+            }
+
+            return $response;
+        } catch (\Throwable $th) {
+            Log::error('Detail Stock Opname Error', [
+                'message' => $th->getMessage(),
+                'stockOpnameRefId' => $id
+            ]);
+
+            return [
+                'metadata' => [
+                    'HTTPStatusCode' => 500
+                ],
+                'data' => []
+            ];
+        }
     }
 
     public function edit($id)
     {
+        try {
+            $response = $this->show($id);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Detail Stock Opname');
+            }
+
+            $token = Session::get('SessionLogin');
+            $documentTypeRefID = $this->GetBusinessDocumentsTypeFromRedis('Stock Opname Form');
+
+            $data = $response['data']['data'] ? $response['data']['data'][0] : [];
+            $details = json_decode($data['details'], true);
+
+            $compact = [
+                'token' => $token,
+                'documentTypeRefID' => $documentTypeRefID,
+                'stockOpnameRefID' => $data['sys_ID'] ?? '',
+                'stockOpnameType' => $data['type'] ?? '',
+                'details' => $details,
+                'warehouse' => $data['type'] == "ALL" ? null : [
+                    'id' => $details[0]['warehouse_RefID'],
+                    'name' => $details[0]['warehouseCode'] . ' - ' . $details[0]['warehouseName']
+                ]
+            ];
+
+            return view('Inventory.StockOpname.Transactions.revision', $compact);
+        } catch (\Throwable $th) {
+            Log::error('Detail Stock Opname Error', [
+                'message' => $th->getMessage(),
+                'stockOpnameRefId' => $id
+            ]);
+
+            return redirect()
+                ->route('StockOpname.index')
+                ->with('NotFound', 'Data cannot be displayed at this time. Please try again.');
+        }
     }
 
     public function update(Request $request, $id)
     {
+        try {
+            $response = $this->stockOpnameService->update($request, $id);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Revision Stock Opname => ' . $response['data']['message']);
+            }
+
+            $compact = [
+                "documentNumber" => $response['data'][0]['businessDocument']['documentNumber'],
+                "status" => $response['metadata']['HTTPStatusCode'],
+            ];
+
+            return response()->json($compact);
+        } catch (\Throwable $th) {
+            Log::error("Update Stock Opname Function Error: " . $th->getMessage());
+
+            return response()->json(["status" => 500]);
+        }
     }
 
     public function picklist(Request $request)
