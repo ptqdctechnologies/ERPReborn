@@ -526,7 +526,7 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
         Route::post('AccountPayable/report/summary/export', 'PrintExportReportAccountPayableSummary')
             ->name('AccountPayable.PrintExportReportAccountPayableSummary');
     });
-    Route::resource('AccountPayable', AccountPayableController::class)->only(['index', 'store']);
+    Route::resource('AccountPayable', AccountPayableController::class);
 
     // FINANCIAL REPORT
     Route::get('ReportProfitLoss', 'Finance\FinancialReportController@ReportProfitLoss')->name('FinancialReport.ReportProfitLoss');

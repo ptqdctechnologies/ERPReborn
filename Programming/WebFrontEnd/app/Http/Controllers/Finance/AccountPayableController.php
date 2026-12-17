@@ -35,6 +35,17 @@ class AccountPayableController extends Controller
         ]);
     }
 
+    public function create()
+    {
+        $token = Session::get('SessionLogin');
+
+        $compact = [
+            'token' => $token
+        ];
+
+        return view('Finance.AccountPayable.Transactions.create', $compact);
+    }
+
     public function store(Request $request)
     {
         try {
