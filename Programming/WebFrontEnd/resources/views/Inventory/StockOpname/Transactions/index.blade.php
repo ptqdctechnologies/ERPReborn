@@ -3,6 +3,8 @@
     @include('Partials.navbar')
     @include('Partials.sidebar')
     @include('getFunction.getWarehouses')
+    @include('getFunction.getStockOpname')
+    @include('Inventory.StockOpname.Functions.PopUp.revision')
 
     <div class="content-wrapper">
         <section class="content">
@@ -31,7 +33,7 @@
                                                     <label class="m-0 text-bold" style="flex: 0.7;">Type</label>
                                                     <div style="flex: 1;">
                                                         <select type="text" class="form-control" name="stockOpnameValue"
-                                                            id="stockOpnameType" onchange="selectType(this)"
+                                                            id="stockOpnameType" onchange="selectTypeIndex(this)"
                                                             style="border-radius:0;">
                                                             <option disabled selected value="Select a Type">Select a
                                                                 Type

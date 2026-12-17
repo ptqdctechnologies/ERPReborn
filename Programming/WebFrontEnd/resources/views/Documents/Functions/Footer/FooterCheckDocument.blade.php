@@ -177,12 +177,9 @@
                     });
 
                     $('#DocumentType').append('<option value="' + 67812345 + '" data-name="General Journal Form">General Journal Form</option>');
-                    // $('#DocumentType').append('<option value="' + 56781234 + '" data-name="Modify Budget Form">Modify Budget Form</option>');
-                    // $('#DocumentType').append('<option value="' + 78912345 + '" data-name="Product Form">Product Form</option>');
                     $('#DocumentType').append('<option value="' + 12345678 + '" data-name="Sallary Allocation Form">Sallary Allocation Form</option>');
                     $('#DocumentType').append('<option value="' + 23456781 + '" data-name="Supplier Form">Supplier Form</option>');
                     $('#DocumentType').append('<option value="' + 45678123 + '" data-name="Tax Recon Form">Tax Recon Form</option>');
-                    $('#DocumentType').append('<option value="' + 34567812 + '" data-name="Stock Opname Form">Stock Opname Form</option>');
                     $('#DocumentType').append('<option value="' + 34567812 + '" data-name="Material Disposal Form">Material Disposal Form</option>');
                     $('#DocumentType').append('<option value="' + 34567812 + '" data-name="Customer Order & Budget Form">Customer Order & Budget Form</option>');
                 } else {

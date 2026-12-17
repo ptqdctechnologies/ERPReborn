@@ -4146,10 +4146,14 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
                         )
                     );
 
+                $varReturn['data'] =
+                    \App\Helpers\ZhtHelper\General\Helper_Encode::getJSONDecode(
+                        $varUserSession,
+                        $varReturn['data'][0]['Func_GetDataPickList_StockOpname']
+                        );
+
                 return
-                    isset($varReturn['data'][0])
-                    ? json_decode(reset($varReturn['data'][0]), true)
-                    : [];
+                     $varReturn;
             } catch (\Exception $ex) {
                 return [];
             }
