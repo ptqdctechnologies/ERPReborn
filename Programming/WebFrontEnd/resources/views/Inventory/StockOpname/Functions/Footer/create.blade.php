@@ -269,12 +269,14 @@
                                     <input
                                         type="hidden"
                                         id="quantityUnit_RefID${key}"
+                                        data-field="quantityUnit_RefID"
                                         value="${value.QuantityUnit_RefID}"
                                     />
 
                                     <input
                                         type="hidden"
                                         id="product_RefID${key}"
+                                        data-field="product_RefID"
                                         value="${value.Product_RefID}"
                                     />
 
@@ -295,6 +297,7 @@
                                     <input
                                         type="hidden"
                                         id="warehouse_RefID${key}"
+                                        data-field="warehouse_RefID"
                                         value="${value.Warehouse_RefID}"
                                     />
 
