@@ -24,7 +24,7 @@
         "maatwebsite/excel": "^3.1",
         "ncjoes/office-converter": "^1.0",
         "nunomaduro/collision": "^8.1",
-        "predis/predis": "^2.2",
+        "predis/predis": "^3.8",
         "revolution/laravel-google-sheets": "^7.2",
         "spatie/laravel-ignition": "^2.0",
         "swaggest/json-schema": "^0.12.31",

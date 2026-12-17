@@ -62,6 +62,10 @@ use Aws\Middleware;
  *     PrincipalOrgID?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result cancelDurableExecutionJob(array $args = [])
+ * @phpstan-method \Aws\Result cancelDurableExecutionJob(array{FunctionName?: string, JobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelDurableExecutionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelDurableExecutionJobAsync(array{FunctionName?: string, JobId?: string, ...} $args = [])
  * @method \Aws\Result checkpointDurableExecution(array $args = [])
  * @phpstan-method \Aws\Result checkpointDurableExecution(array{
  *     DurableExecutionArn?: string,
@@ -440,6 +444,10 @@ use Aws\Middleware;
  *     InvokeMode?: 'BUFFERED'|'RESPONSE_STREAM',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createLayer(array $args = [])
+ * @phpstan-method \Aws\Result createLayer(array{LayerName?: string, Description?: string, Tags?: array<string, string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createLayerAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createLayerAsync(array{LayerName?: string, Description?: string, Tags?: array<string, string>, ...} $args = [])
  * @method \Aws\Result deleteAlias(array $args = [])
  * @phpstan-method \Aws\Result deleteAlias(array{FunctionName?: string, Name?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAliasAsync(array $args = [])
@@ -480,6 +488,10 @@ use Aws\Middleware;
  * @phpstan-method \Aws\Result deleteFunctionUrlConfig(array{FunctionName?: string, Qualifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteFunctionUrlConfigAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteFunctionUrlConfigAsync(array{FunctionName?: string, Qualifier?: string, ...} $args = [])
+ * @method \Aws\Result deleteLayer(array $args = [])
+ * @phpstan-method \Aws\Result deleteLayer(array{LayerName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteLayerAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteLayerAsync(array{LayerName?: string, ...} $args = [])
  * @method \Aws\Result deleteLayerVersion(array $args = [])
  * @phpstan-method \Aws\Result deleteLayerVersion(array{LayerName?: string, VersionNumber?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteLayerVersionAsync(array $args = [])
@@ -530,6 +542,10 @@ use Aws\Middleware;
  *     ReverseOrder?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result getDurableExecutionJob(array $args = [])
+ * @phpstan-method \Aws\Result getDurableExecutionJob(array{FunctionName?: string, JobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getDurableExecutionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getDurableExecutionJobAsync(array{FunctionName?: string, JobId?: string, ...} $args = [])
  * @method \Aws\Result getDurableExecutionState(array $args = [])
  * @phpstan-method \Aws\Result getDurableExecutionState(array{DurableExecutionArn?: string, CheckpointToken?: string, Marker?: string, MaxItems?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDurableExecutionStateAsync(array $args = [])
@@ -570,6 +586,10 @@ use Aws\Middleware;
  * @phpstan-method \Aws\Result getFunctionUrlConfig(array{FunctionName?: string, Qualifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getFunctionUrlConfigAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getFunctionUrlConfigAsync(array{FunctionName?: string, Qualifier?: string, ...} $args = [])
+ * @method \Aws\Result getLayer(array $args = [])
+ * @phpstan-method \Aws\Result getLayer(array{LayerName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getLayerAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getLayerAsync(array{LayerName?: string, ...} $args = [])
  * @method \Aws\Result getLayerVersion(array $args = [])
  * @phpstan-method \Aws\Result getLayerVersion(array{LayerName?: string, VersionNumber?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getLayerVersionAsync(array $args = [])
@@ -660,6 +680,28 @@ use Aws\Middleware;
  * @phpstan-method \Aws\Result listCodeSigningConfigs(array{Marker?: string, MaxItems?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listCodeSigningConfigsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listCodeSigningConfigsAsync(array{Marker?: string, MaxItems?: int, ...} $args = [])
+ * @method \Aws\Result listDurableExecutionJobs(array $args = [])
+ * @phpstan-method \Aws\Result listDurableExecutionJobs(array{
+ *     FunctionName?: string,
+ *     Qualifier?: string,
+ *     JobStatuses?: list<'CANCELLED'|'CANCELLING'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'TIMED_OUT'>,
+ *     JobType?: 'StopDurableExecutionsByFunction',
+ *     DryRun?: bool,
+ *     Marker?: string,
+ *     MaxItems?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDurableExecutionJobsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDurableExecutionJobsAsync(array{
+ *     FunctionName?: string,
+ *     Qualifier?: string,
+ *     JobStatuses?: list<'CANCELLED'|'CANCELLING'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'TIMED_OUT'>,
+ *     JobType?: 'StopDurableExecutionsByFunction',
+ *     DryRun?: bool,
+ *     Marker?: string,
+ *     MaxItems?: int,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listDurableExecutionsByFunction(array $args = [])
  * @phpstan-method \Aws\Result listDurableExecutionsByFunction(array{
  *     FunctionName?: string,
@@ -734,6 +776,7 @@ use Aws\Middleware;
  *     CompatibleRuntime?: 'custom'|'dotnet10'|'dotnet6'|'dotnet8'|'dotnetcore1.0'|'dotnetcore2.0'|'dotnetcore2.1'|'dotnetcore3.1'|'go1.x'|'java11'|'java11.al2023'|'java17'|'java17.al2023'|'java21'|'java25'|'java8'|'java8.al2'|'java8.al2023'|'nodejs'|'nodejs10.x'|'nodejs12.x'|'nodejs14.x'|'nodejs16.x'|'nodejs18.x'|'nodejs20.x'|'nodejs22.x'|'nodejs24.x'|'nodejs26.x'|'nodejs4.3'|'nodejs4.3-edge'|'nodejs6.10'|'nodejs8.10'|'provided'|'provided.al2'|'provided.al2023'|'python2.7'|'python3.10'|'python3.11'|'python3.12'|'python3.13'|'python3.14'|'python3.15'|'python3.6'|'python3.7'|'python3.8'|'python3.9'|'ruby2.5'|'ruby2.7'|'ruby3.2'|'ruby3.3'|'ruby3.4'|'ruby4.0',
  *     Marker?: string,
  *     MaxItems?: int,
+ *     States?: list<'Active'|'Deleting'|'Failed'|'None'|'Pending'>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listLayersAsync(array $args = [])
@@ -742,6 +785,7 @@ use Aws\Middleware;
  *     CompatibleRuntime?: 'custom'|'dotnet10'|'dotnet6'|'dotnet8'|'dotnetcore1.0'|'dotnetcore2.0'|'dotnetcore2.1'|'dotnetcore3.1'|'go1.x'|'java11'|'java11.al2023'|'java17'|'java17.al2023'|'java21'|'java25'|'java8'|'java8.al2'|'java8.al2023'|'nodejs'|'nodejs10.x'|'nodejs12.x'|'nodejs14.x'|'nodejs16.x'|'nodejs18.x'|'nodejs20.x'|'nodejs22.x'|'nodejs24.x'|'nodejs26.x'|'nodejs4.3'|'nodejs4.3-edge'|'nodejs6.10'|'nodejs8.10'|'provided'|'provided.al2'|'provided.al2023'|'python2.7'|'python3.10'|'python3.11'|'python3.12'|'python3.13'|'python3.14'|'python3.15'|'python3.6'|'python3.7'|'python3.8'|'python3.9'|'ruby2.5'|'ruby2.7'|'ruby3.2'|'ruby3.3'|'ruby3.4'|'ruby4.0',
  *     Marker?: string,
  *     MaxItems?: int,
+ *     States?: list<'Active'|'Deleting'|'Failed'|'None'|'Pending'>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listProvisionedConcurrencyConfigs(array $args = [])
@@ -922,6 +966,26 @@ use Aws\Middleware;
  * @phpstan-method \GuzzleHttp\Promise\Promise stopDurableExecutionAsync(array{
  *     DurableExecutionArn?: string,
  *     Error?: array{ErrorMessage?: string, ErrorType?: string, ErrorData?: string, StackTrace?: list<string>, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result stopDurableExecutionsByFunction(array $args = [])
+ * @phpstan-method \Aws\Result stopDurableExecutionsByFunction(array{
+ *     FunctionName?: string,
+ *     ExecutionStatuses?: list<'PAUSED'|'RUNNING'>,
+ *     Qualifier?: string,
+ *     StartedBefore?: int|string|\DateTimeInterface,
+ *     StopReason?: string,
+ *     DryRun?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopDurableExecutionsByFunctionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopDurableExecutionsByFunctionAsync(array{
+ *     FunctionName?: string,
+ *     ExecutionStatuses?: list<'PAUSED'|'RUNNING'>,
+ *     Qualifier?: string,
+ *     StartedBefore?: int|string|\DateTimeInterface,
+ *     StopReason?: string,
+ *     DryRun?: bool,
  *     ...,
  * } $args = [])
  * @method \Aws\Result tagResource(array $args = [])
@@ -1254,6 +1318,10 @@ use Aws\Middleware;
  *     InvokeMode?: 'BUFFERED'|'RESPONSE_STREAM',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateLayer(array $args = [])
+ * @phpstan-method \Aws\Result updateLayer(array{LayerName?: string, Description?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateLayerAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateLayerAsync(array{LayerName?: string, Description?: string, ...} $args = [])
  */
 class LambdaClient extends AwsClient
 {
