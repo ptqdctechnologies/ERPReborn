@@ -1,5 +1,5 @@
 <script>
-    function selectType(e) {
+    function selectTypeIndex(e) {
         if (e.value == "ALL") {
             $('#containerWarehouseName').hide();
         } else {
