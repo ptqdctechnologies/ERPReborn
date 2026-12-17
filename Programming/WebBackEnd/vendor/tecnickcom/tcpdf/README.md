@@ -1,83 +1,333 @@
-# TCPDF
-*PHP PDF Library*
+# TCPDF (DEPRECATED → use [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf))
 
-[![Donate via PayPal](https://img.shields.io/badge/donate-paypal-87ceeb.svg)](https://www.paypal.com/donate/?hosted_button_id=NZUEC5XS8MFBJ)
-*Please consider supporting this project by making a donation via [PayPal](https://www.paypal.com/donate/?hosted_button_id=NZUEC5XS8MFBJ)*
+> [!WARNING]
+> **TCPDF is in maintenance-only mode.** Active development has moved to
+> **[tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf)**, its modern, modular successor —
+> new projects should start there.
+>
+> TCPDF is still installed 100M+ times across 500+ PHP packages. If your product depends on
+> it, **[sponsor continued maintenance →](https://github.com/sponsors/tecnickcom)** to keep
+> this shared infrastructure secure and patched.
 
-* **category**    Library
-* **author**      Nicola Asuni <info@tecnick.com>
-* **copyright**   2002-2025 Nicola Asuni - Tecnick.com LTD
-* **license**     http://www.gnu.org/copyleft/lesser.html GNU-LGPL v3 (see LICENSE.TXT)
-* **link**        http://www.tcpdf.org
-* **source**      https://github.com/tecnickcom/TCPDF
+[![Sponsor on GitHub](https://img.shields.io/badge/sponsor-github-EA4AAA.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/tecnickcom)
 
+[![Latest Stable Version](https://poser.pugx.org/tecnickcom/tcpdf/version)](https://packagist.org/packages/tecnickcom/tcpdf)
+[![License](https://poser.pugx.org/tecnickcom/tcpdf/license)](https://packagist.org/packages/tecnickcom/tcpdf)
+[![Downloads](https://poser.pugx.org/tecnickcom/tcpdf/downloads)](https://packagist.org/packages/tecnickcom/tcpdf)
 
-## NOTE
-A new version of this library is under development at https://github.com/tecnickcom/tc-lib-pdf and as a consequence this library is in support only mode.
+---
 
+## Overview
 
+TCPDF is a pure-PHP library for generating PDF documents and barcodes directly in application code.
 
-## Description
+It has been widely used across many PHP stacks and still provides a complete feature set for text rendering, page composition, graphics, signatures, forms, and standards-oriented output.
 
-PHP library for generating PDF documents on-the-fly.
+| | |
+|---|---|
+| **Package** | `tecnickcom/tcpdf` |
+| **Author** | Nicola Asuni <info@tecnick.com> |
+| **License** | [GNU LGPL v3](https://www.gnu.org/copyleft/lesser.html) (see [LICENSE.TXT](LICENSE.TXT)) |
+| **Website** | <http://www.tcpdf.org> |
+| **Source** | <https://github.com/tecnickcom/TCPDF> |
 
-### Main Features:
-* no external libraries are required for the basic functions;
-* all standard page formats, custom page formats, custom margins and units of measure;
-* UTF-8 Unicode and Right-To-Left languages;
-* TrueTypeUnicode, OpenTypeUnicode v1, TrueType, OpenType v1, Type1 and CID-0 fonts;
-* font subsetting;
-* methods to publish some XHTML + CSS code, Javascript and Forms;
-* images, graphic (geometric figures) and transformation methods;
-* supports JPEG, PNG and SVG images natively, all images supported by GD (GD, GD2, GD2PART, GIF, JPEG, PNG, BMP, XBM, XPM) and all images supported via ImagMagick (http://www.imagemagick.org/script/formats.php)
-* 1D and 2D barcodes: CODE 39, ANSI MH10.8M-1983, USD-3, 3 of 9, CODE 93, USS-93, Standard 2 of 5, Interleaved 2 of 5, CODE 128 A/B/C, 2 and 5 Digits UPC-Based Extension, EAN 8, EAN 13, UPC-A, UPC-E, MSI, POSTNET, PLANET, RMS4CC (Royal Mail 4-state Customer Code), CBC (Customer Bar Code), KIX (Klant index - Customer index), Intelligent Mail Barcode, Onecode, USPS-B-3200, CODABAR, CODE 11, PHARMACODE, PHARMACODE TWO-TRACKS, Datamatrix, QR-Code, PDF417;
-* JPEG and PNG ICC profiles, Grayscale, RGB, CMYK, Spot Colors and Transparencies;
-* automatic page header and footer management;
-* document encryption up to 256 bit and digital signature certifications;
-* transactions to UNDO commands;
-* PDF annotations, including links, text and file attachments;
-* text rendering modes (fill, stroke and clipping);
-* multiple columns mode;
-* no-write page regions;
-* bookmarks, named destinations and table of content;
-* text hyphenation;
-* text stretching and spacing (tracking);
-* automatic page break, line break and text alignments including justification;
-* automatic page numbering and page groups;
-* move and delete pages;
-* page compression (requires php-zlib extension);
-* XOBject Templates;
-* Layers and object visibility.
-* PDF/A-1b support.
+---
 
-### Third party fonts:
+## Architecture: Compatibility Facade over tc-lib-pdf
 
-This library may include third party font files released with different licenses.
+Starting with version 7, the `TCPDF` class no longer contains its own PDF engine.
+It is a **compatibility facade**: every public TCPDF method is a thin wrapper that
+delegates the actual PDF generation to the modern `tecnickcom/tc-lib-pdf` engine
+(`\Com\Tecnick\Pdf\Tcpdf`), while a small internal state layer reproduces the legacy
+stateful cursor and page model (current X/Y, margins, fonts, colors, automatic page
+breaks, headers/footers).
 
-All the PHP files on the fonts directory are subject to the general TCPDF license (GNU-LGPLv3),
-they do not contain any binary data but just a description of the general properties of a particular font.
-These files can be also generated on the fly using the font utilities and TCPDF methods.
+What this means in practice:
 
-All the original binary TTF font files have been renamed for compatibility with TCPDF and compressed using the gzcompress PHP function that uses the ZLIB data format (.z files).
+- **The public API is (mostly) unchanged.** All 291 public method signatures (names, parameters,
+  defaults) are identical to legacy TCPDF; existing integrations keep calling `new TCPDF(...)`,
+  `AddPage()`, `SetFont()`, `Cell()`, `writeHTML()`, `Output()` exactly as before. One method is
+  new: `getPDFFilename()` returns the file name `Output()` used, which the engine sanitizes.
+- **Rendering is done by the modern engine.** Text layout, HTML/CSS, fonts, graphics,
+  barcodes, encryption, signatures and output generation come from the `tc-lib-*` libraries.
+- **Per-method delegation status is documented.** See [MAPPING.md](MAPPING.md) for the
+  status of every public method (`delegated`, `adapter`, `shim`, `intentional-noop`,
+  `blocked`) with notes; the table is machine-verified against the class.
+- **Output is structurally equivalent, not byte-identical.** Documents render with the
+  same page sizes and content, but the modern engine's line-breaking and font metrics can
+  differ slightly from the legacy implementation (long flowing documents may paginate one
+  page earlier or later).
+- **Some legacy behaviors are intentionally not reproduced.** A few features are dropped
+  or changed where the modern engine's model takes precedence (legacy font definitions,
+  EPS/AI vector import, always-on stream compression, policy-based local file access,
+  assorted no-ops). See [Breaking Changes](#breaking-changes) below and the per-method
+  notes in [MAPPING.md](MAPPING.md) for the full list.
 
-The binary files (.z) that begins with the prefix "free" have been extracted from the GNU FreeFont collection (GNU-GPLv3).
-The binary files (.z) that begins with the prefix "pdfa" have been derived from the GNU FreeFont, so they are subject to the same license.
-For the details of Copyright, License and other information, please check the files inside the directory fonts/freefont-20120503
-Link : http://www.gnu.org/software/freefont/
+---
 
-The binary files (.z) that begins with the prefix "dejavu" have been extracted from the DejaVu fonts 2.33 (Bitstream) collection.
-For the details of Copyright, License and other information, please check the files inside the directory fonts/dejavu-fonts-ttf-2.33
-Link : http://dejavu-fonts.org
+## Deprecation Notice
 
-The binary files (.z) that begins with the prefix "ae" have been extracted from the Arabeyes.org collection (GNU-GPLv2).
-Link : http://projects.arabeyes.org/
+TCPDF is **deprecated** and in **maintenance-only mode**.
 
-### ICC profile:
+Active feature development has moved to [tc-lib-pdf](https://github.com/tecnickcom/tc-lib-pdf), the modern and modular successor.
 
-TCPDF includes the sRGB.icc profile from the icc-profiles-free Debian package:
-https://packages.debian.org/source/stable/icc-profiles-free
+For new projects, use `tecnickcom/tc-lib-pdf`. This repository remains available for legacy systems and critical compatibility fixes.
 
+### Migration Path
 
-## Developer(s) Contact
+- New projects: install `tecnickcom/tc-lib-pdf`.
+- Existing TCPDF users: keep TCPDF for current production workloads and migrate in phases.
+- Teams seeking modern architecture, Composer-first design, and stronger type-safety should prioritize `tc-lib-pdf`.
 
-* Nicola Asuni <info@tecnick.com>
+### Migrating Font Assets
+
+TCPDF has migrated font loading to the tc-lib font stack (see "Breaking Changes" below).
+
+- `tecnickcom/tc-lib-pdf` is the Composer entrypoint.
+- Font assets are provided by `tecnickcom/tc-lib-pdf-font` and discovered under `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`.
+- Repository-shipped `fonts/` assets are removed; TCPDF now resolves bundled fonts from tc-lib assets.
+
+Who is affected:
+
+- Deployments that relied on local `fonts/` files without Composer dependencies.
+- Applications with custom `K_PATH_FONTS` assumptions tied to a repository-relative fonts folder.
+- Integrations that use custom or generated font definitions and expect PHP-only descriptor files.
+
+How to migrate custom font usage:
+
+1. Install dependencies with Composer.
+2. Ensure tc-lib font assets are available in `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`.
+3. Keep using `SetFont()`/`AddFont()` from TCPDF, but validate that each custom family resolves from tc-lib assets or from your explicit font path.
+4. Update deployment packaging so `vendor/` font assets are shipped in production.
+
+Font generation procedure:
+
+Font assets are generated at install time and are not shipped in the package. Composer runs the scripts declared by the root project only, so a project that requires TCPDF as a dependency must run the generation itself.
+
+In a project that requires TCPDF, add the step to its own `composer.json`:
+
+```json
+{
+  "scripts": {
+    "tc-lib-pdf-fonts": [
+      "[ -d vendor/tecnickcom/tc-lib-pdf-font ] && make -C vendor/tecnickcom/tc-lib-pdf-font deps fonts || true"
+    ],
+    "post-install-cmd": [
+      "@tc-lib-pdf-fonts"
+    ],
+    "post-update-cmd": [
+      "@tc-lib-pdf-fonts"
+    ],
+    "post-autoload-dump": [
+      "@tc-lib-pdf-fonts"
+    ]
+  }
+}
+```
+
+This covers `composer install`, `composer update`, `composer require` and `composer dump-autoload`. To generate them once instead, run the build from the project root:
+
+```bash
+make -C vendor/tecnickcom/tc-lib-pdf-font deps fonts
+```
+
+In a checkout of this repository, use the Makefile targets:
+
+1. Run `make deps` to install Composer dependencies and initialize tc-lib font assets.
+2. Run `make fonts` to initialize fonts only when missing.
+3. Run `make fonts-rebuild` to force a full font asset rebuild.
+
+Expected generated asset sentinel:
+
+- `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/core/helvetica.json`
+
+A missing asset directory is reported as `unable to read file: helvetica.json` on the first page. The full font documentation is at [tcpdf.org/docs/fonts](https://tcpdf.org/docs/fonts/).
+
+Compatibility notes:
+
+- TCPDF searches `K_PATH_FONTS` first, then the tc-lib font assets; a font in `K_PATH_FONTS` takes precedence over a tc-lib font with the same name.
+- JSON font descriptors from tc-lib are accepted by the TCPDF `AddFont()` path.
+- Legacy PHP font descriptors (`fontname.php` + `fontname.z`) are **no longer supported**
+  (see "Breaking Changes" below); convert the original TTF/OTF with the
+  `tc-lib-pdf-font` importer instead.
+
+Example:
+
+```php
+require __DIR__.'/vendor/autoload.php';
+
+// Optional: TCPDF resolves the installed tc-lib-pdf-font package on its own.
+// Define the constant only to use font assets from another directory.
+define('K_PATH_FONTS', '/opt/app/fonts/');
+
+$pdf->SetFont('helvetica', '', 11);
+```
+
+Safe migration checklist:
+
+1. Require `tecnickcom/tc-lib-pdf` in Composer and install dependencies.
+2. Confirm the font asset directory exists under `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`.
+3. Run your PDF smoke tests for headers, body text, bold/italic, RTL text, and Unicode text.
+4. Verify no runtime path assumptions require repository `fonts/` files.
+5. Remove legacy `K_PATH_FONTS` overrides that point to removed directories.
+6. Re-run regression output comparisons on representative documents.
+
+### Why Migrate to tc-lib-pdf
+
+- Larger feature set: tc-lib-pdf offers many more features than TCPDF, and it is where new ones are added.
+- Modern architecture: modular libraries and cleaner component boundaries improve maintainability.
+- Better extensibility: new features are easier to add without patching a monolithic legacy core.
+- Stronger tooling fit: modern package structure works better with static analysis, CI, and automated tests.
+- Lower long-term risk: reduces technical debt tied to legacy APIs and supports ongoing PHP ecosystem evolution.
+- Improved delivery speed: teams can implement and ship new PDF capabilities with less friction.
+
+Migration still requires planning and regression checks to preserve rendering parity for existing documents.
+
+---
+
+## Breaking Changes
+
+The facade favors the modern engine model over bug-for-bug legacy emulation in the
+following areas. Each is a deliberate, documented contract change:
+
+1. **Font model.** Fonts are resolved exclusively through the tc-lib-pdf-font stack:
+   JSON definition files discovered under `K_PATH_FONTS`
+   (`vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`, generated by `make fonts`).
+   The legacy TCPDF font definition format (`fontname.php` + `fontname.z` /
+   `fontname.ctg.z`) is **not supported** and is not converted at runtime:
+   - `SetFont()`/`AddFont()` accept families known to the tc-lib font stack
+     (core fonts, DejaVu, FreeFont, CID-0, ...) or definition files in the tc-lib
+     JSON format via the font-file parameter.
+   - Legacy-only bundled fonts (e.g. `aefurat`, `aealarabiya`) are unavailable;
+     requesting them throws a font exception. Use a tc-lib font with equivalent
+     coverage (e.g. `freeserif`/`dejavusans` for Arabic) or import the original
+     TTF/OTF with the `tc-lib-pdf-font` importer.
+   - Font subsetting, kerning and metrics follow the tc-lib implementation.
+
+   See "Migrating Font Assets" above for the step-by-step migration procedure.
+2. **Stream compression is always on.** `setCompression(false)` is a no-op; the engine
+   always compresses content streams.
+3. **EPS/AI vector import is dropped.** The modern engine has no PostScript interpreter,
+   so `ImageEps()` ignores EPS/AI input. **Convert EPS/AI artwork to SVG**
+   (e.g. `inkscape file.eps --export-filename=file.svg`) and use `ImageSVG()` instead.
+   As a convenience, `ImageEps()` dispatches SVG and raster file names to the modern paths.
+4. **RC4 encryption is legacy-only.** `setProtection()` modes 0/1 still work, but the
+   engine deprecates RC4; AES modes (2/3) are recommended. `setProtection()` must be
+   called before the first page is added.
+5. **Resource loading is policy-based.** The engine restricts where external resources
+   (images, fonts, SVG, imported PDFs) may be loaded from: local reads are limited to an
+   allowlist of trusted directories and remote (HTTP/HTTPS) reads are disabled by default.
+   The legacy `setAllowLocalFiles()` toggle no longer widens access; the policy is driven
+   by configuration constants instead (see [Resource Loading Security](#resource-loading-security)).
+6. **`<tcpdf>` barcode tags are laid out as HTML boxes.** With `K_TCPDF_CALLS_IN_HTML`
+   enabled, `write1DBarcode()` and `write2DBarcode()` tags are drawn as boxes in the HTML
+   flow, so they can be placed in table cells, lists and inline text. The `$align`
+   parameter `T`, `M` or `B` gives an inline box aligned to the top, middle or bottom of
+   the line; other values give a block box. The style `position` `L`, `C` or `R` aligns
+   the box in its containing block instead of the page. Other allowed methods run at the
+   tag position. A `serializeTCPDFtag()` payload is valid only for the document that
+   created it.
+7. **HTML vertical spacing follows CSS.** `writeHTML()` and `writeHTMLCell()` lay out
+   line breaks and block spacing as a browser does:
+   - a `<br/>` that ends a line of text only ends it; each further `<br/>` adds an empty
+     line;
+   - a leading `<br/>`, or a `<br/>` after a block element (table, paragraph, heading,
+     list), adds an empty line;
+   - a `<br/>` at the end of a block or table cell adds nothing;
+   - the bottom margin of the last block counts;
+   - HTML pixel lengths (`cellpadding`, `width`, `height`, CSS `px`) are CSS pixels
+     (1/96 in), while the legacy renderer used 1/72 in.
+
+   After the call, the cursor is below the rendered content, including borders, padding
+   and fixed heights, plus one line after a trailing table.
+
+Smaller deliberate no-ops (disk caching, `setDocInfoUnicode()`, header XObject template
+caching, vector-image rasterization toggles, ...) are listed with their reasons in
+[MAPPING.md](MAPPING.md).
+
+### Resource Loading Security
+
+External resources are fetched through the sandboxed file helper provided by
+`tc-lib-pdf` / `tc-lib-file`. The sandbox enforces two independent allowlists, both
+configurable via `define()` constants (read by `tcpdf_autoconfig.php`, overridable in
+`config/tcpdf_config.php` or before the autoconfig runs):
+
+| Constant | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `K_ALLOWED_PATHS` | `string[]` | `[]` | Extra trusted **local** directory prefixes, **merged on top of** the built-in defaults. |
+| `K_ALLOWED_HOSTS` | `string[]` | `[]` | Trusted **remote** host names that enable HTTP/HTTPS loading. Empty keeps remote loading **disabled**. |
+| `K_MAX_REMOTE_SIZE` | `int` | `52428800` | Byte cap for a single remote download (50 MiB). |
+| `K_CURLOPTS` | `array` | `[]` | Extra `CURLOPT_* => value` pairs merged over the cURL defaults. |
+
+**Local reads.** The built-in allowlist always covers the system temp directory,
+`K_PATH_MAIN`, the current working directory, `K_PATH_FONTS`, `K_PATH_IMAGES` and the
+running script's directory. `K_ALLOWED_PATHS`
+only ever *widens* this set — paths are resolved with `realpath()`, so non-existent or
+unresolvable entries are silently ignored and traversal/symlink tricks collapse to their
+canonical prefix. There is no way to read below the built-in roots.
+Resources referenced by HTML, CSS and SVG markup (`writeHTML()`, `writeHTMLCell()`)
+use the same list without the system temp directory; list the temp directory in
+`K_ALLOWED_PATHS` to allow markup to read from it.
+The engine reads the files it ships with on its own: the sRGB ICC profile used for PDF/A
+and `setSRGBmode(true)`, and the fonts in the tc-lib-pdf-font package directories. Each
+is read through a file helper limited to those files, so `K_ALLOWED_PATHS` never needs to
+list `vendor/`, and the allowlist above is not widened.
+
+**Remote reads.** Remote URL loading is **off by default** — the single most important
+defense against SSRF when rendering untrusted HTML/markup. To opt in, list the exact
+host names you trust in `K_ALLOWED_HOSTS`. TLS certificate verification and redirect
+handling are enforced upstream and **cannot** be relaxed through `K_CURLOPTS`.
+
+```php
+// Enable downloads from two trusted CDNs, cap them at 10 MiB, and add a custom timeout.
+define('K_ALLOWED_HOSTS', ['cdn.example.com', 'assets.example.org']);
+define('K_MAX_REMOTE_SIZE', 10 * 1024 * 1024);
+define('K_CURLOPTS', [CURLOPT_TIMEOUT => 15]);
+// Allow reading shared assets from outside the install tree.
+define('K_ALLOWED_PATHS', ['/var/www/shared/assets/']);
+```
+
+Document **encryption** is a separate concern: `setProtection()` (item 4 above) controls
+the PDF permission flags and password/public-key encryption and is unaffected by these
+resource-loading constants.
+
+---
+
+## Requirements
+
+- PHP 8.2 or later
+- `ext-curl`
+
+Optional extensions for richer output in some workflows: `gd` (automatic raster format conversion), `zlib`.
+
+---
+
+## Development & Quality Assurance
+
+This repository ships a real validation harness:
+
+| Command | Purpose |
+|---|---|
+| `make deps` | Install Composer dependencies, tooling, and initialize tc-lib font assets |
+| `make qa` | Full gate: `mago` lint + static analysis + PHPUnit suite |
+| `make test` | Run the PHPUnit suite ([test/](test/)) |
+| `make smoke` | Run all 68 example scripts headless and verify the produced PDF documents |
+| `make inventory` | Regenerate the public method inventory reports |
+| `make mapping` | Verify the delegation map and regenerate [MAPPING.md](MAPPING.md) |
+
+The example smoke runner ([scripts/example_smoke.php](scripts/example_smoke.php)) requires
+`pdfinfo` (poppler-utils) and treats any warning, notice, or deprecation as a failure.
+Examples that exercise a declared breaking change can be tracked as expected failures with
+a documented reason (currently none: all 68 examples pass).
+
+---
+
+## Third-Party Fonts
+
+Third-party bundled font assets are provided through `tecnickcom/tc-lib-pdf-font` under `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`.
+
+TCPDF no longer ships a repository-local `fonts/` directory.
+
+For full details, see the bundled notices shipped by `tecnickcom/tc-lib-pdf-font`.
+
+---

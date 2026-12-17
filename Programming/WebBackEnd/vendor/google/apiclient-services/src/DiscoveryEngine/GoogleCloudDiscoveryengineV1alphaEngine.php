@@ -187,6 +187,24 @@ class GoogleCloudDiscoveryengineV1alphaEngine extends \Google\Collection
    */
   public $dataStoreIds;
   /**
+   * Optional. Fully qualified resource names of associated data stores. Data
+   * stores may be in different collections, but must be in the same project and
+   * location as the engine. Supported for SOLUTION_TYPE_SEARCH,
+   * SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines.
+   * SOLUTION_TYPE_CHAT and SOLUTION_TYPE_RECOMMENDATION do not support
+   * `data_stores`; use data_store_ids instead. Format: `projects/{project_numbe
+   * r}/locations/{location}/collections/{collection}/dataStores/{data_store}` A
+   * numeric `{project_number}` and the full collection-qualified resource name
+   * are required; project IDs and collection-less `DataStore` names are
+   * rejected. Note this field is a superset of data_store_ids. If both
+   * `data_stores` and `data_store_ids` are set, they are merged and
+   * deduplicated, and data stores in `default_collection` are also returned in
+   * `data_store_ids`.
+   *
+   * @var string[]
+   */
+  public $dataStores;
+  /**
    * Output only. Whether the project is allowed to set
    * `global_feature_toggle_state` to `DELAYED`.
    *
@@ -225,18 +243,19 @@ class GoogleCloudDiscoveryengineV1alphaEngine extends \Google\Collection
    * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` *
    * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` *
    * `feedback` * `session-sharing` * `personalization-memory` *
+   * `personalization-memory-inferred` * `personalization-memory-user-defined` *
    * `personalization-suggested-highlights` * `mobile-app-access` * `disable-
    * agent-sharing` * `disable-image-generation` * `disable-video-generation` *
    * `music-generation` * `speech-generation` * `disable-onedrive-upload` *
    * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-
    * welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-
    * builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-
-   * approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-
-   * end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
-   * agent-orchestration` * `cross-product-intelligence` * `workflow-agents` *
-   * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-
-   * badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` *
-   * `preview-agents` * `plugins`
+   * approval` * `skill-security-scan` * `skill-upload` * `disable-projects` *
+   * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-
+   * orchestration` * `multi-agent-orchestration` * `cross-product-intelligence`
+   * * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-
+   * vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` *
+   * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
    *
    * @var string[]
    */
@@ -512,6 +531,34 @@ class GoogleCloudDiscoveryengineV1alphaEngine extends \Google\Collection
     return $this->dataStoreIds;
   }
   /**
+   * Optional. Fully qualified resource names of associated data stores. Data
+   * stores may be in different collections, but must be in the same project and
+   * location as the engine. Supported for SOLUTION_TYPE_SEARCH,
+   * SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines.
+   * SOLUTION_TYPE_CHAT and SOLUTION_TYPE_RECOMMENDATION do not support
+   * `data_stores`; use data_store_ids instead. Format: `projects/{project_numbe
+   * r}/locations/{location}/collections/{collection}/dataStores/{data_store}` A
+   * numeric `{project_number}` and the full collection-qualified resource name
+   * are required; project IDs and collection-less `DataStore` names are
+   * rejected. Note this field is a superset of data_store_ids. If both
+   * `data_stores` and `data_store_ids` are set, they are merged and
+   * deduplicated, and data stores in `default_collection` are also returned in
+   * `data_store_ids`.
+   *
+   * @param string[] $dataStores
+   */
+  public function setDataStores($dataStores)
+  {
+    $this->dataStores = $dataStores;
+  }
+  /**
+   * @return string[]
+   */
+  public function getDataStores()
+  {
+    return $this->dataStores;
+  }
+  /**
    * Output only. Whether the project is allowed to set
    * `global_feature_toggle_state` to `DELAYED`.
    *
@@ -606,18 +653,19 @@ class GoogleCloudDiscoveryengineV1alphaEngine extends \Google\Collection
    * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` *
    * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` *
    * `feedback` * `session-sharing` * `personalization-memory` *
+   * `personalization-memory-inferred` * `personalization-memory-user-defined` *
    * `personalization-suggested-highlights` * `mobile-app-access` * `disable-
    * agent-sharing` * `disable-image-generation` * `disable-video-generation` *
    * `music-generation` * `speech-generation` * `disable-onedrive-upload` *
    * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-
    * welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-
    * builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-
-   * approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-
-   * end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
-   * agent-orchestration` * `cross-product-intelligence` * `workflow-agents` *
-   * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-
-   * badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` *
-   * `preview-agents` * `plugins`
+   * approval` * `skill-security-scan` * `skill-upload` * `disable-projects` *
+   * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-
+   * orchestration` * `multi-agent-orchestration` * `cross-product-intelligence`
+   * * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-
+   * vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` *
+   * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
    *
    * @param string[] $features
    */

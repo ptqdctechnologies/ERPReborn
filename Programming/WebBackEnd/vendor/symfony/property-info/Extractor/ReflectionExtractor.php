@@ -514,7 +514,8 @@ class ReflectionExtractor implements PropertyListExtractorInterface, PropertyNam
 
         if ($reflClass->hasProperty($property) && ($reflClass->getProperty($property)->getModifiers() & $this->propertyReflectionFlags)) {
             $reflProperty = $reflClass->getProperty($property);
-            if ($reflProperty->isReadOnly()) {
+            // readonly properties are also protected(set), unless declared public(set)
+            if ($reflProperty->isReadOnly() && (!$reflProperty->isPublic() || $reflProperty->isProtectedSet() || $reflProperty->isPrivateSet())) {
                 $errors[] = [\sprintf('The property "%s" in class "%s" is a promoted readonly property.', $property, $reflClass->getName())];
                 $allowMagicSet = $allowMagicCall = false;
             } elseif ($reflProperty->isPublic() || !$allowMagicSet || null === $this->getAccessibleMethod($reflClass, '__set', 2)[0]) {
@@ -1155,8 +1156,8 @@ class ReflectionExtractor implements PropertyListExtractorInterface, PropertyNam
 
         $magicGet = $allowMagicGet && $reflClass->hasMethod('__get') && ($reflClass->getMethod('__get')->getModifiers() & $this->methodReflectionFlags) ? $reflClass->getMethod('__get') : null;
 
-        // PHP calls __get() for non-public properties
-        if ($hasProperty && (($r = $reflClass->getProperty($property))->getModifiers() & $this->propertyReflectionFlags) && (null === $magicGet || $r->isPublic())) {
+        // PHP calls __get() for non-public and static properties
+        if ($hasProperty && (($r = $reflClass->getProperty($property))->getModifiers() & $this->propertyReflectionFlags) && (null === $magicGet || $r->isPublic() && !$r->isStatic())) {
             return new PropertyReadInfo(PropertyReadInfo::TYPE_PROPERTY, $property, $this->getReadVisibilityForProperty($r), $r->isStatic(), true, $this->propertyHasHook($r, 'get'), $this->propertyIsVirtual($r));
         }
 

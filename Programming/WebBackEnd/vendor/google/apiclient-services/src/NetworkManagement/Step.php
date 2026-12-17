@@ -180,15 +180,28 @@ class Step extends \Google\Model
    */
   public const STATE_ARRIVE_AT_GKE_POD = 'ARRIVE_AT_GKE_POD';
   /**
+   * Forwarding state: arriving at a serverless endpoint.
+   */
+  public const STATE_ARRIVE_AT_SERVERLESS_ENDPOINT = 'ARRIVE_AT_SERVERLESS_ENDPOINT';
+  /**
    * Forwarding state: for packets originating from a serverless endpoint
    * forwarded through Direct VPC egress.
    */
   public const STATE_DIRECT_VPC_EGRESS_CONNECTION = 'DIRECT_VPC_EGRESS_CONNECTION';
   /**
+   * Forwarding state: resolving the destination IP address for a Cloud Run
+   * endpoint using Direct VPC ingress.
+   */
+  public const STATE_RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS = 'RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS';
+  /**
    * Forwarding state: for packets originating from a serverless endpoint
    * forwarded through public (external) connectivity.
    */
   public const STATE_SERVERLESS_EXTERNAL_CONNECTION = 'SERVERLESS_EXTERNAL_CONNECTION';
+  /**
+   * Forwarding state: arriving at a Google-managed service endpoint.
+   */
+  public const STATE_ARRIVE_AT_GOOGLE_MANAGED_SERVICE = 'ARRIVE_AT_GOOGLE_MANAGED_SERVICE';
   /**
    * Forwarding state: Layer 7 packet inspection by the firewall endpoint based
    * on the configured security profile group.
@@ -279,6 +292,8 @@ class Step extends \Google\Model
   public $description;
   protected $directVpcEgressConnectionType = DirectVpcEgressConnectionInfo::class;
   protected $directVpcEgressConnectionDataType = '';
+  protected $directVpcIngressConnectionType = DirectVpcIngressConnectionInfo::class;
+  protected $directVpcIngressConnectionDataType = '';
   protected $dmsPrivateConnectionType = PrivateConnectionInfo::class;
   protected $dmsPrivateConnectionDataType = '';
   protected $dropType = DropInfo::class;
@@ -299,6 +314,8 @@ class Step extends \Google\Model
   protected $gkeNetworkPolicySkippedDataType = '';
   protected $gkePodType = GkePodInfo::class;
   protected $gkePodDataType = '';
+  protected $googleManagedServiceType = GoogleManagedServiceInfo::class;
+  protected $googleManagedServiceDataType = '';
   protected $googleServiceType = GoogleServiceInfo::class;
   protected $googleServiceDataType = '';
   protected $hybridSubnetType = HybridSubnetInfo::class;
@@ -333,6 +350,8 @@ class Step extends \Google\Model
   protected $redisInstanceDataType = '';
   protected $routeType = RouteInfo::class;
   protected $routeDataType = '';
+  protected $serverlessEndpointType = ServerlessEndpointInfo::class;
+  protected $serverlessEndpointDataType = '';
   protected $serverlessExternalConnectionType = ServerlessExternalConnectionInfo::class;
   protected $serverlessExternalConnectionDataType = '';
   protected $serverlessNegType = ServerlessNegInfo::class;
@@ -531,6 +550,22 @@ class Step extends \Google\Model
     return $this->directVpcEgressConnection;
   }
   /**
+   * Display information of a serverless direct VPC ingress connection.
+   *
+   * @param DirectVpcIngressConnectionInfo $directVpcIngressConnection
+   */
+  public function setDirectVpcIngressConnection(DirectVpcIngressConnectionInfo $directVpcIngressConnection)
+  {
+    $this->directVpcIngressConnection = $directVpcIngressConnection;
+  }
+  /**
+   * @return DirectVpcIngressConnectionInfo
+   */
+  public function getDirectVpcIngressConnection()
+  {
+    return $this->directVpcIngressConnection;
+  }
+  /**
    * Display information of a DMS Private Connection.
    *
    * @param PrivateConnectionInfo $dmsPrivateConnection
@@ -692,6 +727,22 @@ class Step extends \Google\Model
   public function getGkePod()
   {
     return $this->gkePod;
+  }
+  /**
+   * Display information of a Google-managed service.
+   *
+   * @param GoogleManagedServiceInfo $googleManagedService
+   */
+  public function setGoogleManagedService(GoogleManagedServiceInfo $googleManagedService)
+  {
+    $this->googleManagedService = $googleManagedService;
+  }
+  /**
+   * @return GoogleManagedServiceInfo
+   */
+  public function getGoogleManagedService()
+  {
+    return $this->googleManagedService;
   }
   /**
    * Display information of a Google service
@@ -937,6 +988,22 @@ class Step extends \Google\Model
     return $this->route;
   }
   /**
+   * Display information of a Serverless endpoint.
+   *
+   * @param ServerlessEndpointInfo $serverlessEndpoint
+   */
+  public function setServerlessEndpoint(ServerlessEndpointInfo $serverlessEndpoint)
+  {
+    $this->serverlessEndpoint = $serverlessEndpoint;
+  }
+  /**
+   * @return ServerlessEndpointInfo
+   */
+  public function getServerlessEndpoint()
+  {
+    return $this->serverlessEndpoint;
+  }
+  /**
    * Display information of a serverless public (external) connection.
    *
    * @param ServerlessExternalConnectionInfo $serverlessExternalConnection
@@ -986,12 +1053,14 @@ class Step extends \Google\Model
    * ARRIVE_AT_INTERNAL_LOAD_BALANCER, ARRIVE_AT_EXTERNAL_LOAD_BALANCER,
    * ARRIVE_AT_HYBRID_SUBNET, ARRIVE_AT_VPN_GATEWAY, ARRIVE_AT_VPN_TUNNEL,
    * ARRIVE_AT_INTERCONNECT_ATTACHMENT, ARRIVE_AT_VPC_CONNECTOR,
-   * ARRIVE_AT_GKE_POD, DIRECT_VPC_EGRESS_CONNECTION,
-   * SERVERLESS_EXTERNAL_CONNECTION, NGFW_PACKET_INSPECTION, NAT,
-   * SKIP_GKE_POD_IP_MASQUERADING, SKIP_GKE_INGRESS_NETWORK_POLICY,
-   * SKIP_GKE_EGRESS_NETWORK_POLICY, APPLY_INGRESS_GKE_NETWORK_POLICY,
-   * APPLY_EGRESS_GKE_NETWORK_POLICY, PROXY_CONNECTION, DELIVER, DROP, FORWARD,
-   * ABORT, VIEWER_PERMISSION_MISSING
+   * ARRIVE_AT_GKE_POD, ARRIVE_AT_SERVERLESS_ENDPOINT,
+   * DIRECT_VPC_EGRESS_CONNECTION,
+   * RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS,
+   * SERVERLESS_EXTERNAL_CONNECTION, ARRIVE_AT_GOOGLE_MANAGED_SERVICE,
+   * NGFW_PACKET_INSPECTION, NAT, SKIP_GKE_POD_IP_MASQUERADING,
+   * SKIP_GKE_INGRESS_NETWORK_POLICY, SKIP_GKE_EGRESS_NETWORK_POLICY,
+   * APPLY_INGRESS_GKE_NETWORK_POLICY, APPLY_EGRESS_GKE_NETWORK_POLICY,
+   * PROXY_CONNECTION, DELIVER, DROP, FORWARD, ABORT, VIEWER_PERMISSION_MISSING
    *
    * @param self::STATE_* $state
    */

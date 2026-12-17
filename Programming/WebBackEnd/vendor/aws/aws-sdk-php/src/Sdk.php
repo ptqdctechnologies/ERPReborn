@@ -138,6 +138,10 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionBraket(array $args = [])
  * @method \Aws\Budgets\BudgetsClient createBudgets(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionBudgets(array $args = [])
+ * @method \Aws\CODA\CODAClient createCODA(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionCODA(array $args = [])
+ * @method \Aws\CODAAccess\CODAAccessClient createCODAAccess(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionCODAAccess(array $args = [])
  * @method \Aws\Chatbot\ChatbotClient createChatbot(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionChatbot(array $args = [])
  * @method \Aws\Chime\ChimeClient createChime(array $args = [])
@@ -832,6 +836,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionSsm(array $args = [])
  * @method \Aws\SsmSap\SsmSapClient createSsmSap(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionSsmSap(array $args = [])
+ * @method \Aws\Startups\StartupsClient createStartups(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionStartups(array $args = [])
  * @method \Aws\StorageGateway\StorageGatewayClient createStorageGateway(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionStorageGateway(array $args = [])
  * @method \Aws\Sts\StsClient createSts(array $args = [])
@@ -917,7 +923,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.412.1';
+    const VERSION = '3.415.1';
 
     /** @var array Arguments for creating clients */
     private $args;

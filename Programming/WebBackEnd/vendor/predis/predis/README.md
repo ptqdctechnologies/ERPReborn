@@ -22,9 +22,11 @@ More details about this project can be found on the [frequently asked questions]
 - Command pipelining on both single nodes and clusters (client-side sharding only).
 - Abstraction for Redis transactions (Redis >= 2.0) and CAS operations (Redis >= 2.2).
 - Abstraction for Lua scripting (Redis >= 2.6) and automatic switching between `EVALSHA` or `EVAL`.
+- Abstraction for Hinted Hash Templates (`HIMPORT`, Redis >= 8.10) with automatic per-connection fieldset replay.
 - Abstraction for `SCAN`, `SSCAN`, `ZSCAN` and `HSCAN` (Redis >= 2.8) based on PHP iterators.
 - Connections are established lazily by the client upon the first command and can be persisted.
 - Connections can be established via TCP/IP (also TLS/SSL-encrypted) or UNIX domain sockets.
+- Optional [Relay](#using-relay) integration for shared memory caching, serialization and compression.
 - Support for custom connection classes for providing different network or protocol backends.
 - Flexible system for defining custom commands and override the default ones.
 
@@ -113,6 +115,40 @@ The connection schemes [`redis`](http://www.iana.org/assignments/uri-schemes/pro
 `tcp`) and [`rediss`](http://www.iana.org/assignments/uri-schemes/prov/rediss) (alias of `tls`) are
 also supported, with the difference that URI strings containing these schemes are parsed following
 the rules described on their respective IANA provisional registration documents.
+
+Since Redis 8.6, you can authenticate a client using the Subject CN from its TLS client certificate (mTLS).
+When this is enabled on the server, the client is authenticated during the TLS handshake, so you don’t need
+to send an AUTH command.
+
+To use this, configure:
+
+- a CA certificate used to verify the server certificate (cafile),
+- a client certificate (local_cert) signed by a CA trusted by the Redis server for client authentication,
+- the corresponding private key (local_pk).
+
+Make sure:
+
+- the Redis server certificate is signed by a CA trusted by the client, and
+- the client certificate is signed by a CA trusted by the Redis server (mTLS).
+
+```php
+// Named array of connection parameters:
+$client = new Predis\Client([
+    'scheme' => 'tls',
+    'ssl' => [
+        'cafile'      => 'ca.pem',          // CA used to verify the server certificate
+        'local_cert'  => 'client.crt',      // client certificate (Subject CN maps to ACL user)
+        'local_pk'    => 'client.key',      // client private key
+        'verify_peer' => true,
+    ],
+]);
+
+// ACL user must exist and match the certificate Subject CN (example: CN=CN_NAME).
+// Enable the user and grant permissions as needed:
+$client->acl->setUser('CN_NAME', 'on', '>clientpass', 'allcommands', 'allkeys')
+
+echo $client->acl->whoami() // CN_NAME
+```
 
 The actual list of supported connection parameters can vary depending on each connection backend so
 it is recommended to refer to their specific documentation or implementation for details.
@@ -203,6 +239,7 @@ when needed. The client options supported by default in Predis are:
   - `aggregate`: configures the client with a custom aggregate connection (callable).
   - `parameters`: list of default connection parameters for aggregate connections.
   - `commands`: specifies a command factory instance to use through the library.
+  - `readTimeout`: (cluster only) Timeout between read operations while loop over connections.
 
 Users can also provide custom options with values or callable objects (for lazy initialization) that
 are stored in the options container for later use through the library.
@@ -242,6 +279,40 @@ $parameters = ['tcp://10.0.0.1', 'tcp://10.0.0.2', 'tcp://10.0.0.3'];
 $options    = ['cluster' => 'redis'];
 
 $client = new Predis\Client($parameters, $options);
+```
+
+Valkey 9 and newer support numbered databases in cluster mode when configured with `cluster-databases`.
+Set `database` in the shared connection parameters to select the same database on every node:
+
+```php
+$client = new Predis\Client($parameters, [
+    'cluster' => 'redis',
+    'parameters' => ['database' => 3],
+]);
+```
+
+Discovered nodes inherit the first seed's database, including through `MOVED` and `ASK` redirects.
+Use the same database for every seed. Redis clusters and older Valkey clusters retain their database
+restrictions.
+
+#### Redis Gears with cluster ####
+
+Since Redis v7.2, Redis Gears module is a part of Redis Stack bundle. Client supports a variety of
+Redis Gears commands that can be used with OSS cluster API. Currently, before using any Redis
+Gears commands against OSS cluster Redis server needs to be aware of cluster topology.
+
+`REDISGEARS_2.REFRESHCLUSTER` command should be called against **each master node** (read replicas
+should be ignored) **on cluster creation and each time cluster topology changes**.
+
+In most cases this actions should be performed from the CLI interface by the administrator, DevOPS
+or even Kubernetes, depends on your infrastructure managing process. However, client provides an API
+to do this programmatically.
+
+```php
+/** @var \Predis\Connection\Cluster\ClusterInterface $connection */
+$connection->executeCommandOnEachNode(
+    new \Predis\Command\RawCommand('REDISGEARS_2.REFRESHCLUSTER')
+);
 ```
 
 #### Replication ####
@@ -359,6 +430,116 @@ This abstraction can perform check-and-set operations thanks to `WATCH` and `UNW
 automatic retries of transactions aborted by Redis when `WATCH`ed keys are touched. For an example
 of a transaction using CAS you can see [the following example](examples/transaction_using_cas.php).
 
+#### Support for clustered connections ####
+
+Since Predis v3.0 transactions could be used with clustered connections. However, it has some limitations due to the
+fact that Redis doesn't support distributed transactions. All keys in the transaction context should operate on the same
+hash slot, due to this limitation it's recommended to use `{}` syntax to make sure that all keys will be mapped to the same hash
+slot. Apart from it no additional configuration needed on a client side.
+
+Transaction commands stay on the same physical node connection. The first command of a transaction is still retried and
+follows a `-MOVED` redirect like any other command, as no node holds any state for the transaction yet. After that,
+redirection errors and connection failures abort the transaction: pending commands are discarded or the connection is
+closed if cleanup fails. An abort also updates the slots map when the node moved the slot or became unreachable, so
+retrying the transaction reaches the node that serves the slot. Other errors are not retried: a command rejected by the
+server throws `AbortedMultiExecException`, and an error from `MULTI` or `EXEC` throws `ServerException`, both with the
+server's message as they do with a single node.
+
+An `-ASK` redirect, sent while a slot is being migrated, is never followed and aborts the transaction, even when it
+answers the first command. It fails with a `ServerException` when it answers `WATCH` or a command sent before `MULTI`,
+and with an `AbortedMultiExecException` when it answers a queued command. Running `WATCH` on the node importing the slot
+would leave the rest of the transaction unchecked on the node that still serves it, so retry the transaction once the
+migration has finished.
+
+```php
+$redis = $this->getClient();
+
+$response = $redis->transaction(function (MultiExec $tx) {
+    $tx->set('{foo}foo', 'value');
+    $tx->set('{foo}bar', 'value');
+    $tx->set('{foo}baz', 'value');
+});
+
+// ['OK', 'OK', 'OK']
+```
+
+
+### Hinted Hash Templates (HIMPORT) ###
+
+> **Experimental:** this feature is experimental and its API (the `himport` container and option) may
+> change in a future release.
+
+`HIMPORT` (Redis >= 8.10) speeds up loading many hashes that share the same field names. The field
+names are sent once with `HIMPORT PREPARE`, registering them under a fieldset name, and hashes are
+then created with `HIMPORT SET` by sending only the values. The server stores such hashes in a
+memory-efficient encoding where the field names are kept only once; the resulting keys are ordinary
+hashes that work with every regular hash command.
+
+Predis exposes the command family through the `himport` container:
+
+```php
+$client->himport->prepare('users', ['name', 'email', 'age']);
+
+$client->himport->set('user:1', 'users', ['alice', 'alice@example.com', '25']);
+$client->himport->set('user:2', 'users', ['bob', 'bob@example.com', '30']);
+
+$client->himport->discard('users');   // 1
+$client->himport->discardAll();        // number of fieldsets removed
+```
+
+Values are paired by position with the fields supplied to `prepare()`, in the caller's order — Predis
+never reorders them. Hash enumeration order (e.g. `HGETALL`) is not guaranteed to match the `PREPARE`
+order, only the value-to-field pairing is.
+
+A fieldset is **server-side session state that lives on a single physical connection** and is lost when
+that connection is dropped (reconnect, `RESET`, cluster failover). To keep this transparent, Predis
+tracks the fieldsets prepared through the container and:
+
+- replays each `PREPARE` automatically when a connection is re-established (at most once per physical
+  connection); this always happens and does not depend on retries;
+- if a `HIMPORT SET` still reports `no such fieldset` (for example on a connection created after a
+  cluster redirection), re-prepares the fieldset on the executing connection and retries the write.
+
+The re-prepare-and-retry step **reuses the client's configured retry policy** — it is not a separate
+mechanism. It therefore only happens when retries are enabled (via the `retry` connection parameter),
+and never more than the configured number of attempts; with retries disabled the `no such fieldset`
+error propagates unchanged. It can additionally be turned off, even when retries are enabled, with the
+`himport` option:
+
+```php
+$client = new Predis\Client(
+    $parameters + ['retry' => new Predis\Retry\Retry(new Predis\Retry\Strategy\ExponentialBackoff(), 3)],
+    ['himport' => ['auto_prepare' => false]] // opt out of HIMPORT re-prepare specifically
+);
+```
+
+Fieldsets can also be declared up front through the `himport` option. Fieldsets declared this way are
+prepared on demand the first time a `HIMPORT SET` references them on a connection, so the application
+never has to call `prepare()` for them (this uses the re-prepare-and-retry path above, so it requires
+retries to be enabled):
+
+```php
+$client = new Predis\Client($parameters + ['retry' => new Predis\Retry\Retry(new Predis\Retry\Strategy\ExponentialBackoff(), 3)], [
+    'himport' => [
+        'fieldsets' => [
+            'users' => ['name', 'email', 'age'],
+        ],
+    ],
+]);
+
+// No prepare() call needed — "users" is known from configuration:
+$client->himport->set('user:1', 'users', ['alice', 'alice@example.com', '25']);
+```
+
+On a cluster, `prepare()`, `discard()` and `discardAll()` fan out to every master shard, while `set()`
+is routed by the hash slot of its key like any other write. This ensures a `HIMPORT SET` succeeds on
+whichever shard owns its key.
+
+The raw command form (`$client->himport('PREPARE', 'users', 'name', 'email')`) is also available and is
+the one to use inside pipelines and transactions; it performs no client-side tracking or recovery, so
+`PREPARE` and the dependent `SET` commands must run on the same connection (which pipelines and
+transactions guarantee).
+
 
 ### Adding new commands ###
 
@@ -440,15 +621,8 @@ $response = $client->lpushrand('random_values', $seed = mt_rand());
 
 ### Customizable connection backends ###
 
-Predis can use different connection backends to connect to Redis. The builtin Relay integration
-leverages the [Relay](https://github.com/cachewerk/relay) extension for PHP for major performance
-gains, by caching a partial replica of the Redis dataset in PHP shared runtime memory.
-
-```php
-$client = new Predis\Client('tcp://127.0.0.1', [
-    'connections' => 'relay',
-]);
-```
+Predis uses PHP streams by default and supports different connection backends. The optional
+[Relay integration](#using-relay) provides a native extension with shared memory caching.
 
 Developers can create their own connection classes to support whole new network backends, extend
 existing classes or provide completely different implementations. Connection classes must implement
@@ -469,7 +643,329 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 For a more in-depth insight on how to create new connection backends you can refer to the actual
 implementation of the standard connection classes available in the `Predis\Connection` namespace.
 
+### Retry exceptions
 
+You can enable automatic retry that is disabled by default, to be able to reduce the amount of
+false-positives in case of network issues. By default, we're retrying on any connection,
+timeout or socket initialization exception, but you can update the list of retry
+exceptions. For now `EqualBackoff` and `ExponentialBackoff` strategies are available,
+but you may provide your custom one. Retry may be configured with any type of communication
+(standalone node, cluster, pipeline, transaction, replication). Here's an example of
+configuration:
+
+```php
+// Standalone client
+$client = new Predis\Client([
+    'retry' => new \Predis\Retry\Retry(
+        new \Predis\Retry\Strategy\ExponentialBackoff(1000, 10000), // Base and cap configuration in microseconds
+        3                                                           // Number of retries
+    ),
+]);
+
+// Cluster configuration
+$options = [
+    'parameters' => [
+        'retry' => new \Predis\Retry\Retry(new \Predis\Retry\Strategy\ExponentialBackoff(1000, 10000), 3),
+    ],
+];
+
+$client = new Predis\Client(['tcp://host:port', 'tcp://host:port', 'tcp://host:port'], $options);
+
+$retry = new \Predis\Retry\Retry(
+    new \Predis\Retry\Strategy\ExponentialBackoff(1000, 10000),
+    3
+);
+
+// Update a list of exceptions to catch
+$retry->updateCatchableExceptions([Exception::class]);
+```
+
+## Using Relay ##
+
+[Relay](https://github.com/cachewerk/relay) is an optional PHP extension that caches a partial
+replica of Redis or Valkey data in PHP shared memory. Cached reads can avoid network round trips,
+which can improve performance for applications that repeatedly read the same keys. Relay also
+supports serialization, compression and cache event listeners.
+
+### Installation and configuration ###
+
+Install and enable the extension using the [Relay installation guide](https://relay.so/docs/installation).
+Make sure it is enabled in the PHP installation that runs your application, including PHP-FPM
+when applicable. Check the CLI installation with:
+
+```shell
+php --ri relay
+```
+
+Then select Relay with the `connections` client option. Connection parameters such as `host`,
+`port`, `username`, `password` and `database` are supplied as usual:
+
+```php
+$client = new Predis\Client([
+    'host' => '127.0.0.1',
+    'port' => 6379,
+], [
+    'connections' => 'relay',
+]);
+
+$client->set('hello', 'world');
+echo $client->get('hello');
+```
+
+Caching is enabled by default. Set the `cache` connection parameter to `false` to disable caching
+for that connection. Configure the shared memory budget and eviction policy with `relay.maxmemory`
+and `relay.eviction_policy` in [Relay's configuration](https://relay.so/docs/configuration).
+
+### Serialization and compression ###
+
+The `serializer` connection parameter accepts `php`, `igbinary`, `msgpack` or `json`, and
+`compression` accepts `lzf`, `lz4` or `zstd`, depending on the capabilities of your Relay build.
+Use `php` or `igbinary` when you need to preserve PHP objects. Serialization and compression can
+be used together to reduce the size of stored values and network traffic.
+
+Predis requires explicit `pack()` and `unpack()` calls when using these options:
+
+```php
+$client = new Predis\Client([
+    'host' => '127.0.0.1',
+    'serializer' => 'php',
+    'compression' => 'lzf',
+], ['connections' => 'relay']);
+
+$client->set('profile', $client->pack(['name' => 'Picard']));
+$profile = $client->unpack($client->get('profile'));
+```
+
+Normal commands, `executeRaw()`, pipelines and transactions leave stored values untouched.
+Apply `pack()` before writing and `unpack()` after reading. Raw commands also bypass the configured
+key prefix. See [`relay_compression.php`](examples/relay_compression.php) for a complete example.
+
+### Cache events ###
+
+Relay exposes [cache events](https://relay.so/docs/1.x/events) through the connection's `onInvalidated()`
+and `onFlushed()` methods. Applications that keep their own local copies of Redis values can use
+these callbacks to clear them when a key changes or a database is flushed.
+
+Open the connection before registering listeners:
+
+```php
+$client = new Predis\Client('tcp://127.0.0.1', ['connections' => 'relay']);
+$client->connect();
+$connection = $client->getConnection();
+
+$connection->onInvalidated(static function (\Relay\Event $event) {
+    echo "Invalidated key: {$event->key}\n";
+});
+
+$connection->onFlushed(static function (\Relay\Event $event) {
+    echo "Redis database flushed.\n";
+});
+
+$connection->dispatchEvents();
+```
+
+Database flushes have their own event and do not emit an invalidation event for each key.
+Use `dispatchEvents()` to process pending events explicitly in a worker loop. Listeners are tied
+to the connection and database, so register them again after changing either. See
+[`relay_events.php`](examples/relay_events.php) for an example that keeps a local value in sync.
+
+### Pub/Sub ###
+
+Relay Pub/Sub consumers process messages through a blocking callback instead of a `foreach` loop.
+Pass the callback as the last argument to `subscribe()` or `psubscribe()`. Set `read_write_timeout`
+to `0` when the consumer needs to wait indefinitely:
+
+```php
+$client = new Predis\Client(['read_write_timeout' => 0], ['connections' => 'relay']);
+$pubsub = $client->pubSubLoop();
+
+$pubsub->subscribe('notifications', 'control', static function ($message, \Relay\Relay $relay) {
+    if ($message->kind !== 'message') {
+        return;
+    }
+
+    if ($message->channel === 'control' && $message->payload === 'stop') {
+        $relay->unsubscribe();
+
+        return;
+    }
+
+    echo "{$message->channel}: {$message->payload}\n";
+});
+```
+
+Unsubscribing from all channels returns from the callback loop. From another terminal, publish a
+message and then stop the consumer:
+
+```shell
+redis-cli PUBLISH notifications "Make it so."
+redis-cli PUBLISH control stop
+```
+
+See [`relay_pubsub_consumer.php`](examples/relay_pubsub_consumer.php) for subscriptions and
+[`relay_dispatcher_loop.php`](examples/relay_dispatcher_loop.php) for routing messages to separate
+channel callbacks.
+
+### Compatibility ###
+
+Relay supports the normal Predis command API, key prefixes, pipelines and transactions, with some
+differences from the default connection backend:
+
+- Redis server errors follow the `exceptions` option; connection errors still throw exceptions.
+- Connection reuse is controlled by Relay's `relay.default_pconnect` setting. The `persistent`
+  connection parameter used by Predis does not select Relay's connection mode.
+- Low-level connection methods such as `read()`, `write()`, `writeRequest()` and `readResponse()`
+  are unavailable through Relay.
+- Pub/Sub uses callbacks, and some command responses differ when using RESP3.
+
+The `relay-incompatible` and `relay-resp3` groups in the [test suite](tests/README.md) identify
+remaining differences. Please report incompatibilities through the
+[issue tracker](https://github.com/predis/predis/issues).
+
+
+## RESP3 ##
+
+### Connection ###
+To establish the connection using the [RESP3](https://github.com/redis/redis-specifications/blob/master/protocol/RESP3.md) protocol, you need to set parameter `protocol => 3`. The default protocol is RESP2.
+
+You can pass parameter as configuration option in array or as a query parameter in `redis_url`
+
+```php
+  // Configuration option
+  $client = new \Predis\Client(['protocol' => 3]);
+
+  // Redis URL
+  $client = new \Predis\Client('redis://localhost:6379?protocol=3');
+
+  // ["proto" => "3"]
+  $client->executeRaw(['HELLO']);
+```
+
+### Command responses ###
+RESP3 protocol introduce a variety of new [response types](https://github.com/redis/redis-specifications/blob/master/protocol/RESP3.md#resp3-types),
+so on the client-side we have more explicit understanding on data types we retrieve from server. Here's some examples to show the difference
+between RESP2 and RESP3 responses.
+
+#### Float responses ####
+``` php
+// RESP2 connection
+$client = new \Predis\Client();
+
+$client->geoadd('my_geo', 11.111, 22.222, 'member1');
+
+// [[0 => string(20) "11.11099988222122192", 1 => string(20) "22.22200052541037252"]]
+// RESP2 returns float values as simple strings.
+var_dump($client->geopos('my_geo', ['member1']));
+
+// RESP3 connection
+$client = new \Predis\Client(['protocol' => 3]);
+
+// [[0 => float(11.110999882221222), 1 => float(22.222000525410373)]]
+// RESP3 introduces new double type, that corresponds to PHP float.
+var_dump($client->geopos('my_geo', ['member1']));
+```
+
+#### Aggregate types ####
+In RESP3 new aggregate type [Map](https://github.com/redis/redis-specifications/blob/master/protocol/RESP3.md#map-type)
+was introduced, that represents the sequence of field-value pairs. So it simplifies parsing, since we don't need to specify
+parsing strategy per command (RESP2) and instead relies on the type defined by protocol (RESP3).
+
+In most cases RESP2 responses shouldn't differ from RESP3, since we added additional parsing for those
+command that return field-value pairs. However, since RESP2 requires additional parsing, it could be that some commands
+had lack of it and return unhandled responses. In this case there would be difference like this:
+
+```php
+$client = new \Predis\Client();
+
+// RESP2: ['field', 'value]
+$client->commandThatReturnsFieldValuePair('key');
+
+$client = new \Predis\Client(['protocol' => 3]);
+
+// RESP3: ['field' => 'value]
+$client->commandThatReturnsFieldValuePair('key');
+```
+
+Feel free to open PR or GitHub issue if you face those protocol mismatching.
+
+### Push notifications ###
+RESP3 introduce a concept of [push connection](https://github.com/redis/redis-specifications/blob/master/protocol/RESP3.md#push-type),
+is the one where server could send asynchronous data to client which was not explicitly requested. Predis 3.0 provides
+an API to establish this kind of connection as separate blocking process (worker) and invoke callbacks depends on push
+notification message type.
+
+#### Consumer ####
+First of all, you need to set up a consumer connection and provide an optional callback that will be executed before
+event loop will be started. It allows you to subscribe on channels, enable keys invalidations tracking or enable monitor
+connection, any Redis command to let server know that you want to receive push notification within this connection.
+
+```php
+// Make sure that RESP3 protocol enabled and read_write_timeout set 0,
+// so connection won't be killed by timeout.
+$client = new Predis\Client(['read_write_timeout' => 0, 'protocol' => 3]);
+
+// Create push notifications consumer.
+// Provides callback where current consumer subscribes to few channels before
+// enter the loop.
+$push = $client->push(function (ClientInterface $client) {
+    $response = $client->subscribe('channel', 'control');
+    $status = ($response[2] === 1) ? 'OK' : 'FAILED';
+    echo "Channel subscription status: {$status}\n";
+});
+```
+
+#### Dispatcher loop ####
+Dispatcher object allows you to attach a callback to given push notification type and run the actual worker process that
+listen for incoming push notifications. To be able to stop blocking process in runtime you can specify a condition and
+call `$dispatcher->stop()` method from given callback. In this example we're waiting for specific message `terminate`
+within `control` channel that we subscribed to before entering the loop.
+
+```php
+// Storage for incoming notifications.
+$messages = [];
+
+// Create dispatcher for push notifications.
+$dispatcher = new Predis\Consumer\Push\DispatcherLoop($push);
+
+$dispatcher->attachCallback(
+    PushResponseInterface::MESSAGE_DATA_TYPE,
+    static function (array $payload, DispatcherLoopInterface $dispatcher) {
+        global $messages;
+        [$channel, $message] = $payload;
+
+        if ($channel === 'control' && $message === 'terminate') {
+            echo "Terminating notification consumer.\n";
+            $dispatcher->stop();
+
+            return;
+        }
+
+        $messages[] = $message;
+        echo "Received message: {$message}\n";
+    }
+);
+
+// Run consumer loop with attached callbacks.
+$dispatcher->run();
+
+// Count all messages that were received during consumer loop.
+$messagesCount = count($messages);
+echo "We received: {$messagesCount} messages\n";
+```
+
+This example shows a simple script to count all incoming messages from push notifications that we receive from
+subscribed channels until stop condition will be met. Examples available in `examples/` folder.
+
+### Sharded pub/sub ###
+From Redis 7.0, sharded Pub/Sub is introduced in which shard channels are assigned to slots by the same algorithm used
+to assign keys to slots.
+
+Predis 3.0 provides an API that allows to use pub/sub for Cluster connections using sharded pub/sub from Redis.
+You don't need to specify any additional configuration to enable sharded pub/sub, it will be automatically enabled if
+Cluster connection is using.
+
+Implementation looks pretty much the same as Push notification, so you need to set up consumer
+and run it over Dispatcher loop object. All examples available in `examples/` folder.
 ## Development ##
 
 
