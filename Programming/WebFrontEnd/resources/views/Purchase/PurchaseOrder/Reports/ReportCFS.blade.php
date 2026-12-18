@@ -216,7 +216,7 @@
 
                                                         <th
                                                             style="text-align: center;background-color:#4B586A;color:white;border-right:1px solid #e9ecef;">
-                                                            Forecast Final Cost
+                                                            Estimated Cost to Complete
                                                         </th>
 
                                                         <th
