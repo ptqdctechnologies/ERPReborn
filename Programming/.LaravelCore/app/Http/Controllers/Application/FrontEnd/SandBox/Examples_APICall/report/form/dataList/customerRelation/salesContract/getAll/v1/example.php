@@ -5,7 +5,7 @@
 | ▪ Category    : Example - API Call Controller                                                                                    |
 | ▪ Name Space  : \App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\report\form\dataList\customerRelation        |
 |                 \salesContract\getAll\v1                                                                                         |
-| ▪ API Key     : report.form.dataList.customerRelation.getAll                                                                     |
+| ▪ API Key     : report.form.dataList.customerRelation.salesContract.getAll                                                       |
 | ▪ API Version : 1                                                                                                                |
 |                                                                                                                                  |
 | ▪ Copyleft 🄯 2026 Zheta (teguhpjs@gmail.com)                                                                                     |

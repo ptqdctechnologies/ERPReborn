@@ -208,45 +208,45 @@ namespace App\Models\Database\SchData_OLTP_Finance
             $varUserSession, int $varSysBranch_RefID,
             int $varPagination_PageSize = null, int $varPagination_PageShow = null,
             string $varBusinessDocumentNumber = null, string $varDocumentDateStart = null, string $varDocumentDateFinish = null, string $varRequesterName = null, string $varCombinedBudget = null, string $varCombinedBudgetSection = null)
-            {
-            try {
-                $varReturn =
-                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
-                        $varUserSession,
-                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                {
+                try {
+                    $varReturn =
+                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
                             $varUserSession,
-                            'SchData-OLTP-Finance.Func_GetReport_DataList_Advance',
-                            [
-                                [$varUserSession, 'bigint'],
-                                [$varSysBranch_RefID, 'bigint'],
+                            \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                                $varUserSession,
+                                'SchData-OLTP-Finance.Func_GetReport_DataList_Advance',
+                                [
+                                    [$varUserSession, 'bigint'],
+                                    [$varSysBranch_RefID, 'bigint'],
 
-                                [$varPagination_PageSize, 'bigint'],
-                                [$varPagination_PageShow, 'bigint'],
+                                    [$varPagination_PageSize, 'bigint'],
+                                    [$varPagination_PageShow, 'bigint'],
 
-                                [$varBusinessDocumentNumber, 'varchar'],
-                                [$varDocumentDateStart, 'date'],
-                                [$varDocumentDateFinish, 'date'],
-                                [$varRequesterName, 'varchar'],
-                                [$varCombinedBudget, 'varchar'],
-                                [$varCombinedBudgetSection, 'varchar']
-                            ]
-                            )
-                        );
+                                    [$varBusinessDocumentNumber, 'varchar'],
+                                    [$varDocumentDateStart, 'date'],
+                                    [$varDocumentDateFinish, 'date'],
+                                    [$varRequesterName, 'varchar'],
+                                    [$varCombinedBudget, 'varchar'],
+                                    [$varCombinedBudgetSection, 'varchar']
+                                ]
+                                )
+                            );
 
-                $varReturn['data'] =
-                    \App\Helpers\ZhtHelper\General\Helper_Encode::getJSONDecode(
-                        $varUserSession,
-                        $varReturn['data'][0]['Func_GetReport_DataList_Advance']
-                        );
+                    $varReturn['data'] =
+                        \App\Helpers\ZhtHelper\General\Helper_Encode::getJSONDecode(
+                            $varUserSession,
+                            $varReturn['data'][0]['Func_GetReport_DataList_Advance']
+                            );
 
-                return
-                     $varReturn;
-                }
+                    return
+                         $varReturn;
+                    }
 
-            catch (\Exception $ex) {
-                return
-                    [];
-                }
+                catch (\Exception $ex) {
+                    return
+                        [];
+                    }
             }
 
 
