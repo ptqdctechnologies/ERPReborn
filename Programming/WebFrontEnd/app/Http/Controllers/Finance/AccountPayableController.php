@@ -38,9 +38,11 @@ class AccountPayableController extends Controller
     public function create()
     {
         $token = Session::get('SessionLogin');
+        $documentTypeRefID = $this->GetBusinessDocumentsType('Payment Instruction Form');
 
         $compact = [
-            'token' => $token
+            'token' => $token,
+            'documentTypeRefID' => $documentTypeRefID
         ];
 
         return view('Finance.AccountPayable.Transactions.create', $compact);

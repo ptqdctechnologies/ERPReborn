@@ -2,6 +2,7 @@
 @section('main')
     @include('Partials.navbar')
     @include('Partials.sidebar')
+    @include('getFunction.getPurchaseOrder')
 
     <div class="content-wrapper">
         <section class="content">
@@ -22,6 +23,7 @@
 
                     <input type="hidden" id="workflow_path_id" name="workflow_path_id" />
                     <input type="hidden" id="workflow_comment" name="workflow_comment" />
+                    <input type="hidden" id="document_type_id" value="<?= $documentTypeRefID ?>" />
 
                     <div class="card">
                         <!-- INFORMATION -->
@@ -164,4 +166,5 @@
     </div>
 
     @include('Partials.footer')
+  @include('Finance.AccountPayable.Functions.Footer.create')
 @endsection

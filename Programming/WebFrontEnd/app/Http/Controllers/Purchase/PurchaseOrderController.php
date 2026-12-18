@@ -87,12 +87,33 @@ class PurchaseOrderController extends Controller
 
     public function show($id)
     {
+        try {
+            $response = $this->purchaseOrderService->getDetail($id);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Detail Purchase Order');
+            }
+
+            return $response;
+        } catch (\Throwable $th) {
+            Log::error('Detail Purchase Order Error', [
+                'message' => $th->getMessage(),
+                'purchaseOrderRefId' => $id
+            ]);
+
+            return [
+                'metadata' => [
+                    'HTTPStatusCode' => 500
+                ],
+                'data' => []
+            ];
+        }
     }
 
     public function edit($id)
     {
         try {
-            $response = $this->purchaseOrderService->getDetail($id);
+            $response = $this->show($id);
 
             if ($response['metadata']['HTTPStatusCode'] !== 200) {
                 throw new \Exception('Failed to fetch Detail Purchase Order');

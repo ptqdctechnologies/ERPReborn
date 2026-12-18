@@ -5,7 +5,7 @@
     <div class="col-5 d-flex">
         <div>
             <span id="purchase_order_container" class="input-group-text form-control" data-toggle="modal"
-                data-target="<?= isset($purchaseOrder_number) ? '' : '#'; ?>"
+                data-target="<?= isset($purchaseOrder_number) ? '' : '#mySearchPO'; ?>"
                 style="border-radius: 0; cursor: <?= isset($purchaseOrder_number) ? 'not-allowed' : 'pointer'; ?>;">
                 <i id="purchase_order_icon" class="fas fa-gift"></i>
 
