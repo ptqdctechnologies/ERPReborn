@@ -51,7 +51,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\rep
                                 'pageShow' => 1
                                 ],
                             'dataFilter' => [
-                                'businessDocumentNumber' => NULL,   //'SO/QDC',
+                                'businessDocumentNumber' => NULL,   //'BOQ/QDC',
                                 'documentDateStart' => NULL,        //'2026-01-01'
                                 'documentDateFinish' => NULL,       //'2026-12-31'
                                 'requesterName' => NULL,            //'Icha'
