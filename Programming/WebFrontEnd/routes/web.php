@@ -1157,6 +1157,12 @@ Route::group(['middleware' => ['prevent-back-history', 'SessionLogin']], functio
     Route::controller(StockOpnameController::class)->group(function () {
         Route::get('StockOpname/picklist', 'picklist')
             ->name('StockOpname.picklist');
+        
+        Route::get('StockOpname/reports/summary', 'summary')
+            ->name('StockOpname.reports.summary');
+
+        Route::post('StockOpname/reports/summaryStore', 'summaryStore')
+            ->name('StockOpname.reports.summaryStore');
     });
     Route::resource('StockOpname', StockOpnameController::class);
 
