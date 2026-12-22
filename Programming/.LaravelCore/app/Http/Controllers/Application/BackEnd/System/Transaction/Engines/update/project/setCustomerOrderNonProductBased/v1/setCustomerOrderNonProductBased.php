@@ -3,28 +3,29 @@
 /*
 +----------------------------------------------------------------------------------------------------------------------------------+
 | ▪ Category   : API Engine Controller                                                                                             |
-| ▪ Name Space : \App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setBillOfQuantity\v1          |
+| ▪ Name Space : \App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project                               |
+|                \setCustomerOrderNonProductBased\v1                                                                               |
 |                                                                                                                                  |
 | ▪ Copyleft 🄯 2026 Zheta (teguhpjs@gmail.com)                                                                                     |
 +----------------------------------------------------------------------------------------------------------------------------------+
 */
-namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setBillOfQuantity\v1
+namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setCustomerOrderNonProductBased\v1
     {
     /*
     +------------------------------------------------------------------------------------------------------------------------------+
-    | ▪ Class Name  : setBillOfQuantity                                                                                            |
-    | ▪ Description : Menangani API transaction.update.project.setBillOfQuantity Version 1                                         |
+    | ▪ Class Name  : setCustomerOrderNonProductBased                                                                              |
+    | ▪ Description : Menangani API transaction.update.project.setCustomerOrderNonProductBased Version 1                           |
     +------------------------------------------------------------------------------------------------------------------------------+
     */
-    class setBillOfQuantity extends \App\Http\Controllers\Controller
+    class setCustomerOrderNonProductBased extends \App\Http\Controllers\Controller
         {
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : __construct                                                                                          |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
         | ▪ Description     : System's Default Constructor                                                                         |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Input Variable  :                                                                                                      |
@@ -42,9 +43,9 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : main                                                                                                 |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0001.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
         | ▪ Description     : Fungsi Utama Engine                                                                                  |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Input Variable  :                                                                                                      |
@@ -59,17 +60,51 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
             $varReturn = \App\Helpers\ZhtHelper\Logger\Helper_SystemLog::setLogOutputMethodHeader($varUserSession, null, __CLASS__, __FUNCTION__);
 
             try {
-                $varSysDataProcess =
+                $varSysDataProcess = 
                     \App\Helpers\ZhtHelper\Logger\Helper_SystemLog::setLogOutputMethodProcessHeader($varUserSession, __CLASS__, __FUNCTION__,
-                        'Update Bill Of Quantity Data (version 1)');
+                        'Update Non Product Based Customer Order Data (version 1)');
 
                 try {
                     //-----[ MAIN CODE ]----------------------------------------------------------------------------( START POINT )-----
                     try {
-                        if (!($varDataSend =
+
+                        //---> Initializing : varData['entities']['additionalData']
+                            $varData['entities']['additionalData'] = [
+                                'itemList' => [
+                                    'items' => [
+                                            [
+                                            'recordID' => (
+                                                (new \App\Models\Database\SchData_OLTP_Project\General())->getRecordID_CustomerOrderDetailProductBased(
+                                                    $varUserSession,
+                                                    (\App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getUserLoginSessionEntityByAPIWebToken(
+                                                        $varUserSession
+                                                        )
+                                                    )['branchID'],
+                                                    $varData['recordID']
+                                                    )
+                                                ),
+                                            'entities' => [
+                                                'projectSectionItem_RefID' => $varData['entities']['projectSectionItem_RefID'],
+                                                'workStructure_RefID' => null,
+                                                'product_RefID' => 88000000000001,
+                                                'customerProductName' => $varData['entities']['name'],
+                                                'quantity' => 1.00,
+                                                'quantityUnit_RefID' => 73000000000002,
+                                                'customerQuantityUnitName' => null,
+                                                'productUnitPriceCurrency_RefID' => $varData['entities']['productUnitPriceCurrency_RefID'],
+                                                'productUnitPriceCurrencyValue' => $varData['entities']['productUnitPriceCurrencyValue'],
+                                                'productUnitPriceCurrencyExchangeRate' => $varData['entities']['productUnitPriceCurrencyExchangeRate'],
+                                                'remarks' => $varData['entities']['remarks']
+                                                ]
+                                            ]
+                                        ]
+                                    ]
+                                ];
+
+                        if (!($varDataSend = 
                             \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getEngineDataSend_DataUpdate(
-                                $varUserSession,
-                                (new \App\Models\Database\SchData_OLTP_Project\TblBillOfQuantity())->setDataUpdate(
+                                $varUserSession, 
+                                (new \App\Models\Database\SchData_OLTP_Project\TblCustomerOrder())->setDataUpdate(
                                     $varUserSession,
                                     $varData['recordID'],
 
@@ -117,7 +152,7 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
                             throw
                                 new \Exception();
                             }
-
+                        
                         $varReturn =
                             \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::setEngineResponseDataReturn_Success(
                                 $varUserSession,
@@ -126,10 +161,12 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
                         }
 
                     catch (\Exception $ex) {
+                        $varErrorMessage = $ex->getMessage();
                         $varReturn =
-                            \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getEngineDataSend_DataUpdateException(
+                            \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::setEngineResponseDataReturn_Fail(
                                 $varUserSession,
-                                $ex
+                                500,
+                                'Invalid SQL Syntax'.($varErrorMessage ? ' ('.$varErrorMessage.')' : '')
                                 );
                         }
                     //-----[ MAIN CODE ]------------------------------------------------------------------------------( END POINT )-----

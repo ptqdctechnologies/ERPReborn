@@ -3,26 +3,26 @@
 /*
 +----------------------------------------------------------------------------------------------------------------------------------+
 | ▪ Category    : Example - API Call Controller                                                                                    |
-| ▪ Name Space  : \App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\transaction\update\project\setBillOfQuantity |
-|                 \v1                                                                                                              |
-| ▪ API Key     : transaction.update.project.setBillOfQuantity                                                                     |
+| ▪ Name Space  : \App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\transaction\update\project                   |
+|                 \setCustomerOrderProductBased\v1                                                                                 |
+| ▪ API Key     : transaction.update.project.setCustomerOrderProductBased                                                          |
 | ▪ API Version : 1                                                                                                                |
 |                                                                                                                                  |
 | ▪ Copyleft 🄯 2026 Zheta (teguhpjs@gmail.com)                                                                                     |
 +----------------------------------------------------------------------------------------------------------------------------------+
 */
-namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\transaction\update\project\setBillOfQuantity\v1
+namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\transaction\update\project\setCustomerOrderProductBased\v1
     {
     class example extends \App\Http\Controllers\Controller
         {
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setBillOfQuantity.v1_throughAPIGateway                   |
-        |                     ► http://172.28.0.4/transaction.update.project.setBillOfQuantity.v1_throughAPIGateway                |
+        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGateway        |
+        |                     ► http://172.28.0.4/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGateway     |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0001.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
         public function throughAPIGateway($varAPIWebToken)
@@ -39,49 +39,53 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                     //-----[ METADATA ]-----( START )-----
                         \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System(),
                         $varAPIWebToken,
-                        'transaction.update.project.setBillOfQuantity',
+                        'transaction.update.project.setCustomerOrderProductBased',
                         'latest',
                     //-----[ METADATA ]-----(  END  )-----
 
                     //-----[ DATA ]---------( START )-----
                         [
-                        "recordID" => 144000000000060,
+                        "recordID" => 319000000000001,
                         "entities" => [
                             "documentDateTimeTZ" => '2022-03-07',
                             "log_FileUpload_Pointer_RefID" => 91000000000001,
                             "requesterWorkerJobsPosition_RefID" => 164000000000497,
-                            "remarks" => 'My Remarks',
+                            "remarks" => 'My Remarks Rev',
                             "additionalData" => [
                                 "itemList" => [
                                     "items" => [
                                             [
-                                            "recordID" => 317000000000049,
+                                            "recordID" => 320000000000001,
                                             "entities" => [
-						"combinedBudgetSection_RefID" => 143000000000305,
+						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000083,
+                                                "customerProductName" => 'Customer Product Name 1 Rev',
 						"quantity" => 1.00,
 						"quantityUnit_RefID" => 73000000000009,
+                                                "customerQuantityUnitName" => 'Customer Qty Unit Name 1 Rev',
 						"productUnitPriceCurrency_RefID" => 62000000000001,
 						"productUnitPriceCurrencyValue" => 1500000.00,
 						"productUnitPriceCurrencyExchangeRate" => 1.00,
-						"remarks" => "Catatan 1"
-                                                ]                                   
+						"remarks" => "Catatan 1  Rev"
+                                                ]
                                             ],
                                             [
-                                            "recordID" => 317000000000050,
+                                            "recordID" => 320000000000002,
                                             "entities" => [
-						"combinedBudgetSection_RefID" => 143000000000305,
+						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000302,
+                                                "customerProductName" => 'Customer Product Name 2',
 						"quantity" => 4.00,
 						"quantityUnit_RefID" => 73000000000013,
+                                                "customerQuantityUnitName" => 'Customer Qty Unit Name 2 Rev',
 						"productUnitPriceCurrency_RefID" => 62000000000001,
 						"productUnitPriceCurrencyValue" => 380000.00,
 						"productUnitPriceCurrencyExchangeRate" => 1.00,
-						"remarks" => "Catatan 2"
+						"remarks" => "Catatan 2 Rev"
                                                 ]
-                                            ],
+                                            ]
                                         ]
                                     ]
                                 ]
@@ -98,8 +102,8 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
 
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setBillOfQuantity.v1_throughAPIGatewayJQuery             |
-        |                     ► http://172.28.0.4/transaction.update.project.setBillOfQuantity.v1_throughAPIGatewayJQuery          |
+        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGatewayJQuery             |
+        |                     ► http://172.28.0.4/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGatewayJQuery          |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000000                                                                                       |
         | ▪ Last Update     : 2022-09-19                                                                                           |
@@ -126,7 +130,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                 \App\Helpers\ZhtHelper\System\FrontEnd\Helper_APICall::setCallAPIGatewayJQuery(
                     \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System(), 
                     $varAPIWebToken, 
-                    'transaction.update.project.setBillOfQuantity', 
+                    'transaction.update.project.setCustomerOrderProductBased', 
                     'latest', 
                     '{'.
                         '"entities" : {'.
