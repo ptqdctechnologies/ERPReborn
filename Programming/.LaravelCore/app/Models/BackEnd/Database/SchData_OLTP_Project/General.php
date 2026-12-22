@@ -20,6 +20,56 @@ namespace App\Models\Database\SchData_OLTP_Project
         {
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Method Name     : getRecordID_CustomerOrderDetailProductBased                                                          |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
+        | ▪ Description     : Mendapatkan ID Record Customer Order Detail berdasarkan ID Customer Order Product Based              |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Input Variable  :                                                                                                      |
+        |      ▪ (mixed)  varUserSession ► User Session                                                                            |
+        |      ▪ (int)    varSysBranch_RefID ► Branch ID                                                                           |
+        |      ------------------------------                                                                                      |
+        |      ▪ (int)    varCustomerOrder_RefID ► Customer Order Reference ID                                                     |
+        |      ------------------------------                                                                                      |
+        | ▪ Output Variable :                                                                                                      |
+        |      ▪ (bigint)  varReturn                                                                                                | 
+        +--------------------------------------------------------------------------------------------------------------------------+
+        */
+        public function getRecordID_CustomerOrderDetailProductBased(
+            $varUserSession, int $varSysBranch_RefID, 
+            int $varCustomerOrder_RefID
+            )
+            {
+            try {
+                $varReturn =
+                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
+                        $varUserSession, 
+                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                            $varUserSession,
+                            'SchData-OLTP-Project.Func_General_GetRecordID_CustomerOrderDetailProductBased',
+                            [
+                                [$varUserSession, 'bigint'],
+                                [$varSysBranch_RefID, 'bigint'],
+
+                                [$varCustomerOrder_RefID, 'bigint']
+                            ]
+                            )
+                        );
+
+                return
+                    $varReturn['data'][0]['Func_General_GetRecordID_CustomerOrderDetailProductBased'];
+                }
+
+            catch (\Exception $ex) {
+                return null;
+                }
+            }
+
+
+        /*
+        +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : getDataList_Project_AllVersion                                                                       |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000001                                                                                       |
