@@ -3,28 +3,29 @@
 /*
 +----------------------------------------------------------------------------------------------------------------------------------+
 | ▪ Category   : API Engine Controller                                                                                             |
-| ▪ Name Space : \App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setBillOfQuantity\v1          |
+| ▪ Name Space : \App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setCustomerOrderProductBased  |
+|                \v1                                                                                                               |
 |                                                                                                                                  |
 | ▪ Copyleft 🄯 2026 Zheta (teguhpjs@gmail.com)                                                                                     |
 +----------------------------------------------------------------------------------------------------------------------------------+
 */
-namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setBillOfQuantity\v1
+namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\update\project\setCustomerOrderProductBased\v1
     {
     /*
     +------------------------------------------------------------------------------------------------------------------------------+
-    | ▪ Class Name  : setBillOfQuantity                                                                                            |
-    | ▪ Description : Menangani API transaction.update.project.setBillOfQuantity Version 1                                         |
+    | ▪ Class Name  : setCustomerOrderProductBased                                                                                 |
+    | ▪ Description : Menangani API transaction.update.project.setCustomerOrderProductBased Version 1                              |
     +------------------------------------------------------------------------------------------------------------------------------+
     */
-    class setBillOfQuantity extends \App\Http\Controllers\Controller
+    class setCustomerOrderProductBased extends \App\Http\Controllers\Controller
         {
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : __construct                                                                                          |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
         | ▪ Description     : System's Default Constructor                                                                         |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Input Variable  :                                                                                                      |
@@ -42,9 +43,9 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Method Name     : main                                                                                                 |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0001.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Creation Date   : 2026-12-22                                                                                           |
         | ▪ Description     : Fungsi Utama Engine                                                                                  |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Input Variable  :                                                                                                      |
@@ -61,7 +62,7 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
             try {
                 $varSysDataProcess =
                     \App\Helpers\ZhtHelper\Logger\Helper_SystemLog::setLogOutputMethodProcessHeader($varUserSession, __CLASS__, __FUNCTION__,
-                        'Update Bill Of Quantity Data (version 1)');
+                        'Update Product Based Customer Order Data (version 1)');
 
                 try {
                     //-----[ MAIN CODE ]----------------------------------------------------------------------------( START POINT )-----
@@ -69,7 +70,7 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
                         if (!($varDataSend =
                             \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getEngineDataSend_DataUpdate(
                                 $varUserSession,
-                                (new \App\Models\Database\SchData_OLTP_Project\TblBillOfQuantity())->setDataUpdate(
+                                (new \App\Models\Database\SchData_OLTP_Project\TblCustomerOrder())->setDataUpdate(
                                     $varUserSession,
                                     $varData['recordID'],
 

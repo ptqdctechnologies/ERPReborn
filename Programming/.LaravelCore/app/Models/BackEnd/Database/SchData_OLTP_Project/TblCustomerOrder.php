@@ -13,7 +13,7 @@ namespace App\Models\Database\SchData_OLTP_Project
     /*
     +------------------------------------------------------------------------------------------------------------------------------+
     | ▪ Class Name  : TblCustomerOrder                                                                                             |
-    | ▪ Description : Menangani Models Database ► SchData-OLTP-Production ► TblCustomerOrder                                       |
+    | ▪ Description : Menangani Models Database ► SchData-OLTP-Project ► TblCustomerOrder                                          |
     +------------------------------------------------------------------------------------------------------------------------------+
     */
     class TblCustomerOrder extends \App\Models\Database\DefaultClassPrototype

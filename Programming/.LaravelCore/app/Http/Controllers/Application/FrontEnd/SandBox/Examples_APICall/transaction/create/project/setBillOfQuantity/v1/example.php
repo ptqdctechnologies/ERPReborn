@@ -55,7 +55,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                     "items" => [
                                             [
                                             "entities" => [
-						"combinedBudgetSection_RefID" => 143000000000305,
+						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000083,
 						"quantity" => 1.00,
@@ -68,7 +68,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             ],
                                             [
                                             "entities" => [
-						"combinedBudgetSection_RefID" => 143000000000305,
+						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000302,
 						"quantity" => 4.00,
@@ -78,7 +78,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
 						"productUnitPriceCurrencyExchangeRate" => 1.00,
 						"remarks" => "Catatan 2"
                                                 ]
-                                            ],
+                                            ]
                                         ]
                                     ]
                                 ]
