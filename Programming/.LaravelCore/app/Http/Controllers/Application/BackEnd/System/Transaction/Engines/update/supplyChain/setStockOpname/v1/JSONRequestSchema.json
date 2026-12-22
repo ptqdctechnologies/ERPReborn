@@ -55,6 +55,14 @@
                             "minLength": 10,
                             "maxLength": 30
                         },
+                        "requesterWorkerJobsPosition_RefID": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 9223372036854775807
+                        },
                         "type": {
                             "type": [
                                 "string",
@@ -169,6 +177,7 @@
                     },
                     "required": [
                         "documentDateTimeTZ",
+                        "requesterWorkerJobsPosition_RefID",
                         "type"
                     ]
                 }

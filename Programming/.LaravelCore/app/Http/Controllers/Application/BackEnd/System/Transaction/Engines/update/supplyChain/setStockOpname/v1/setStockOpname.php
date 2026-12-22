@@ -97,6 +97,7 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\up
                                         ),
 
                                         $varData['entities']['documentDateTimeTZ'],
+                                        $varData['entities']['requesterWorkerJobsPosition_RefID'],
                                         $varData['entities']['type'],
 
                                         (\App\Helpers\ZhtHelper\General\Helper_Array::isKeyExist(
