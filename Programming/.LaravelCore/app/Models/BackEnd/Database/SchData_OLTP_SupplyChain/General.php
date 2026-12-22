@@ -6398,8 +6398,70 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
             }
         }
 
+        /*
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Method Name     : getReport_Form_DocumentForm_StockOpnameSummary                                                       |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-21                                                                                           |
+        | ▪ Creation Date   : 2026-12-21                                                                                           |
+        | ▪ Description     : Mendapatkan Laporan Form - Form Dokumen Stock Opname Summary                                         |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Input Variable  :                                                                                                      |
+        |      ▪ (mixed)    varUserSession ► User Session                                                                          |
+        |      ▪ (int)      varSysBranch_RefID ► Branch ID                                                                         |
+        |      ▪ (string)   varType ► Type                                                                                         |
+        |      ▪ (string)   varWarehouse_RefID ► Warehouse_RefID                                                                   |
+        |      ▪ (int)      varStartDate ► StartDate                                                                               |
+        |      ▪ (int)      varEndDate ► EndDate                                                                                   |
+        |      ▪ (array)    varPagingStatement ► PagingStatement                                                                                   |
+        | ▪ Output Variable :                                                                                                      |
+        |      ▪ (array)  varReturn                                                                                                |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        */
+        public function getReport_Form_DocumentForm_StockOpnameSummary(
+            $varUserSession,
+            int $varSysBranch_RefID,
+            string $varType = null,
+            int $varWarehouse_RefID = null,
+            string $varStartDate = null, 
+            string $varEndDate = null,
+            array $varPagingStatement = null
+        )
+        {
+            try {
+                $varReturn =
+                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
+                        $varUserSession,
+                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                            $varUserSession,
+                            'SchData-OLTP-SupplyChain.Func_GetReport_Form_DocumentForm_StockOpnameSummary',
+                            [
+                                [$varType, 'varchar'],
+                                [$varWarehouse_RefID, 'bigint'],
+                                [$varStartDate, 'varchar'],
+                                [$varEndDate, 'varchar'],
+                                [$varPagingStatement['limit'], 'varchar'],
+                                [$varPagingStatement['offset'], 'bigint']
+                            ]
+                        )
+                    );
 
+                $varRow = $varReturn['data'][0];
 
+                $varReturn['data'] = [
+                    'totalRecords' => (int) $varRow['totalRecords'],
+                    'items' =>
+                        \App\Helpers\ZhtHelper\General\Helper_Encode::getJSONDecode(
+                            $varUserSession,
+                            $varRow['items']
+                        )
+                ];
 
+                return $varReturn;
+            } catch (\Exception $ex) {
+                return [];
+            }
+        }
     }
 }
