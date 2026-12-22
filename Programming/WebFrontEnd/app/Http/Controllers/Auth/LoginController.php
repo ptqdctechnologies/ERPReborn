@@ -97,6 +97,7 @@ class LoginController extends Controller
         Session::put('SessionOrganizationalDepartmentName', $userIdentity['organizationalDepartmentName']);
         Session::put('SessionOrganizationalJobPositionName', $userIdentity['organizationalJobPositionName']);
         Session::put('SessionLoginName', $userIdentity['personName']);
+        Session::put('SessionPerson_RefID', $userIdentity['person_RefID']);
         Session::put('SessionWorkerCareerInternal_RefID', $userIdentity['workerCareerInternal_RefID']);
         Session::put('SessionUser_RefID', $userIdentity['user_RefID']);
         Session::put('SessionBranch', $loginData['optionList']['institutionBranchList'][0]['ID']);
