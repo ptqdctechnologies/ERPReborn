@@ -6565,7 +6565,7 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         $varUserSession,
                         \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
                             $varUserSession,
-                            'SchData-OLTP-Finance.Func_GetReport_DocForm_AdvanceToAdvanceSettlementSummary5',
+                            'SchData-OLTP-Finance.Func_GetReport_DocForm_AdvanceToAdvanceSettlementSummary',
                             [
                                 [$varCombinedBudgetCode, 'varchar' ],
                                 [$varCombinedBudgetSectionCode, 'varchar' ],
