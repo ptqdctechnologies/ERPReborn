@@ -72,9 +72,6 @@ class CommandPool implements PromisorInterface
         $this->each = new EachPromise($mapFn($commands), $config);
     }
 
-    /**
-     * @return PromiseInterface
-     */
     public function promise(): PromiseInterface
     {
         return $this->each->promise();
@@ -129,20 +126,16 @@ class CommandPool implements PromisorInterface
      * Adds an onFulfilled or onRejected callback that aggregates results into
      * an array. If a callback is already present, it is replaced with the
      * composed function.
-     *
-     * @param array $config
-     * @param       $name
-     * @param array $results
      */
     private static function cmpCallback(array &$config, $name, array &$results)
     {
         if (!isset($config[$name])) {
-            $config[$name] = function ($v, $k) use (&$results) {
+            $config[$name] = function ($v, $k) use (&$results): void {
                 $results[$k] = $v;
             };
         } else {
             $currentFn = $config[$name];
-            $config[$name] = function ($v, $k) use (&$results, $currentFn) {
+            $config[$name] = function ($v, $k) use (&$results, $currentFn): void {
                 $currentFn($v, $k);
                 $results[$k] = $v;
             };

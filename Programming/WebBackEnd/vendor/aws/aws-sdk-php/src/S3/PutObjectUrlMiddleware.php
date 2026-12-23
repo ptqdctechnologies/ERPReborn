@@ -22,7 +22,7 @@ class PutObjectUrlMiddleware
      */
     public static function wrap()
     {
-        return function (callable $handler) {
+        return function (callable $handler): self {
             return new self($handler);
         };
     }
@@ -39,14 +39,12 @@ class PutObjectUrlMiddleware
     {
         $next = $this->nextHandler;
         return $next($command, $request)->then(
-            function (ResultInterface $result) use ($command) {
+            function (ResultInterface $result) use ($command): ResultInterface {
                 $name = $command->getName();
                 switch ($name) {
                     case 'PutObject':
                     case 'CopyObject':
-                        $result['ObjectURL'] = isset($result['@metadata']['effectiveUri'])
-                            ? $result['@metadata']['effectiveUri']
-                            : null;
+                        $result['ObjectURL'] = $result['@metadata']['effectiveUri'] ?? null;
                         break;
                     case 'CompleteMultipartUpload':
                         $result['ObjectURL'] = urldecode($result['Location'] ?? '');

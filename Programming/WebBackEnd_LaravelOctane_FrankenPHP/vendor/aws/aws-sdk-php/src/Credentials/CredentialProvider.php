@@ -14,6 +14,7 @@ use Aws\Exception\TokenException;
 use Aws\Sts\StsClient;
 use GuzzleHttp\Promise;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\RejectedPromise;
 /**
  * Credential providers are functions that accept no arguments and return a
  * promise that is fulfilled with an {@see \Aws\Credentials\CredentialsInterface}
@@ -191,15 +192,13 @@ class CredentialProvider
     /**
      * Create a credential provider function from a set of static credentials.
      *
-     * @param CredentialsInterface $creds
-     *
      * @return callable
      */
     public static function fromCredentials(CredentialsInterface $creds)
     {
         $promise = Promise\Create::promiseFor($creds);
 
-        return function () use ($promise) {
+        return function () use ($promise): PromiseInterface {
             return $promise;
         };
     }
@@ -394,7 +393,7 @@ class CredentialProvider
                             $cachedErrorExpiresAt = null;
                             return $creds;
                         },
-                        function ($reason) use (&$refreshPromise, &$cached, &$isLegacy) {
+                        function ($reason) use (&$refreshPromise, &$cached, &$isLegacy): RejectedPromise {
                             $refreshPromise = null;
                             $cached = null;
                             $isLegacy = false;
@@ -548,7 +547,7 @@ class CredentialProvider
                             &$fetchPromise,
                             &$cachedError,
                             &$cachedErrorExpiresAt
-                        ) {
+                        ): RejectedPromise {
                             $fetchPromise = null;
                             if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
                                 $cachedError = $reason;
@@ -799,7 +798,7 @@ class CredentialProvider
                     $cache,
                     $cacheKey,
                     $isInitial
-                ) {
+                ): RejectedPromise|CredentialsInterface {
                     $initialized = true;
 
                     if (!$isInitial && $creds->isExpired()) {
@@ -852,7 +851,7 @@ class CredentialProvider
                 ->then(function (CredentialsInterface $creds) use (
                     $cache,
                     $cacheKey
-                ) {
+                ): CredentialsInterface {
                     $cache->set(
                         $cacheKey,
                         $creds,
@@ -990,12 +989,8 @@ class CredentialProvider
         return function () use ($config, &$defaultStsClients) {
             $arnFromEnv = getenv(self::ENV_ARN);
             $tokenFromEnv = getenv(self::ENV_TOKEN_FILE);
-            $stsClient = isset($config['stsClient'])
-                ? $config['stsClient']
-                : null;
-            $region = isset($config['region'])
-                ? $config['region']
-                : null;
+            $stsClient = $config['stsClient'] ?? null;
+            $region = $config['region'] ?? null;
 
             if ($tokenFromEnv && $arnFromEnv) {
                 $sessionName = getenv(self::ENV_ROLE_SESSION_NAME)
@@ -1029,9 +1024,7 @@ class CredentialProvider
                 if (isset($profile['web_identity_token_file'])
                     && isset($profile['role_arn'])
                 ) {
-                    $sessionName = isset($profile['role_session_name'])
-                        ? $profile['role_session_name']
-                        : null;
+                    $sessionName = $profile['role_session_name'] ?? null;
                     $provider = new AssumeRoleWithWebIdentityCredentialProvider([
                         'RoleArn' => $profile['role_arn'],
                         'WebIdentityTokenFile' => $profile['web_identity_token_file'],
@@ -1143,9 +1136,7 @@ class CredentialProvider
 
             if (empty($data[$profile]['aws_session_token'])) {
                 $data[$profile]['aws_session_token']
-                    = isset($data[$profile]['aws_security_token'])
-                    ? $data[$profile]['aws_security_token']
-                    : null;
+                    = $data[$profile]['aws_security_token'] ?? null;
             }
 
             return Promise\Create::promiseFor(
@@ -1259,12 +1250,6 @@ class CredentialProvider
 
     /**
      * Resolves the alternate config-file form of a profile section.
-     *
-     * @param array  $data
-     * @param string $profile
-     * @param bool   $useProfileFallback
-     *
-     * @return string
      */
     private static function resolveProfileName(
         array $data,
@@ -1292,8 +1277,6 @@ class CredentialProvider
      *                      pass `'region' => <your_region>` to configure a region,
      *                      otherwise, provider construction falls back to AWS_REGION,
      *                      then the profile specified for `login`
-     *
-     * @return callable
      */
     public static function login(
         ?string $profileName = null,
@@ -1546,7 +1529,7 @@ class CredentialProvider
                 . $reason->getMessage()
             );
         }
-        return function () use ($credentialsResult) {
+        return function () use ($credentialsResult): PromiseInterface {
             return Promise\Create::promiseFor($credentialsResult);
         };
     }
@@ -1577,8 +1560,6 @@ class CredentialProvider
      * Locates shared configuration file by first checking for AWS_CONFIG,
      * then falling back to the default location.  Returns the path of the
      * resolved configuration file.
-     *
-     * @return string
      */
     public static function getConfigFileName(): string
     {
@@ -1589,9 +1570,6 @@ class CredentialProvider
      *  Locates credentials file by first checking for AWS_SHARED_CREDENTIALS_FILE,
      *  then falling back to the default location.  Returns the path of the
      *  resolved credentials file.
-     *
-     * @param $filename
-     * @return string
      */
     public static function getCredentialsFileName($filename): string
     {
@@ -1617,10 +1595,6 @@ class CredentialProvider
     }
 
     /**
-     * @param $profiles
-     * @param $ssoProfileName
-     * @param $filename
-     * @param $config
      * @return Promise\PromiseInterface
      */
     private static function getSsoCredentials($profiles, $ssoProfileName, $filename, $config)
@@ -1701,10 +1675,6 @@ class CredentialProvider
     }
 
     /**
-     * @param $profiles
-     * @param $ssoProfileName
-     * @param $filename
-     * @param $config
      * @return Promise\PromiseInterface
      */
     private static function getSsoCredentialsLegacy($profiles, $ssoProfileName, $filename, $config)
@@ -1805,10 +1775,7 @@ class CredentialProvider
     /**
      * Reuses one default STS client per region across credential refreshes.
      *
-     * @param string|null $region
      * @param StsClient[] $clients
-     *
-     * @return StsClient
      */
     private static function reusableWebIdentityStsClient(
         ?string $region,
@@ -1823,9 +1790,6 @@ class CredentialProvider
 
     /**
      * @param CredentialsInterface $credentials
-     * @param string|null $region
-     *
-     * @return StsClient
      */
     private static function createDefaultStsClient(
         CredentialsInterface|callable $credentials,

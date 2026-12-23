@@ -23,13 +23,12 @@ class EndpointParameterMiddleware
     /**
      * Create a middleware wrapper function
      *
-     * @param Service $service
      * @param array $args
      * @return \Closure
      */
     public static function wrap(Service $service)
     {
-        return function (callable $handler) use ($service) {
+        return function (callable $handler) use ($service): self {
             return new self($handler, $service);
         };
     }

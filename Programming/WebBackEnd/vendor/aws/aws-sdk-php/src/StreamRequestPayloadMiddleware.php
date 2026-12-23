@@ -16,12 +16,11 @@ class StreamRequestPayloadMiddleware
     /**
      * Create a middleware wrapper function
      *
-     * @param Service $service
      * @return \Closure
      */
     public static function wrap(Service $service)
     {
-        return function (callable $handler) use ($service) {
+        return function (callable $handler) use ($service): self {
             return new self($handler, $service);
         };
     }

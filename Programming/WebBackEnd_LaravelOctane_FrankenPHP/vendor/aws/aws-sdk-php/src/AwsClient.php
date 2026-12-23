@@ -649,7 +649,6 @@ class AwsClient implements AwsClientInterface
      * so that metrics around signatures are properly
      * captured.
      *
-     * @param $args
      * @return void
      */
     private function addUserAgentMiddleware($args)
@@ -662,15 +661,13 @@ class AwsClient implements AwsClientInterface
 
     /**
      * Enables streaming the response by using the stream flag.
-     *
-     * @return void
      */
     private function addEventStreamHttpFlagMiddleware(): void
     {
         $api = $this->getApi();
         $this->getHandlerList()
             -> appendInit(
-                static function (callable $handler) use ($api) {
+                static function (callable $handler) use ($api): \Closure {
                     return static function (CommandInterface $command, $request = null) use ($handler, $api) {
                         $operation = $api->getOperation($command->getName());
                         $output = $operation->getOutput();
@@ -696,8 +693,6 @@ class AwsClient implements AwsClientInterface
      * the stream-wrapper transport (an environment without ext-curl) there is
      * no equivalent rolling-inactivity primitive, so nothing is attached and
      * that path remains uncovered.
-     *
-     * @return void
      */
     private function addDefaultSocketTimeoutMiddleware(): void
     {
@@ -735,7 +730,7 @@ class AwsClient implements AwsClientInterface
         // libcurl watches both directions.
         $this->handlerList->appendInit(
             Middleware::mapCommand(
-                static function (CommandInterface $cmd) use ($timeoutSeconds) {
+                static function (CommandInterface $cmd) use ($timeoutSeconds): CommandInterface {
                     $curl = $cmd['@http']['curl'] ?? [];
 
                     $callerOwnsLowSpeed =

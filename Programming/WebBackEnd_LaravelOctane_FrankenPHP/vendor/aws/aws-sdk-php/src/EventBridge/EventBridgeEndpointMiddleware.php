@@ -31,7 +31,7 @@ class EventBridgeEndpointMiddleware
             $config,
             $endpointProvider,
             $isCustomEndpoint
-        ) {
+        ): self {
             return new self(
                 $handler,
                 $region,
@@ -52,9 +52,7 @@ class EventBridgeEndpointMiddleware
         $this->nextHandler = $nextHandler;
         $this->region = $region;
         $this->config = $config;
-        $this->endpointProvider = is_null($endpointProvider)
-            ? PartitionEndpointProvider::defaultProvider()
-            : $endpointProvider;
+        $this->endpointProvider = $endpointProvider ?? PartitionEndpointProvider::defaultProvider();
         $this->isCustomEndpoint = $isCustomEndpoint;
     }
 
@@ -91,7 +89,6 @@ class EventBridgeEndpointMiddleware
     }
 
     /**
-     * @param $endpointID
      * @param CommandInterface $cmd
      */
     private function validateEndpointId($endpointID)

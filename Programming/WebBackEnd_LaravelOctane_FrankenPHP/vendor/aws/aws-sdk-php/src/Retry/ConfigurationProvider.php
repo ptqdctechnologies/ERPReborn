@@ -69,13 +69,11 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])
     {
-        $memo = self::memoize(function () use ($config) {
+        $memo = self::memoize(function () use ($config): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(
                     self::resolveMode($config),
@@ -128,7 +126,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function () {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(self::getDefaultMode(), self::DEFAULT_MAX_ATTEMPTS)
             );
@@ -149,8 +147,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      *           is lowercased, matching {@see Configuration}.
      *
      * @param array $config Client arguments ('use_aws_shared_config_files').
-     *
-     * @return string
      */
     public static function resolveMode(array $config = []): string
     {
@@ -173,8 +169,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      *           unvalidated; {@see Configuration} rejects invalid values.
      *
      * @param array $config Client arguments ('use_aws_shared_config_files').
-     *
-     * @return string|null
      */
     public static function resolveMaxAttempts(array $config = []): ?string
     {
@@ -274,9 +268,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
         }
 
         if (is_array($config) && isset($config['mode'])) {
-            $maxAttempts = isset($config['max_attempts'])
-                ? $config['max_attempts']
-                : self::DEFAULT_MAX_ATTEMPTS;
+            $maxAttempts = $config['max_attempts'] ?? self::DEFAULT_MAX_ATTEMPTS;
             return new Configuration($config['mode'], $maxAttempts);
         }
 

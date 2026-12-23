@@ -56,8 +56,6 @@ trait DecryptionTraitV3
      * @param string $commitmentPolicy Commitment Policy to use for decrypting objects.
      * @param array $options Options used for decryption.
      *
-     * @return AesStreamInterface
-     *
      * @throws \InvalidArgumentException Thrown when a value in $cipherOptions
      *                                   is not valid.
      *
@@ -400,8 +398,6 @@ trait DecryptionTraitV3
      * @param array $cipherOptions Options for use in determining the cipher to
      *                             be used for encrypting data.
      *
-     * @return AesStreamInterface
-     *
      * @internal
      */
     protected function getNonCommitingDecryptingStream(
@@ -426,9 +422,7 @@ trait DecryptionTraitV3
                     $cek,
                     $cipherOptions['Iv'],
                     $cipherOptions['Tag'],
-                    $cipherOptions['Aad'] = isset($cipherOptions['Aad'])
-                    ? $cipherOptions['Aad']
-                    : '',
+                    $cipherOptions['Aad'] = $cipherOptions['Aad'] ?? '',
                     $cipherOptions['TagLength'] ?: null,
                     $cipherOptions['KeySize']
                 );

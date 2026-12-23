@@ -512,8 +512,6 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionLightsail(array $args = [])
  * @method \Aws\LocationService\LocationServiceClient createLocationService(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionLocationService(array $args = [])
- * @method \Aws\LookoutEquipment\LookoutEquipmentClient createLookoutEquipment(array $args = [])
- * @method \Aws\MultiRegionClient createMultiRegionLookoutEquipment(array $args = [])
  * @method \Aws\MPA\MPAClient createMPA(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionMPA(array $args = [])
  * @method \Aws\MQ\MQClient createMQ(array $args = [])
@@ -680,8 +678,6 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionPricingPlanManager(array $args = [])
  * @method \Aws\PrometheusService\PrometheusServiceClient createPrometheusService(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPrometheusService(array $args = [])
- * @method \Aws\Proton\ProtonClient createProton(array $args = [])
- * @method \Aws\MultiRegionClient createMultiRegionProton(array $args = [])
  * @method \Aws\QApps\QAppsClient createQApps(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionQApps(array $args = [])
  * @method \Aws\QBusiness\QBusinessClient createQBusiness(array $args = [])
@@ -923,7 +919,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.415.1';
+    const VERSION = '3.415.5';
 
     /** @var array Arguments for creating clients */
     private $args;
@@ -931,8 +927,6 @@ class Sdk
     /**
      * Constructs a new SDK object with an associative array of default
      * client settings.
-     *
-     * @param array $args
      *
      * @throws \InvalidArgumentException
      * @see Aws\AwsClient::__construct for a list of available options.
@@ -951,7 +945,7 @@ class Sdk
 
     public function __call($name, array $args)
     {
-        $args = isset($args[0]) ? $args[0] : [];
+        $args = $args[0] ?? [];
         if (strpos($name, 'createMultiRegion') === 0) {
             return $this->createMultiRegionClient(substr($name, 17), $args);
         }
@@ -1000,8 +994,6 @@ class Sdk
     /**
      * Clone existing SDK instance with ability to pass an associative array
      * of extra client settings.
-     *
-     * @param array $args
      *
      * @return self
      */

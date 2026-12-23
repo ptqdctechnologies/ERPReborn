@@ -47,7 +47,7 @@ trait AwsClientTrait
 
     public function getWaiter($name, array $args = [])
     {
-        $config = isset($args['@waiter']) ? $args['@waiter'] : [];
+        $config = $args['@waiter'] ?? [];
         $config += $this->getApi()->getWaiterConfig($name);
 
         return new Waiter($this, $name, $args, $config);
@@ -88,7 +88,6 @@ trait AwsClientTrait
 
     /**
      * @param string $name
-     * @param array $args
      *
      * @return CommandInterface
      */

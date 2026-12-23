@@ -22,7 +22,6 @@ class InputValidationMiddleware
     /**
      * Create a middleware wrapper function.
      *
-     * @param Service $service
      * @param array $mandatoryAttributeList
      * @return callable     */
     public static function wrap(Service $service, $mandatoryAttributeList) {
@@ -33,7 +32,7 @@ class InputValidationMiddleware
                 "The mandatory attribute list must be an array of strings"
             );
         }
-        return function (callable $handler) use ($service, $mandatoryAttributeList) {
+        return function (callable $handler) use ($service, $mandatoryAttributeList): self {
             return new self($handler, $service, $mandatoryAttributeList);
         };
     }

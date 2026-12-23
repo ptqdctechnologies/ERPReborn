@@ -66,8 +66,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])
@@ -122,7 +120,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function () {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration( self::DEFAULT_MODE)
             );

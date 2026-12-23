@@ -53,8 +53,6 @@ trait EncryptionTraitV3
      * @param MetadataEnvelope $envelope A storage envelope for encryption
      *                                   metadata to be added to.
      *
-     * @return AppendStream
-     *
      * @throws \InvalidArgumentException Thrown when a value in $options['@CipherOptions']
      *                                   is not valid.
      *s
@@ -310,9 +308,7 @@ trait EncryptionTraitV3
                     $plaintext,
                     $cek,
                     $cipherOptions['Iv'],
-                    $cipherOptions['Aad'] = isset($cipherOptions['Aad'])
-                    ? $cipherOptions['Aad']
-                    : '',
+                    $cipherOptions['Aad'] = $cipherOptions['Aad'] ?? '',
                     $cipherOptions['TagLength'],
                     $cipherOptions['KeySize']
                 );

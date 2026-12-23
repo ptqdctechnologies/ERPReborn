@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'aws/aws-sdk-php' => array(
-            'pretty_version' => '3.415.1',
-            'version' => '3.415.1.0',
-            'reference' => '238ffa1d73839c50089a9615594dbdbcc0fd2d72',
+            'pretty_version' => '3.415.5',
+            'version' => '3.415.5.0',
+            'reference' => '4d2cc875d78f881835ee494b771e589105fce0a9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../aws/aws-sdk-php',
             'aliases' => array(),
@@ -194,9 +194,9 @@
             'dev_requirement' => false,
         ),
         'google/apiclient-services' => array(
-            'pretty_version' => 'v0.470.0',
-            'version' => '0.470.0.0',
-            'reference' => 'edf6a851488cf259c7fc95a0a670c34eb9612a59',
+            'pretty_version' => 'v0.471.0',
+            'version' => '0.471.0.0',
+            'reference' => '430401d7a3f54ca60b2e3708c5369d1688578ce2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../google/apiclient-services',
             'aliases' => array(),
@@ -268,217 +268,217 @@
         'illuminate/auth' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/broadcasting' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/bus' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/collections' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/concurrency' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/conditionable' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/config' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/console' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/container' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/contracts' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/cookie' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/database' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/encryption' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/events' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/filesystem' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/hashing' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/http' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/json-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/log' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/macroable' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/mail' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/notifications' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/pagination' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/pipeline' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/process' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/queue' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/redis' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/reflection' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/routing' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/session' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/support' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/testing' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/translation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/validation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'illuminate/view' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v12.77.0',
+                0 => 'v12.78.0',
             ),
         ),
         'intervention/httpauth' => array(
@@ -497,9 +497,9 @@
             ),
         ),
         'laravel/framework' => array(
-            'pretty_version' => 'v12.77.0',
-            'version' => '12.77.0.0',
-            'reference' => '13b943329224ce9908dc72fadf34c1d4f90c07b9',
+            'pretty_version' => 'v12.78.0',
+            'version' => '12.78.0.0',
+            'reference' => 'ad0d93eb6fcfb2a3236fe6f524ff37b0c496ae82',
             'type' => 'library',
             'install_path' => __DIR__ . '/../laravel/framework',
             'aliases' => array(),
@@ -551,9 +551,9 @@
             'dev_requirement' => false,
         ),
         'league/commonmark' => array(
-            'pretty_version' => '2.10.13',
-            'version' => '2.10.13.0',
-            'reference' => '3c3d4c57b257654f0d582cc06585717b8bd1dd99',
+            'pretty_version' => '2.11.1',
+            'version' => '2.11.1.0',
+            'reference' => '8e4f42619bc20a38add5d6b901420d5fea19b98d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/commonmark',
             'aliases' => array(),
@@ -710,9 +710,9 @@
             'dev_requirement' => false,
         ),
         'nesbot/carbon' => array(
-            'pretty_version' => '3.15.2',
-            'version' => '3.15.2.0',
-            'reference' => '43b160763c066ffa86450b215fde6253e5c866b1',
+            'pretty_version' => '3.16.1',
+            'version' => '3.16.1.0',
+            'reference' => 'c4507bf22f272f3d632e77322a5e17a86f1de766',
             'type' => 'library',
             'install_path' => __DIR__ . '/../nesbot/carbon',
             'aliases' => array(),
@@ -746,9 +746,9 @@
             'dev_requirement' => false,
         ),
         'nunomaduro/collision' => array(
-            'pretty_version' => 'v8.9.6',
-            'version' => '8.9.6.0',
-            'reference' => '68806f9257968f23775bee62970cb90925b79d51',
+            'pretty_version' => 'v8.10.0',
+            'version' => '8.10.0.0',
+            'reference' => '53f370ed010d1f6f3efabbc7b071ad4d66815e36',
             'type' => 'library',
             'install_path' => __DIR__ . '/../nunomaduro/collision',
             'aliases' => array(),
@@ -899,9 +899,9 @@
             'dev_requirement' => true,
         ),
         'predis/predis' => array(
-            'pretty_version' => 'v3.8.1',
-            'version' => '3.8.1.0',
-            'reference' => '3eb6e58b2719ce9d0fe1b91e426b992f4756d339',
+            'pretty_version' => 'v3.8.2',
+            'version' => '3.8.2.0',
+            'reference' => '8ff5e849413ea5891fe64582dcb070467adfb748',
             'type' => 'library',
             'install_path' => __DIR__ . '/../predis/predis',
             'aliases' => array(),
@@ -1224,9 +1224,9 @@
             'dev_requirement' => true,
         ),
         'spatie/backtrace' => array(
-            'pretty_version' => '1.8.3',
-            'version' => '1.8.3.0',
-            'reference' => '61e6b43927ca220b0ca0b89a1980678bbc9cffde',
+            'pretty_version' => '1.8.4',
+            'version' => '1.8.4.0',
+            'reference' => 'ca71ece4ae217851bbd6fe8c455954b23ed7457b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../spatie/backtrace',
             'aliases' => array(),
@@ -1275,9 +1275,9 @@
             ),
         ),
         'staabm/side-effects-detector' => array(
-            'pretty_version' => '1.0.5',
-            'version' => '1.0.5.0',
-            'reference' => 'd8334211a140ce329c13726d4a715adbddd0a163',
+            'pretty_version' => '1.0.6',
+            'version' => '1.0.6.0',
+            'reference' => '8436dff88fffa0ad10c9cb00adc79d2ce258032f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../staabm/side-effects-detector',
             'aliases' => array(),
@@ -1656,126 +1656,126 @@
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-barcode' => array(
-            'pretty_version' => '2.17.9',
-            'version' => '2.17.9.0',
-            'reference' => 'f9866708019eea59a71162932a678b7f0ed2d917',
+            'pretty_version' => '2.18.0',
+            'version' => '2.18.0.0',
+            'reference' => '6cd09a5a46d3bf7aaffdd4ac89e108e4d9360cd1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-barcode',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-color' => array(
-            'pretty_version' => '3.2.3',
-            'version' => '3.2.3.0',
-            'reference' => '4c6f901d27ee7ccc63cd0c3b1b02df868d35741b',
+            'pretty_version' => '3.3.0',
+            'version' => '3.3.0.0',
+            'reference' => '381ca85fe3d4bc9751fa75d01b25e82b4daf3ac5',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-color',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-file' => array(
-            'pretty_version' => '3.9.16',
-            'version' => '3.9.16.0',
-            'reference' => '9a044e17a3d5d1ac1171d396abe6a885d0e65858',
+            'pretty_version' => '3.10.0',
+            'version' => '3.10.0.0',
+            'reference' => '6c366dc1c9262bd53a4329d768e05ebd016cf994',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-file',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf' => array(
-            'pretty_version' => '8.93.0',
-            'version' => '8.93.0.0',
-            'reference' => '48dff6febb7e23a09a0bae5714a4722b37da4a2d',
+            'pretty_version' => '8.95.1',
+            'version' => '8.95.1.0',
+            'reference' => '4c2065f58fed879550d2e4e82b78a81895685e0f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-encrypt' => array(
-            'pretty_version' => '2.12.7',
-            'version' => '2.12.7.0',
-            'reference' => '37eb8bf1a0fda6581e10c0d4a03275d16e5f7fe7',
+            'pretty_version' => '2.13.0',
+            'version' => '2.13.0.0',
+            'reference' => 'ce1b5a8e8535066197389efbc78f3d007c8f1cfe',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-encrypt',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-filter' => array(
-            'pretty_version' => '2.11.15',
-            'version' => '2.11.15.0',
-            'reference' => 'd7987ab0d8abc13663b096d8353192bf68ac5a1d',
+            'pretty_version' => '2.12.0',
+            'version' => '2.12.0.0',
+            'reference' => '06df118a841beb66a800633393abac0b1da1a3e3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-filter',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-font' => array(
-            'pretty_version' => '4.13.0',
-            'version' => '4.13.0.0',
-            'reference' => '73be09b66632098f7d3e58c36a929e2d62cdc39b',
+            'pretty_version' => '4.15.0',
+            'version' => '4.15.0.0',
+            'reference' => '3a36707830a9dd658acbb6895e49e0767dee9a77',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-font',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-graph' => array(
-            'pretty_version' => '2.19.2',
-            'version' => '2.19.2.0',
-            'reference' => '89a66924b225fb02a22d79218c6fa247babfa4f7',
+            'pretty_version' => '2.21.0',
+            'version' => '2.21.0.0',
+            'reference' => '851d021b7b3c842e6896f903d35f16ca10d3fb07',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-graph',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-image' => array(
-            'pretty_version' => '3.16.0',
-            'version' => '3.16.0.0',
-            'reference' => 'd4fe8aaa748afb7b4058a290a9d640ca375299c9',
+            'pretty_version' => '3.17.0',
+            'version' => '3.17.0.0',
+            'reference' => 'acd298efca128cf008553febc7b1c39f0a0a1140',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-image',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-page' => array(
-            'pretty_version' => '4.19.3',
-            'version' => '4.19.3.0',
-            'reference' => 'b023ffab3b9bda694e5895e1b3818e228a33c154',
+            'pretty_version' => '4.21.0',
+            'version' => '4.21.0.0',
+            'reference' => '983c99e18ab266dc719a23f5271eaa885d5840f3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-page',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-parser' => array(
-            'pretty_version' => '3.16.13',
-            'version' => '3.16.13.0',
-            'reference' => '9487382eb198b83ec05da18b7415107616d525c3',
+            'pretty_version' => '3.17.0',
+            'version' => '3.17.0.0',
+            'reference' => '1904caf20ce094aafcfc236a1bf30feb66ec080d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-parser',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-pdf-sign' => array(
-            'pretty_version' => '2.0.16',
-            'version' => '2.0.16.0',
-            'reference' => '528841a2c013b2bd6fd8aad7af5e64cbee6bb351',
+            'pretty_version' => '2.1.0',
+            'version' => '2.1.0.0',
+            'reference' => 'cd307babf64e0de9c57e55ebe9d3650652ab27de',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-pdf-sign',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-unicode' => array(
-            'pretty_version' => '3.4.0',
-            'version' => '3.4.0.0',
-            'reference' => 'a80292a7361fb3a691c7571e86dd43abcd24da04',
+            'pretty_version' => '3.5.0',
+            'version' => '3.5.0.0',
+            'reference' => '5d9c4e17a4af3f1b12f48de2ff6552fd4827731a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-unicode',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'tecnickcom/tc-lib-unicode-data' => array(
-            'pretty_version' => '3.1.8',
-            'version' => '3.1.8.0',
-            'reference' => '15e1b52c27319de92fb2e30421f37636cd062585',
+            'pretty_version' => '3.2.0',
+            'version' => '3.2.0.0',
+            'reference' => '39b1b334d9b48160a8cc24dc3f4ff2b092ff92b3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tc-lib-unicode-data',
             'aliases' => array(),
@@ -1784,7 +1784,7 @@
         'tecnickcom/tcpdf' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '670a665e7a25e0bb719546ec8762c4fd16eb7b3d',
+            'reference' => 'ba6c76752e396b0532ed97be3f48631778f876ff',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tecnickcom/tcpdf',
             'aliases' => array(

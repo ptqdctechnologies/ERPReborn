@@ -65,9 +65,6 @@ class EndpointArnMiddleware
     /**
      * Create a middleware wrapper function.
      *
-     * @param Service $service
-     * @param $region
-     * @param array $config
      * @return callable
      */
     public static function wrap(
@@ -77,7 +74,7 @@ class EndpointArnMiddleware
                 $isUseEndpointV2
     )
     {
-        return function (callable $handler) use ($service, $region, $config, $isUseEndpointV2) {
+        return function (callable $handler) use ($service, $region, $config, $isUseEndpointV2): self {
             return new self($handler, $service, $region, $config, $isUseEndpointV2);
         };
     }
@@ -307,7 +304,6 @@ class EndpointArnMiddleware
      * Validates an ARN, returning a partition object corresponding to the ARN
      * if successful
      *
-     * @param $arn
      * @return \Aws\Endpoint\Partition
      */
     private function validateArn(ArnInterface $arn)

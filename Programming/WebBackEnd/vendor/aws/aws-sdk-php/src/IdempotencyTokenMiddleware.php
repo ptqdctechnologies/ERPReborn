@@ -32,16 +32,13 @@ class IdempotencyTokenMiddleware
      * You may also supply a custom bytes generator as an optional second
      * parameter.
      *
-     * @param \Aws\Api\Service $service
-     * @param callable|null $bytesGenerator
-     *
      * @return callable
      */
     public static function wrap(
         Service $service,
         ?callable $bytesGenerator = null
     ) {
-        return function (callable $handler) use ($service, $bytesGenerator) {
+        return function (callable $handler) use ($service, $bytesGenerator): self {
             return new self($handler, $service, $bytesGenerator);
         };
     }

@@ -53,10 +53,10 @@ class MultiRegionClient implements AwsClientInterface
                         . ' client.',
                     'required' => true,
                     'internal' => true,
-                    'default' => function (array $args) {
+                    'default' => function (array $args): \Closure {
                         $namespace = manifest($args['service'])['namespace'];
                         $klass = "Aws\\{$namespace}\\{$namespace}Client";
-                        $region = isset($args['region']) ? $args['region'] : null;
+                        $region = $args['region'] ?? null;
 
                         return function (array $args) use ($klass, $region) {
                             if ($region && empty($args['region'])) {
@@ -74,11 +74,11 @@ class MultiRegionClient implements AwsClientInterface
                         . ' include "aws," "aws-cn," and "aws-us-gov." Used to'
                         . ' restrict the scope of the mapRegions method.',
                     'default' => function (array $args) {
-                        $region = isset($args['region']) ? $args['region'] : '';
+                        $region = $args['region'] ?? '';
                         return PartitionEndpointProvider::defaultProvider()
                             ->getPartition($region, $args['service']);
                     },
-                    'fn'      => function ($value, array &$args) {
+                    'fn'      => function ($value, array &$args): void {
                         if (is_string($value)) {
                             $value = PartitionEndpointProvider::defaultProvider()
                                 ->getPartitionByName($value);
@@ -94,7 +94,7 @@ class MultiRegionClient implements AwsClientInterface
                         $partitions = EndpointDefinitionProvider::getPartitions();
                         $parsed = EndpointDefinitionProvider::getParsedRuleset(
                             $args['service'],
-                            isset($args['version']) ? $args['version'] : 'latest',
+                            $args['version'] ?? 'latest',
                             $partitions
                         );
                         $args['endpoint_provider'] = new EndpointProviderV2($parsed, $partitions);
@@ -261,9 +261,7 @@ class MultiRegionClient implements AwsClientInterface
 
     private function getRegionFromArgs(array $args)
     {
-        $region = isset($args['@region'])
-            ? $args['@region']
-            : $this->getRegion();
+        $region = $args['@region'] ?? $this->getRegion();
         unset($args['@region']);
 
         return [$region, $args];

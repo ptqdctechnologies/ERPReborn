@@ -24,7 +24,7 @@ class PermanentRedirectMiddleware
      */
     public static function wrap()
     {
-        return function (callable $handler) {
+        return function (callable $handler): self {
             return new self($handler);
         };
     }
@@ -41,10 +41,8 @@ class PermanentRedirectMiddleware
     {
         $next = $this->nextHandler;
         return $next($command, $request)->then(
-            function (ResultInterface $result) use ($command) {
-                $status = isset($result['@metadata']['statusCode'])
-                    ? $result['@metadata']['statusCode']
-                    : null;
+            function (ResultInterface $result) use ($command): ResultInterface {
+                $status = $result['@metadata']['statusCode'] ?? null;
                 if ($status == 301) {
                     throw new PermanentRedirectException(
                         'Encountered a permanent redirect while requesting '
