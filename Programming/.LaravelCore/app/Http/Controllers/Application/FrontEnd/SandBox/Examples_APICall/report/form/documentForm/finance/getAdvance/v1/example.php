@@ -8,7 +8,7 @@
 | ▪ API Key     : report.form.documentForm.finance.getAdvance                                                                      |
 | ▪ API Version : 1                                                                                                                |
 |                                                                                                                                  |
-| ▪ Copyleft 🄯 2022 - 2025 Zheta (teguhpjs@gmail.com)                                                                              |
+| ▪ Copyleft 🄯 2022 - 2026 Zheta (teguhpjs@gmail.com)                                                                              |
 +----------------------------------------------------------------------------------------------------------------------------------+
 */
 namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\report\form\documentForm\finance\getAdvance\v1
@@ -21,32 +21,32 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\rep
         |                     ► http://172.28.0.4/report.form.documentForm.finance.getAdvance.v1_throughAPIGateway                 |
         +--------------------------------------------------------------------------------------------------------------------------+
         | ▪ Version         : 1.0000.0000001                                                                                       |
-        | ▪ Last Update     : 2025-08-01                                                                                           |
+        | ▪ Last Update     : 2026-12-23                                                                                           |
         | ▪ Creation Date   : 2022-07-21                                                                                           |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
         public function throughAPIGateway($varAPIWebToken)
             {
-            //---Parameter Set---
+            //-----[ PARAMETER SET ]-----
             if (!$varAPIWebToken) {
                 $varAPIWebToken =
-                    \App\Helpers\ZhtHelper\System\Helper_Environment::getAPIWebToken_System();
+                    \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System();
                 }
 
-            //---Core---
+            //-----[ CORE ]-----
             $varData =
                 \App\Helpers\ZhtHelper\System\FrontEnd\Helper_APICall::setCallAPIGateway(
                     //-----[ METADATA ]-----( START )-----
                         \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System(),
                         $varAPIWebToken, 
-                        'report.form.documentForm.finance.getAdvance', 
+                        'report.form.documentForm.finance.getAdvance',
                         'latest',
                     //-----[ METADATA ]-----(  END  )-----
 
                     //-----[ DATA ]---------( START )-----
                         [
                         'parameter' => [
-                            'recordID' => 76000000000002
+                            'recordID' => 76000000000949
                             ]
                         ]
                     //-----[ DATA ]---------(  END  )-----

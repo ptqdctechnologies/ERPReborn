@@ -5956,7 +5956,9 @@ namespace App\Models\Database\SchData_OLTP_Finance
                             $varUserSession,
                             'SchData-OLTP-Finance.Func_GetReport_DocForm_Advance',
                             [
+                                [$varUserSession, 'bigint'],
                                 [$varSysBranch_RefID, 'bigint' ],
+
                                 [$varSysID, 'bigint' ]
                             ]
                             )
@@ -5968,12 +5970,10 @@ namespace App\Models\Database\SchData_OLTP_Finance
                         $varReturn['data'][0]['Func_GetReport_DocForm_Advance']
                         );
 
-                //$varReturn['rowCount'] =
-                //    count($varReturn['data']);
-
                 return
                     $varReturn;
                 }
+
             catch (\Exception $ex) {
                 return [];
                 }
