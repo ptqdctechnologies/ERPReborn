@@ -230,25 +230,25 @@
                                                             <th style="text-decoration: underline; color: blue;">
                                                                 850,000,000.00
                                                             </th>
-                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
                                                                 <span data-toggle="modal" data-target="#budget_summary_modal"
                                                                     style="cursor: pointer;">
                                                                     72.00 <!-- HERE -->
                                                                 </span>
                                                             </th>
-                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
                                                                 <span data-toggle="modal" data-target="#budget_summary_modal"
                                                                     style="cursor: pointer;">
                                                                     612,000,000.00 <!-- HERE -->
                                                                 </span>
                                                             </th>
-                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
                                                                 <span data-toggle="modal" data-target="#budget_summary_modal"
                                                                     style="cursor: pointer;">
                                                                     559,980,000.00 <!-- HERE -->
                                                                 </span>
                                                             </th>
-                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
                                                                 <span data-toggle="modal" data-target="#budget_summary_modal"
                                                                     style="cursor: pointer;">
                                                                     503,982,000.00 <!-- HERE -->
@@ -338,25 +338,149 @@
                                                             <th>80,080,000.00</th>
                                                             <th>17.60%</th>
                                                         </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
+                                                            <th>1004 - Site Office</th>
+                                                            <th>W-01 - Persiapan</th>
+                                                            <th>1002210 - Container Office 20 ft</th>
+                                                            <th>640,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                640,000,000.00
+                                                            </th>
+                                                            <th>512,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                512,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                460,800,000.00
+                                                            </th>
+                                                            <th>409,600,000.00</th>
+                                                            <th>25,600,000.00</th>
+                                                            <th>435,200,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                391,680,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                43,084,800.00
+                                                            </th>
+                                                            <th>496,640,000.00</th>
+                                                            <th>108,800,000.00</th>
+                                                            <th>143,360,000.00</th>
+                                                            <th>22.40%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
+                                                            <th>1005 - Mobilisasi & Demobilisasi</th>
+                                                            <th>W-01 - Persiapan</th>
+                                                            <th>1002305 - Sewa Truk Crane</th>
+                                                            <th>375,000,000.00</th>
+                                                            <th>25,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                400,000,000.00
+                                                            </th>
+                                                            <th>300,000,000.00</th>
+                                                            <th>20,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                320,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                320,000,000.00
+                                                            </th>
+                                                            <th>144,000,000.00</th>
+                                                            <th>16,000,000.00</th>
+                                                            <th>160,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                128,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                14,080,000.00
+                                                            </th>
+                                                            <th>320,000,000.00</th>
+                                                            <th>40,000,000.00</th>
+                                                            <th>80,000,000.00</th>
+                                                            <th>20.00%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
+                                                            <th>1006 - K3 & Safety</th>
+                                                            <th>W-01 - Persiapan</th>
+                                                            <th>1002418 - APD Set</th>
+                                                            <th>180,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                180,000,000.00
+                                                            </th>
+                                                            <th>144,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                144,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                129,600,000.00
+                                                            </th>
+                                                            <th>100,800,000.00</th>
+                                                            <th>7,200,000.00</th>
+                                                            <th>108,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                97,200,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                10,692,000.00
+                                                            </th>
+                                                            <th>151,200,000.00</th>
+                                                            <th>18,000,000.00</th>
+                                                            <th>28,800,000.00</th>
+                                                            <th>16.00%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #E6F0DC;">
+                                                            <th>1007 - Komunikasi & IT</th>
+                                                            <th>W-01 - Persiapan</th>
+                                                            <th>1002611 - Modem & Paket Data</th>
+                                                            <th>96,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                96,000,000.00
+                                                            </th>
+                                                            <th>76,800,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                76,800,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                76,800,000.00
+                                                            </th>
+                                                            <th>51,200,000.00</th>
+                                                            <th>6,400,000.00</th>
+                                                            <th>57,600,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                51,840,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                5,702,400.00
+                                                            </th>
+                                                            <th>78,336,000.00</th>
+                                                            <th>14,400,000.00</th>
+                                                            <th>17,664,000.00</th>
+                                                            <th>18.40%</th>
+                                                        </tr>
                                                         <tr class="cfs-child-row" data-parent="group-1000" style="background-color: #FDF3C4;">
                                                             <th colspan="2"></th>
                                                             <th style="border-bottom: 1px solid #dee2e6;">Total 1000</th>
-                                                            <th>12,326,882,563.86</th>
-                                                            <th>1,415,000,000.00</th>
-                                                            <th>13,741,882,563.86</th>
-                                                            <th>10,531,561,362.72</th>
-                                                            <th>28,000,000.00</th>
-                                                            <th>10,559,561,362.72</th>
-                                                            <th>9,069,004,381.57</th>
-                                                            <th>8,152,248,249.29</th>
-                                                            <th>376,652,329.00</th>
-                                                            <th>8,528,900,578.29</th>
-                                                            <th>7,626,121,600.00</th>
-                                                            <th>838,873,376.00</th>
-                                                            <th>10,570,481,362.72</th>
-                                                            <th>2,056,867,821.52</th>
-                                                            <th>3,171,401,201.14</th>
-                                                            <th>23.08%</th>
+                                                            <th>13,617,882,563.86</th>
+                                                            <th>1,440,000,000.00</th>
+                                                            <th>15,057,882,563.86</th>
+                                                            <th>11,564,361,362.72</th>
+                                                            <th>48,000,000.00</th>
+                                                            <th>11,612,361,362.72</th>
+                                                            <th>10,056,204,381.57</th>
+                                                            <th>8,857,848,249.29</th>
+                                                            <th>431,852,329.00</th>
+                                                            <th>9,289,700,578.29</th>
+                                                            <th>8,294,841,600.00</th>
+                                                            <th>912,432,576.00</th>
+                                                            <th>11,616,657,362.72</th>
+                                                            <th>2,238,067,821.52</th>
+                                                            <th>3,441,225,201.14</th>
+                                                            <th>22.85%</th>
                                                         </tr>
                                                         <tr class="cfs-child-row" data-parent="group-1000">
                                                             <td colspan="24" style="border-bottom: 1px solid #dee2e6;"></td>
@@ -369,16 +493,38 @@
                                                             </th>
                                                         </tr>
                                                         <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
-                                                            <th colspan="3">2001 Tower T1 – T7</th>
+                                                            <th>2001 Tower T1 – T7</th>
+                                                            <th>W-03 - Plumbing dan Sanitasi</th>
+                                                            <th>1000463 - Fan Processor</th>
                                                             <th>2,437,654,000.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
                                                                 2,437,654,000.00
                                                             </th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
+                                                            <th rowspan="6" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    79.03 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="6" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    5,649,495,800.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="6" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    5,416,919,620.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="6" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    5,004,910,358.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
                                                             <th>1,864,805,310.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
@@ -400,540 +546,566 @@
                                                             <th>572,848,690.00</th>
                                                             <th>572,848,690.00</th>
                                                             <th>23.50%</th>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1011 - Material for Preparation</td>
-                                                            <td>1000463 - Set of Double OPGW 70</td>
-                                                            <td>188,500,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                188,500,000.00
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    100.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>179,075,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>23.50%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1012 - Material for Foundation</td>
-                                                            <td>313314-0000 - Conductor ACSR/AS 450-A1/SA1A-54/7</td>
-                                                            <td>304,200,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                304,200,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>100.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1013 - Material for Floor</td>
-                                                            <td>111487-0000 - Tension set quadruple string</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,056,004,800.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                55,579,200.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>50.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1014 - Material for Borepile</td>
-                                                            <td>1003322 - Vee Suspension set double string</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,275,056,100.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                225,009,900.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>50.00%</td>
                                                         </tr>
                                                         <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
-                                                            <th colspan="3">2002 Tower T8 – T19</th>
-                                                            <th>4,010,717,000.00</th>
+                                                            <th>2002 - Conductor</th>
+                                                            <th>W-05 - Stringing</th>
+                                                            <th>1004121 - Conductor ACSR/AS 450-A1/SA1A-54/7</th>
+                                                            <th>1,825,200,000.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                4,010,717,000.00
+                                                                1,825,200,000.00
                                                             </th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>1,864,805,310.00</th>
+                                                            <th>1,396,278,000.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,864,805,310.00
+                                                                1,396,278,000.00
                                                             </th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,864,805,310.00
+                                                                1,396,278,000.00
                                                             </th>
-                                                            <th>1,864,805,310.00</th>
-                                                            <th>0.00</th>
-                                                            <th>1,864,805,310.00</th>
+                                                            <th>977,394,600.00</th>
+                                                            <th>139,627,800.00</th>
+                                                            <th>1,117,022,400.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,715,620,885.20
+                                                                1,005,320,160.00
                                                             </th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                188,718,297.37
+                                                                110,585,217.60
                                                             </th>
-                                                            <th>1,864,805,310.00</th>
-                                                            <th>572,848,690.00</th>
-                                                            <th>572,848,690.00</th>
-                                                            <th>23.50%</th>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1011 - Material for Preparation</td>
-                                                            <td>1000463 - Set of Double OPGW 70</td>
-                                                            <td>188,500,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                188,500,000.00
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    100.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>179,075,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>23.50%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1012 - Material for Foundation</td>
-                                                            <td>313314-0000 - Conductor ACSR/AS 450-A1/SA1A-54/7</td>
-                                                            <td>304,200,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                304,200,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>100.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1013 - Material for Floor</td>
-                                                            <td>111487-0000 - Tension set quadruple string</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,056,004,800.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                55,579,200.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>50.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1014 - Material for Borepile</td>
-                                                            <td>1003322 - Vee Suspension set double string</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,275,056,100.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                225,009,900.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>50.00%</td>
+                                                            <th>1,424,203,560.00</th>
+                                                            <th>343,137,600.00</th>
+                                                            <th>400,996,440.00</th>
+                                                            <th>21.97%</th>
                                                         </tr>
                                                         <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
-                                                            <th colspan="3">2003 Tower T20 – T31</th>
-                                                            <th>4,010,717,000.00</th>
+                                                            <th>2003 - OPGW</th>
+                                                            <th>W-05 - Stringing</th>
+                                                            <th>1004120 - Set of Double OPGW 70</th>
+                                                            <th>942,500,000.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                4,010,717,000.00
+                                                                942,500,000.00
                                                             </th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>0.00</th>
-                                                            <th>1,864,805,310.00</th>
+                                                            <th>721,012,500.00</th>
                                                             <th>0.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,864,805,310.00
+                                                                721,012,500.00
                                                             </th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,864,805,310.00
+                                                                721,012,500.00
                                                             </th>
-                                                            <th>1,864,805,310.00</th>
-                                                            <th>0.00</th>
-                                                            <th>1,864,805,310.00</th>
+                                                            <th>396,556,875.00</th>
+                                                            <th>72,101,250.00</th>
+                                                            <th>468,658,125.00</th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                1,715,620,885.20
+                                                                398,359,406.25
                                                             </th>
                                                             <th style="text-decoration: underline; color: blue;">
-                                                                188,718,297.37
+                                                                43,819,534.69
                                                             </th>
-                                                            <th>1,864,805,310.00</th>
-                                                            <th>572,848,690.00</th>
-                                                            <th>572,848,690.00</th>
+                                                            <th>721,012,500.00</th>
+                                                            <th>143,966,875.00</th>
+                                                            <th>221,487,500.00</th>
                                                             <th>23.50%</th>
                                                         </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1011 - Material for Preparation</td>
-                                                            <td>1000463 - Set of Double OPGW 70</td>
-                                                            <td>188,500,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                188,500,000.00
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    100.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
-                                                                    style="cursor: pointer;">
-                                                                    188,500,000.00 <!-- HERE -->
-                                                                </span>
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>179,075,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                179,075,000.00
-                                                            </td>
-                                                            <td>179,075,000.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>572,848,690.00</td>
-                                                            <td>23.50%</td>
+                                                        <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
+                                                            <th>2004 - Insulator & Fitting</th>
+                                                            <th>W-05 - Stringing</th>
+                                                            <th>1004135 - Tension set quadruple string</th>
+                                                            <th>1,667,376,000.00</th>
+                                                            <th>120,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,787,376,000.00
+                                                            </th>
+                                                            <th>1,275,542,640.00</th>
+                                                            <th>91,800,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,367,342,640.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,093,874,112.00
+                                                            </th>
+                                                            <th>615,304,188.00</th>
+                                                            <th>136,734,264.00</th>
+                                                            <th>752,038,452.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                639,232,684.20
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                70,315,595.26
+                                                            </th>
+                                                            <th>1,367,342,640.00</th>
+                                                            <th>231,018,348.00</th>
+                                                            <th>420,033,360.00</th>
+                                                            <th>23.50%</th>
                                                         </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1012 - Material for Foundation</td>
-                                                            <td>313314-0000 - Conductor ACSR/AS 450-A1/SA1A-54/7</td>
-                                                            <td>304,200,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                304,200,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                288,990,000.00
-                                                            </td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>288,990,000.00</td>
-                                                            <td>100.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1013 - Material for Floor</td>
-                                                            <td>111487-0000 - Tension set quadruple string</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,111,584,000.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,056,004,800.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                55,579,200.00
-                                                            </td>
-                                                            <td>1,111,584,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>555,792,000.00</td>
-                                                            <td>50.00%</td>
-                                                        </tr>
-                                                        <tr class="cfs-child-row" data-parent="group-2000">
-                                                            <td></td>
-                                                            <td>1014 - Material for Borepile</td>
-                                                            <td>1003322 - Vee Suspension set double string</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,500,066,000.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>0.00</td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                1,275,056,100.00
-                                                            </td>
-                                                            <td style="text-decoration: underline; color: blue;">
-                                                                225,009,900.00
-                                                            </td>
-                                                            <td>1,500,066,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>750,033,000.00</td>
-                                                            <td>50.00%</td>
+                                                        <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #E6F0DC;">
+                                                            <th>2005 - Grounding Material</th>
+                                                            <th>W-08 - Grounding</th>
+                                                            <th>1004210 - Grounding Rod Cu 5/8 inch</th>
+                                                            <th>156,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                156,000,000.00
+                                                            </th>
+                                                            <th>119,340,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                119,340,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                116,953,200.00
+                                                            </th>
+                                                            <th>116,953,200.00</th>
+                                                            <th>0.00</th>
+                                                            <th>116,953,200.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                111,105,540.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                12,221,609.40
+                                                            </th>
+                                                            <th>116,953,200.00</th>
+                                                            <th>39,046,800.00</th>
+                                                            <th>39,046,800.00</th>
+                                                            <th>25.03%</th>
                                                         </tr>
                                                         <tr class="cfs-child-row" data-parent="group-2000" style="background-color: #FDF3C4;">
                                                             <th colspan="2"></th>
                                                             <th style="border-bottom: 1px solid #dee2e6;">Total 2000</th>
-                                                            <th>12,326,882,563.86</th>
-                                                            <th>1,415,000,000.00</th>
-                                                            <th>13,741,882,563.86</th>
+                                                            <th>7,028,730,000.00</th>
+                                                            <th>120,000,000.00</th>
+                                                            <th>7,148,730,000.00</th>
+                                                            <th>5,376,978,450.00</th>
+                                                            <th>91,800,000.00</th>
+                                                            <th>5,468,778,450.00</th>
+                                                            <th>5,192,923,122.00</th>
+                                                            <th>3,971,014,173.00</th>
+                                                            <th>348,463,314.00</th>
+                                                            <th>4,319,477,487.00</th>
+                                                            <th>3,869,638,675.65</th>
+                                                            <th>425,660,254.32</th>
+                                                            <th>5,494,317,210.00</th>
+                                                            <th>1,330,018,313.00</th>
+                                                            <th>1,654,412,790.00</th>
+                                                            <th>23.14%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-2000">
+                                                            <td colspan="24" style="border-bottom: 1px solid #dee2e6;"></td>
+                                                        </tr>
+
+                                                        <tr class="cfs-parent-row" data-group="group-3000" style="cursor:pointer; user-select:none;" title="Click to expand/collapse">
+                                                            <th colspan="24" style="background-color: #F3F6FA;">
+                                                                <span class="cfs-chevron" style="margin-right:6px; display:inline-block; transition:transform 0.2s;">&#9660;</span>
+                                                                3000 SUBCONTRACTOR
+                                                            </th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #E6F0DC;">
+                                                            <th colspan="3">3001 - Pekerjaan Sipil</th>
+                                                            <th>1,890,000,000.00</th>
+                                                            <th>85,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,975,000,000.00
+                                                            </th>
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    55.40 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    2,761,500,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    2,527,350,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="8" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    2,295,615,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th>1,549,800,000.00</th>
+                                                            <th>69,700,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,619,500,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,619,500,000.00
+                                                            </th>
+                                                            <th>1,057,800,000.00</th>
+                                                            <th>127,510,000.00</th>
+                                                            <th>1,185,310,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                999,908,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                109,989,880.00
+                                                            </th>
+                                                            <th>1,652,587,000.00</th>
+                                                            <th>260,190,000.00</th>
+                                                            <th>322,413,000.00</th>
+                                                            <th>16.32%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #fff;">
+                                                            <td></td>
+                                                            <td>W-02 - Galian</td>
+                                                            <td>3000101 - Jasa Galian Tanah</td>
+                                                            <td>420,000,000.00</td>
+                                                            <td>0.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                420,000,000.00
+                                                            </td>
+                                                            <td>344,400,000.00</td>
+                                                            <td>0.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                344,400,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                344,400,000.00
+                                                            </td>
+                                                            <td>344,400,000.00</td>
+                                                            <td>0.00</td>
+                                                            <td>344,400,000.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                327,180,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                35,989,800.00
+                                                            </td>
+                                                            <td>344,400,000.00</td>
+                                                            <td>75,600,000.00</td>
+                                                            <td>75,600,000.00</td>
+                                                            <td>18.00%</td>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #fff;">
+                                                            <td></td>
+                                                            <td>W-07 - Pondasi</td>
+                                                            <td>3000102 - Jasa Pengecoran Pondasi</td>
+                                                            <td>1,260,000,000.00</td>
+                                                            <td>85,000,000.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                1,345,000,000.00
+                                                            </td>
+                                                            <td>1,033,200,000.00</td>
+                                                            <td>69,700,000.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                1,102,900,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                1,102,900,000.00
+                                                            </td>
+                                                            <td>661,740,000.00</td>
+                                                            <td>110,290,000.00</td>
+                                                            <td>772,030,000.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                617,624,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                67,938,640.00
+                                                            </td>
+                                                            <td>1,135,987,000.00</td>
+                                                            <td>169,470,000.00</td>
+                                                            <td>209,013,000.00</td>
+                                                            <td>15.54%</td>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #fff;">
+                                                            <td></td>
+                                                            <td>W-08 - Grounding</td>
+                                                            <td>3000103 - Jasa Pemasangan Grounding</td>
+                                                            <td>210,000,000.00</td>
+                                                            <td>0.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                210,000,000.00
+                                                            </td>
+                                                            <td>172,200,000.00</td>
+                                                            <td>0.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                172,200,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                172,200,000.00
+                                                            </td>
+                                                            <td>51,660,000.00</td>
+                                                            <td>17,220,000.00</td>
+                                                            <td>68,880,000.00</td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                617,624,000.00
+                                                            </td>
+                                                            <td style="text-decoration: underline; color: blue;">
+                                                                67,938,640.00
+                                                            </td>
+                                                            <td>1,135,987,000.00</td>
+                                                            <td>169,470,000.00</td>
+                                                            <td>209,013,000.00</td>
+                                                            <td>15.54%</td>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #E6F0DC;">
+                                                            <th>3002 - Erection Tower</th>
+                                                            <th>W-04 - Erection</th>
+                                                            <th>3000201 - Jasa Erection Tower</th>
+                                                            <th>1,540,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,540,000,000.00
+                                                            </th>
+                                                            <th>1,262,800,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,262,800,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,262,800,000.00
+                                                            </th>
+                                                            <th>631,400,000.00</th>
+                                                            <th>126,280,000.00</th>
+                                                            <th>757,680,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                606,144,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                66,675,840.00
+                                                            </th>
+                                                            <th>1,262,800,000.00</th>
+                                                            <th>166,320,000.00</th>
+                                                            <th>277,200,000.00</th>
+                                                            <th>18.00%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #E6F0DC;">
+                                                            <th>3003 - Stringing</th>
+                                                            <th>W-05 - Finishing</th>
+                                                            <th>3000301 - Jasa Stringing Konduktor</th>
+                                                            <th>1,120,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                1,120,000,000.00
+                                                            </th>
+                                                            <th>918,400,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                918,400,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                918,400,000.00
+                                                            </th>
+                                                            <th>229,600,000.00</th>
+                                                            <th>91,840,000.00</th>
+                                                            <th>321,440,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                257,152,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                28,286,720.00
+                                                            </th>
+                                                            <th>955,136,000.00</th>
+                                                            <th>70,560,000.00</th>
+                                                            <th>164,864,000.00</th>
+                                                            <th>14.72%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #E6F0DC;">
+                                                            <th>3004 - Testing & Commissioning</th>
+                                                            <th>W-10 - Commissioning</th>
+                                                            <th>3000401 - Jasa Testing & Commissioning</th>
+                                                            <th>350,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                350,000,000.00
+                                                            </th>
+                                                            <th>287,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                287,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                287,000,000.00
+                                                            </th>
                                                             <th>0.00</th>
                                                             <th>0.00</th>
                                                             <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                0.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                0.00
+                                                            </th>
+                                                            <th>287,000,000.00</th>
                                                             <th>0.00</th>
-                                                            <th>10,531,561,362.72</th>
-                                                            <th>28,000,000.00</th>
-                                                            <th>10,559,561,362.72</th>
-                                                            <th>9,069,004,381.57</th>
-                                                            <th>8,152,248,249.29</th>
-                                                            <th>376,652,329.00</th>
-                                                            <th>8,528,900,578.29</th>
-                                                            <th>7,626,121,600.00</th>
-                                                            <th>838,873,376.00</th>
-                                                            <th>10,570,481,362.72</th>
-                                                            <th>2,056,867,821.52</th>
-                                                            <th>3,171,401,201.14</th>
-                                                            <th>23.08%</th>
+                                                            <th>63,000,000.00</th>
+                                                            <th>18.00%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000" style="background-color: #FDF3C4;">
+                                                            <th colspan="2"></th>
+                                                            <th style="border-bottom: 1px solid #dee2e6;">Total 3000</th>
+                                                            <th>4,900,000,000.00</th>
+                                                            <th>85,000,000.00</th>
+                                                            <th>4,985,000,000.00</th>
+                                                            <th>4,018,000,000.00</th>
+                                                            <th>69,700,000.00</th>
+                                                            <th>4,087,700,000.00</th>
+                                                            <th>4,087,700,000.00</th>
+                                                            <th>1,918,800,000.00</th>
+                                                            <th>345,630,000.00</th>
+                                                            <th>2,264,430,000.00</th>
+                                                            <th>1,863,204,000.00</th>
+                                                            <th>204,952,440.00</th>
+                                                            <th>4,157,523,000.00</th>
+                                                            <th>497,070,000.00</th>
+                                                            <th>827,477,000.00</th>
+                                                            <th>16.60%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-3000">
+                                                            <td colspan="24" style="border-bottom: 1px solid #dee2e6;"></td>
+                                                        </tr>
+
+                                                        <tr class="cfs-parent-row" data-group="group-4000" style="cursor:pointer; user-select:none;" title="Click to expand/collapse">
+                                                            <th colspan="24" style="background-color: #F3F6FA;">
+                                                                <span class="cfs-chevron" style="margin-right:6px; display:inline-block; transition:transform 0.2s;">&#9660;</span>
+                                                                4000 EQUIPMENT
+                                                            </th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-4000" style="background-color: #E6F0DC;">
+                                                            <th>4001 - Sewa Alat Berat</th>
+                                                            <th>W-04 - Erection</th>
+                                                            <th>4000110 - Sewa Mobile Crane 50 T</th>
+                                                            <th>480,000,000.00</th>
+                                                            <th>60,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                540,000,000.00
+                                                            </th>
+                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    64.14 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    585,000,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    526,500,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th rowspan="4" style="text-decoration: underline; color: blue;">
+                                                                <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                                    style="cursor: pointer;">
+                                                                    473,850,000.00 <!-- HERE -->
+                                                                </span>
+                                                            </th>
+                                                            <th>408,000,000.00</th>
+                                                            <th>51,000,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                459,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                459,000,000.00
+                                                            </th>
+                                                            <th>229,500,000.00</th>
+                                                            <th>45,900,000.00</th>
+                                                            <th>275,400,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                247,860,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                27,264,600.00
+                                                            </th>
+                                                            <th>472,770,000.00</th>
+                                                            <th>48,600,000.00</th>
+                                                            <th>67,230,000.00</th>
+                                                            <th>12.45%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-4000" style="background-color: #E6F0DC;">
+                                                            <th>4002 - Transportasi Material</th>
+                                                            <th>W-01 - Persiapan</th>
+                                                            <th>4000210 - Trucking Jakarta – Site</th>
+                                                            <th>300,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                300,000,000.00
+                                                            </th>
+                                                            <th>255,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                255,000,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                229,500,000.00
+                                                            </th>
+                                                            <th>165,750,000.00</th>
+                                                            <th>25,500,000.00</th>
+                                                            <th>191,250,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                172,125,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                18,933,750.00
+                                                            </th>
+                                                            <th>255,000,000.00</th>
+                                                            <th>33,750,000.00</th>
+                                                            <th>45,000,000.00</th>
+                                                            <th>15.00%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-4000" style="background-color: #E6F0DC;">
+                                                            <th>4003 - Alat Ukur</th>
+                                                            <th>W-10 - Commissioning</th>
+                                                            <th>4000310 - Sewa Total Station</th>
+                                                            <th>72,000,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                72,000,000.00
+                                                            </th>
+                                                            <th>61,200,000.00</th>
+                                                            <th>0.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                61,200,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                61,200,000.00
+                                                            </th>
+                                                            <th>24,480,000.00</th>
+                                                            <th>6,120,000.00</th>
+                                                            <th>30,600,000.00</th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                27,540,000.00
+                                                            </th>
+                                                            <th style="text-decoration: underline; color: blue;">
+                                                                3,029,400.00
+                                                            </th>
+                                                            <th>59,976,000.00</th>
+                                                            <th>5,400,000.00</th>
+                                                            <th>12,024,000.00</th>
+                                                            <th>16.70%</th>
+                                                        </tr>
+                                                        <tr class="cfs-child-row" data-parent="group-4000" style="background-color: #FDF3C4;">
+                                                            <th colspan="2"></th>
+                                                            <th style="border-bottom: 1px solid #dee2e6;">Total 4000</th>
+                                                            <th>852,000,000.00</th>
+                                                            <th>60,000,000.00</th>
+                                                            <th>912,000,000.00</th>
+                                                            <th>724,200,000.00</th>
+                                                            <th>51,000,000.00</th>
+                                                            <th>775,200,000.00</th>
+                                                            <th>749,700,000.00</th>
+                                                            <th>419,730,000.00</th>
+                                                            <th>77,520,000.00</th>
+                                                            <th>497,250,000.00</th>
+                                                            <th>447,525,000.00</th>
+                                                            <th>49,227,750.00</th>
+                                                            <th>787,746,000.00</th>
+                                                            <th>87,750,000.00</th>
+                                                            <th>124,254,000.00</th>
+                                                            <th>13.62%</th>
                                                         </tr>
                                                     </tr>
                                                 </tbody>
