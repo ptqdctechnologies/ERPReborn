@@ -95,7 +95,7 @@ trait MultipartUploadingTrait
     protected function getCompleteParams()
     {
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
 
         $params['MultipartUpload'] = [
             'Parts' => $this->getState()->getUploadedParts()
@@ -129,7 +129,7 @@ trait MultipartUploadingTrait
     protected function getInitiateParams()
     {
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
 
         if (isset($config['acl'])) {
             $params['ACL'] = $config['acl'];
@@ -169,9 +169,6 @@ trait MultipartUploadingTrait
      *
      * Shared between MultipartUpload (where callers may pass a Tagging string
      * via params) and MultipartCopy's tags_directive=REPLACE path.
-     *
-     * @param string $tagging
-     * @return array
      */
     protected static function parseTaggingQueryString(string $tagging): array
     {

@@ -40,14 +40,14 @@ abstract class Convert
      *
      * @var string
      */
-    protected const TYPE = '';
+    protected const string TYPE = '';
 
     /**
      * Barcode format
      *
      * @var string
      */
-    protected const FORMAT = '';
+    protected const string FORMAT = '';
 
     /**
      * Array containing extra parameters for the specified barcode type
@@ -310,7 +310,7 @@ abstract class Convert
         $bitval = '1';
         $len = \strlen($hex);
         for ($pos = $len - 1; $pos >= 0; --$pos) {
-            $dec = $this->addNumeric($dec, $this->mulNumeric((string) \hexdec($hex[$pos]), $bitval));
+            $dec = $this->addNumeric($dec, $this->mulNumeric((string) (int) \hexdec($hex[$pos]), $bitval));
             $bitval = $this->mulNumeric($bitval, '16');
         }
 

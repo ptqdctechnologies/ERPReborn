@@ -29,7 +29,6 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
     /**
      * Standard middleware wrapper function with CSM options passed in.
      *
-     * @param callable $credentialProvider
      * @param mixed  $options
      * @param string $region
      * @param string $service
@@ -46,7 +45,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
             $options,
             $region,
             $service
-        ) {
+        ): static {
             return new static(
                 $handler,
                 $credentialProvider,

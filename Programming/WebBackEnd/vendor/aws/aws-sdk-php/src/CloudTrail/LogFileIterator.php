@@ -44,10 +44,6 @@ class LogFileIterator extends \IteratorIterator
      * information about the trail necessary for constructing the
      * LogRecordIterator.
      *
-     * @param S3Client         $s3Client
-     * @param CloudTrailClient $cloudTrailClient
-     * @param array            $options
-     *
      * @return LogRecordIterator
      * @throws \InvalidArgumentException
      * @see LogRecordIterator::__contruct
@@ -57,9 +53,7 @@ class LogFileIterator extends \IteratorIterator
         CloudTrailClient $cloudTrailClient,
         array $options = []
     ) {
-        $trailName = isset($options[self::TRAIL_NAME])
-            ? $options[self::TRAIL_NAME]
-            : self::DEFAULT_TRAIL_NAME;
+        $trailName = $options[self::TRAIL_NAME] ?? self::DEFAULT_TRAIL_NAME;
 
         $s3BucketName = null;
 
@@ -79,7 +73,7 @@ class LogFileIterator extends \IteratorIterator
 
         // If the bucket name is still unknown, then throw an exception
         if (!$s3BucketName) {
-            $prev = isset($e) ? $e : null;
+            $prev = $e ?? null;
             throw new \InvalidArgumentException('The bucket name could not '
                 . 'be determined from the trail.', 0, $prev);
         }
@@ -107,9 +101,7 @@ class LogFileIterator extends \IteratorIterator
      *   Credentials* page. See https://console.aws.amazon.com/iam/home?#security_credential
      * - log_region: Region of the services of the log records you want to read.
      *
-     * @param S3Client $s3Client
      * @param string   $s3BucketName
-     * @param array    $options
      */
     public function __construct(
         S3Client $s3Client,
@@ -144,8 +136,6 @@ class LogFileIterator extends \IteratorIterator
      * Constructs an S3 ListObjects iterator, optionally decorated with
      * FilterIterators, based on the provided options.
      *
-     * @param array $options
-     *
      * @return \Iterator
      */
     private function buildListObjectsIterator(array $options)
@@ -160,15 +150,9 @@ class LogFileIterator extends \IteratorIterator
 
         // Determine the parts of the key prefix of the log files being read
         $parts = [
-            'prefix' => isset($options[self::KEY_PREFIX])
-                    ? $options[self::KEY_PREFIX]
-                    : null,
-            'account' => isset($options[self::ACCOUNT_ID])
-                    ? $options[self::ACCOUNT_ID]
-                    : self::PREFIX_WILDCARD,
-            'region' => isset($options[self::LOG_REGION])
-                    ? $options[self::LOG_REGION]
-                    : self::PREFIX_WILDCARD,
+            'prefix' => $options[self::KEY_PREFIX] ?? null,
+            'account' => $options[self::ACCOUNT_ID] ?? self::PREFIX_WILDCARD,
+            'region' => $options[self::LOG_REGION] ?? self::PREFIX_WILDCARD,
             'date' => $this->determineDateForPrefix($startDate, $endDate),
         ];
 
@@ -283,7 +267,7 @@ class LogFileIterator extends \IteratorIterator
                 // match the provided options.
                 $objectsIterator = new \CallbackFilterIterator(
                     $objectsIterator,
-                    function ($object) use ($regex) {
+                    function ($object) use ($regex): int|false {
                         return preg_match("#{$regex}#", $object['Key']);
                     }
                 );
@@ -308,7 +292,7 @@ class LogFileIterator extends \IteratorIterator
         // If either a start or end date was provided, filter out dates that
         // don't match the date range.
         if ($startDate || $endDate) {
-            $fn = function ($object) use ($startDate, $endDate) {
+            $fn = function ($object) use ($startDate, $endDate): bool {
                 if (!preg_match('/[0-9]{8}T[0-9]{4}Z/', $object['Key'], $m)) {
                     return false;
                 }

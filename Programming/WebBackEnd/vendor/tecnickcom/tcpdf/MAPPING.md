@@ -303,8 +303,8 @@ Statuses: `stub` (not implemented), `delegated`, `adapter`, `shim`,
 
 | TCPDF method | tc-lib target | Status | Notes |
 |---|---|---|---|
-| AddLink | `JavaScript::addInternalLink` | adapter | facade tokens resolved to engine internal links at use time |
-| setLink | `JavaScript::addInternalLink` | adapter |  |
+| AddLink | `JavaScript::addInternalLink` | adapter | one engine internal link per facade token, created at first use |
+| setLink | `JavaScript::setInternalLink` | adapter | also moves the links already drawn |
 | Link | `JavaScript::setLink` | adapter |  |
 | Annotation | `JavaScript::setAnnotation` | adapter | option keys lowercased; unreadable attachment sources skipped (legacy parity) |
 | EmbedFile | `JavaScript::addEmbeddedFile` | adapter |  |
@@ -358,9 +358,9 @@ Statuses: `stub` (not implemented), `delegated`, `adapter`, `shim`,
 | selectColumn | `Page regions` | adapter |  |
 | getColumn | `Page regions` | adapter |  |
 | getNumberOfColumns | `Page regions` | adapter |  |
-| startTemplate | `JavaScript::newXObjectTemplate` | adapter | facade routes content and registers fonts/images/extgstates in the XObject resources; page breaks suppressed inside templates |
-| endTemplate | `JavaScript::exitXObjectTemplate` | adapter |  |
-| printTemplate | `JavaScript::getXObjectTemplate` | adapter |  |
+| startTemplate | `JavaScript::newXObjectTemplate` | adapter | template coordinate space: origin at 0, 0, no margins, page size is the template size; default size is the page region; $group supported; one level (returns false when a template is open); page breaks suppressed inside templates |
+| endTemplate | `JavaScript::exitXObjectTemplate` | adapter | restores the cursor, the margins and the graphic state |
+| printTemplate | `JavaScript::getXObjectTemplate` | adapter | $align, $palign and $fitonpage supported, aspect ratio kept, automatic break; no size means the template size, scaled down only with $fitonpage; annotations added at each placement; a closed template can be printed inside an open one |
 | getPageRegions | `Page regions` | shim |  |
 | setPageRegions | `Page regions` | blocked | legacy regions are no-write exclusion zones; the engine only supports writable regions - stored for page creation, exclusion semantics not reproduced |
 | addPageRegion | `Page regions` | blocked | see setPageRegions |

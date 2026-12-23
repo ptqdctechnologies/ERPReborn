@@ -85,7 +85,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
      *
      * @var TCSSBorderSpacing
      */
-    protected const ZEROBORDERSPACE = [
+    protected const array ZEROBORDERSPACE = [
         'H' => 0,
         'V' => 0,
     ];
@@ -95,7 +95,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
      *
      * @var array<int, string>
      */
-    protected const CSS_BORDER_STYLE_KEYWORDS = [
+    protected const array CSS_BORDER_STYLE_KEYWORDS = [
         'none',
         'hidden',
         'dotted',
@@ -140,7 +140,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
      *
      * @var list<string>
      */
-    protected const NON_PRINT_MEDIA_TYPES = [
+    protected const array NON_PRINT_MEDIA_TYPES = [
         'screen',
         'aural',
         'braille',
@@ -155,7 +155,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
     /**
      * Internal canonical format for CSS spot color tokens.
      */
-    protected const CSS_SPOT_PREFIX = 'spot(';
+    protected const string CSS_SPOT_PREFIX = 'spot(';
 
     /**
      * Set the default CSS margin in user units.
@@ -787,7 +787,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
     /**
      * Maximum recursion depth for @import resolution.
      */
-    private const CSS_IMPORT_MAX_DEPTH = 8;
+    private const int CSS_IMPORT_MAX_DEPTH = 8;
 
     /**
      * Strip @charset declaration from a CSS string and transcode to UTF-8 if needed.
@@ -907,7 +907,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
             }
             // Extract media type: everything before the first 'and' keyword or feature '('
             $parts = \preg_split('/(?<![0-9A-Za-z_])and(?![0-9A-Za-z_])/', $condition, 2);
-            $mediaType = \trim($parts[0] ?? '');
+            $mediaType = \is_array($parts) ? \trim($parts[0]) : '';
             // Feature-only query (starts with '('): no media type means 'all'
             if ($mediaType === '' || $mediaType[0] === '(') {
                 if (!$negated) {
@@ -1555,7 +1555,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
             return null;
         }
 
-        if (!isset($parts[0], $parts[1], $parts[2], $parts[3])) {
+        if (!isset($parts[1], $parts[2], $parts[3])) {
             return null;
         }
 
@@ -1585,7 +1585,7 @@ abstract class CSS extends \Com\Tecnick\Pdf\SVG
             return null;
         }
 
-        if (!isset($parts[0], $parts[1], $parts[2])) {
+        if (!isset($parts[1], $parts[2])) {
             return null;
         }
 

@@ -71,8 +71,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])
@@ -131,7 +129,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function() {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(
                     self::DEFAULT_ENABLED,
@@ -221,12 +219,9 @@ class ConfigurationProvider extends AbstractConfigurationProvider
         if ($config instanceof ConfigurationInterface) {
             return $config;
         } elseif (is_array($config) && isset($config['enabled'])) {
-            $client_id = isset($config['client_id']) ? $config['client_id']
-                : self::DEFAULT_CLIENT_ID;
-            $host = isset($config['host']) ? $config['host']
-                : self::DEFAULT_HOST;
-            $port = isset($config['port']) ? $config['port']
-                : self::DEFAULT_PORT;
+            $client_id = $config['client_id'] ?? self::DEFAULT_CLIENT_ID;
+            $host = $config['host'] ?? self::DEFAULT_HOST;
+            $port = $config['port'] ?? self::DEFAULT_PORT;
             return new Configuration($config['enabled'], $host, $port, $client_id);
         }
 

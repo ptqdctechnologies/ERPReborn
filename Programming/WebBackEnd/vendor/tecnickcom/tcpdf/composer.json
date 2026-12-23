@@ -27,17 +27,16 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "ext-curl": "*",
-        "tecnickcom/tc-lib-pdf": "^8.93"
+        "tecnickcom/tc-lib-pdf": "~8.95.1"
     },
     "require-dev": {
-        "carthage-software/mago": "1.65.1",
-        "pdepend/pdepend": "^3.1",
-        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.5"
+        "carthage-software/mago": "1.68.0",
+        "pdepend/pdepend": "~3.1.0",
+        "phpunit/phpunit": "~12.5.50 || ~13.5.4"
     },
     "suggest": {
-        "tecnickcom/tc-lib-pdf": "Modern replacement for TCPDF for new projects.",
         "ext-gd": "Enables additional image handling in some workflows.",
         "ext-imagick": "Enables additional image format support when available.",
         "ext-zlib": "Recommended for compressed streams and related features."

@@ -82,9 +82,7 @@ class RetryMiddleware
             $error = null
         ) use ($maxRetries, $extraConfig) {
             // Allow command-level options to override this value
-            $maxRetries = null !== $command['@retries'] ?
-                $command['@retries']
-                : $maxRetries;
+            $maxRetries = $command['@retries'] ?? $maxRetries;
 
             $isRetryable = self::isRetryable(
                 $result,
@@ -174,7 +172,6 @@ class RetryMiddleware
     }
 
     /**
-     * @param CommandInterface $command
      * @param RequestInterface $request
      *
      * @return PromiseInterface

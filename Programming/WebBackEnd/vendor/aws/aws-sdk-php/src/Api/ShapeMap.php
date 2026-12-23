@@ -83,8 +83,12 @@ class ShapeMap implements \ArrayAccess
         $shapeDefinition = $this->definitions[$shape];
         $definition = $shapeRef + $shapeDefinition;
         // Property to know whether the locationName was set at member level
-        // or the structure level.
-        if (isset($shapeDefinition['locationName'])) {
+        // or the structure level. A locationName on the member reference
+        // takes precedence, so the flag is set only when the reference has
+        // none of its own.
+        if (isset($shapeDefinition['locationName'])
+            && !isset($shapeRef['locationName'])
+        ) {
             $definition['locationNameAtStructureLevel'] = true;
         }
 
@@ -102,27 +106,17 @@ class ShapeMap implements \ArrayAccess
         return $result;
     }
 
-    /**
-     * @param mixed $offset
-     * @return bool
-     */
     public function offsetExists(mixed $offset): bool
     {
         return isset($this->definitions[$offset]);
     }
 
-    /**
-     * @param mixed $offset
-     * @return mixed
-     */
     public function offsetGet(mixed $offset): mixed
     {
         return $this->definitions[$offset] ?? null;
     }
 
     /**
-     * @param mixed $offset
-     * @param mixed $value
      * @throws \BadMethodCallException
      */
     public function offsetSet(mixed $offset, mixed $value): void
@@ -133,7 +127,6 @@ class ShapeMap implements \ArrayAccess
     }
 
     /**
-     * @param mixed $offset
      * @throws \BadMethodCallException
      */
     public function offsetUnset(mixed $offset): void

@@ -97,7 +97,7 @@ class EcsCredentialProvider
                             'proxy' => '',
                             'headers' => $headers,
                         ]
-                    )->then(function (ResponseInterface $response) {
+                    )->then(function (ResponseInterface $response): Credentials {
                         $result = $this->decodeResult((string)$response->getBody());
                         if (!isset($result['AccountId']) && isset($result['RoleArn'])) {
                             try {
@@ -116,7 +116,7 @@ class EcsCredentialProvider
                             $result['AccountId'] ?? null,
                             CredentialSources::ECS
                         );
-                    })->otherwise(function ($reason) {
+                    })->otherwise(function ($reason): void {
                         $connectionError = is_array($reason) && !empty($reason['connection_error']);
                         $exception = is_array($reason) ? ($reason['exception'] ?? null) : $reason;
                         $isRetryable = $connectionError
@@ -145,8 +145,6 @@ class EcsCredentialProvider
 
     /**
      * Returns the number of attempts that have been done.
-     *
-     * @return int
      */
     public function getAttempts(): int
     {
@@ -277,8 +275,6 @@ class EcsCredentialProvider
     /**
      * Determines whether or not a given request URI is a valid
      * container credential request URI.
-     *
-     * @param $uri
      *
      * @return bool
      */

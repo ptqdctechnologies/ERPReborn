@@ -85,7 +85,7 @@ class TraceMiddleware
     {
         $this->prevOutput = $this->prevInput = [];
 
-        return function (callable $next) use ($step, $name) {
+        return function (callable $next) use ($step, $name): \Closure {
             return function (
                 CommandInterface $command,
                 $request = null
@@ -120,7 +120,7 @@ class TraceMiddleware
                         ]);
                         return $value;
                     },
-                    function ($reason) use ($step, $name, $start, $command) {
+                    function ($reason) use ($step, $name, $start, $command): RejectedPromise {
                         $this->flushHttpDebug($command);
                         $this->stepOutput($start, [
                             'step'   => $step,
@@ -156,8 +156,8 @@ class TraceMiddleware
     {
         $changes = [];
         foreach ($keys as $key) {
-            $av = isset($a[$key]) ? $a[$key] : null;
-            $bv = isset($b[$key]) ? $b[$key] : null;
+            $av = $a[$key] ?? null;
+            $bv = $b[$key] ?? null;
             $this->compareArray($av, $bv, $key, $changes);
         }
         $str = "\n{$title} step {$b['step']}, name '{$b['name']}'";

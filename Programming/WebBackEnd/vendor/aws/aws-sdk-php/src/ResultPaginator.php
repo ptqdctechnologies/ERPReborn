@@ -30,10 +30,7 @@ class ResultPaginator implements \Iterator
     private $requestCount = 0;
 
     /**
-     * @param AwsClientInterface $client
      * @param string             $operation
-     * @param array              $args
-     * @param array              $config
      */
     public function __construct(
         AwsClientInterface $client,
@@ -108,7 +105,7 @@ class ResultPaginator implements \Iterator
     public function search($expression)
     {
         // Apply JMESPath expression on each result, but as a flat sequence.
-        return flatmap($this, function (Result $result) use ($expression) {
+        return flatmap($this, function (Result $result) use ($expression): array {
             return (array) $result->search($expression);
         });
     }

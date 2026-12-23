@@ -19,6 +19,7 @@ class TcpdfComposerLayoutTest extends TcpdfTestCase
     private string $scratch = '';
 
     /** @throws \Random\RandomException */
+    #[\Override]
     protected function setUp(): void
     {
         $root = dirname(__DIR__);
@@ -37,6 +38,7 @@ class TcpdfComposerLayoutTest extends TcpdfTestCase
         file_put_contents($this->scratch . '/public/run.php', self::script());
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         if ($this->scratch !== '' && is_dir($this->scratch)) {
@@ -132,8 +134,8 @@ class TcpdfComposerLayoutTest extends TcpdfTestCase
         $pipes = [];
         $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $this->scratch . '/public');
         $this->assertIsResource($proc);
-        $outPipe = $pipes[1] ?? null;
-        $errPipe = $pipes[2] ?? null;
+        $outPipe = $pipes[1];
+        $errPipe = $pipes[2];
         $this->assertIsResource($outPipe);
         $this->assertIsResource($errPipe);
         $stdout = (string) stream_get_contents($outPipe);

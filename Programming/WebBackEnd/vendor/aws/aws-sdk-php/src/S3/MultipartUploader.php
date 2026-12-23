@@ -102,7 +102,7 @@ class MultipartUploader extends AbstractUploader
 
         // Apply custom params to UploadPart data
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
         foreach ($params as $k => $v) {
             $data[$k] = $v;
         }
@@ -174,7 +174,7 @@ class MultipartUploader extends AbstractUploader
     {
         // Decorate source with a hashing stream
         $hash = new PhpHash('sha256');
-        return new HashingStream($stream, $hash, function ($result) use (&$data) {
+        return new HashingStream($stream, $hash, function ($result) use (&$data): void {
             $data['ContentSHA256'] = bin2hex($result);
         });
     }

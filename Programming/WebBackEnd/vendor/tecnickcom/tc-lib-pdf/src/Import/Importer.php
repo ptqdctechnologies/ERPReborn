@@ -183,6 +183,7 @@ class Importer implements ImporterInterface
      *
      * @return array<int, string>
      */
+    #[\Override]
     public function getWarnings(): array
     {
         return $this->warnings;
@@ -317,6 +318,7 @@ class Importer implements ImporterInterface
      *                                         any limit is reached with 'strict_limits'.
      * @throws ImportUnsupportedFeatureException If the source is encrypted.
      */
+    #[\Override]
     public function setImportSourceFile(string $path, array $cfg = []): string
     {
         // A path outside the allowlist is reported as not found, so the error
@@ -354,6 +356,7 @@ class Importer implements ImporterInterface
      *                                         any limit is reached with 'strict_limits'.
      * @throws ImportUnsupportedFeatureException If the source is encrypted.
      */
+    #[\Override]
     public function setImportSourceData(string $data, array $cfg = []): string
     {
         $doc = new SourceDocument($data, $cfg);
@@ -398,6 +401,7 @@ class Importer implements ImporterInterface
      * @throws ImportSourceNotFoundException If the source ID is not registered.
      * @throws ImportCorruptedSourceException If the page tree is malformed.
      */
+    #[\Override]
     public function getSourcePageCount(string $sourceId): int
     {
         return \count($this->getPageIndex($sourceId));
@@ -419,6 +423,7 @@ class Importer implements ImporterInterface
      * @throws ImportUnsupportedFeatureException If an unsupported feature is encountered.
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      */
+    #[\Override]
     public function importPage(string $sourceId, int $pageNum, array $options = []): PageTemplateInterface
     {
         $useBox = \is_string($options['box'] ?? null) ? $options['box'] : 'CropBox';
@@ -450,6 +455,16 @@ class Importer implements ImporterInterface
         $this->checkImportedFonts($resolved['resources'], $src, $pageNum);
 
         $box = $this->selectBox($resolved, $useBox);
+        if ($box[2] <= $box[0] || $box[3] <= $box[1]) {
+            $box = $this->selectBox($resolved, 'MediaBox');
+            $this->addWarning(
+                'The /'
+                . $useBox
+                . ' of the imported page '
+                . $pageNum
+                . ' has no area inside the /MediaBox: the /MediaBox is used',
+            );
+        }
         $rotate = $respectRotation ? $resolved['rotate'] : 0;
         $map = $this->objectMaps[$sourceId] ?? null;
         if (!$map instanceof ObjectMap) {
@@ -489,8 +504,10 @@ class Importer implements ImporterInterface
             $bboxH = $rawW;
         }
 
-        $matrix = $this->rotationMatrix($rotate, $rawW, $rawH);
-        $matrixStr = \implode(' ', $matrix);
+        $matrixStr = \implode(' ', \array_map(
+            static fn(float $val): string => \sprintf('%F', $val + 0.0),
+            $this->formMatrix($box, $rotate),
+        ));
 
         // Serialize the Form XObject: the content is filtered first and encrypted last.
         [$streamBytes, $streamFilter] = $this->getFormContentStream($contentStream['bytes'], $contentStream['filter']);
@@ -568,6 +585,7 @@ class Importer implements ImporterInterface
      * @throws ImportUnsupportedFeatureException If an unsupported feature is encountered.
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      */
+    #[\Override]
     public function importPages(string $sourceId, ?array $range = null, array $options = []): array
     {
         $total = $this->getSourcePageCount($sourceId);
@@ -604,6 +622,7 @@ class Importer implements ImporterInterface
      *
      * @return string Serialized PDF object bytes.
      */
+    #[\Override]
     public function getOutImportedObjects(): string
     {
         $out = '';
@@ -619,6 +638,7 @@ class Importer implements ImporterInterface
      * Release parser memory and cached resources.
      * Should be called after getOutImportedObjects() completes.
      */
+    #[\Override]
     public function cleanUp(): void
     {
         $this->sources = [];
@@ -719,29 +739,30 @@ class Importer implements ImporterInterface
     }
 
     /**
-     * Compute the CTM matrix for a given rotation angle (0/90/180/270).
+     * Compute the form matrix that maps the page box onto [0 0 W H], or onto
+     * [0 0 H W] for a quarter turn, rotated clockwise by the page rotation.
      *
-     * Rotation matrix
-     * 0:   [ 1  0  0  1  0  0]
-     * 90:  [ 0 -1  1  0  0  W]
-     * 180: [-1  0  0 -1  W  H]
-     * 270: [ 0  1 -1  0  H  0]
+     * Form matrix for the box [x0 y0 x1 y1], W = x1 - x0, H = y1 - y0
+     * 0:   [ 1  0  0  1  -x0     -y0   ]
+     * 90:  [ 0 -1  1  0  -y0     x0 + W]
+     * 180: [-1  0  0 -1  x0 + W  y0 + H]
+     * 270: [ 0  1 -1  0  y0 + H  -x0   ]
      *
-     * @param int   $rotate Page rotation in degrees.
-     * @param float $wid    Page width in points.
-     * @param float $hgt    Page height in points.
+     * @param array{0: float, 1: float, 2: float, 3: float} $box    Page box as [x0, y0, x1, y1] in points.
+     * @param int                                           $rotate Page rotation in degrees.
      *
-     * @return array<int, float> Six-element CTM array [a, b, c, d, e, f].
+     * @return array{0: float, 1: float, 2: float, 3: float, 4: float, 5: float} Matrix [a, b, c, d, e, f].
      */
-    private function rotationMatrix(int $rotate, float $wid, float $hgt): array
+    private function formMatrix(array $box, int $rotate): array
     {
+        [$xMin, $yMin, $xMax, $yMax] = $box;
         $normRotate = (($rotate % 360) + 360) % 360;
 
         return match ($normRotate) {
-            90 => [0.0, -1.0, 1.0, 0.0, 0.0, $wid],
-            180 => [-1.0, 0.0, 0.0, -1.0, $wid, $hgt],
-            270 => [0.0, 1.0, -1.0, 0.0, $hgt, 0.0],
-            default => [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+            90 => [0.0, -1.0, 1.0, 0.0, -$yMin, $xMax],
+            180 => [-1.0, 0.0, 0.0, -1.0, $xMax, $yMax],
+            270 => [0.0, 1.0, -1.0, 0.0, $yMax, -$xMin],
+            default => [1.0, 0.0, 0.0, 1.0, -$xMin, -$yMin],
         };
     }
 }

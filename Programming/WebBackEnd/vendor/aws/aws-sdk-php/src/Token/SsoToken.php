@@ -108,22 +108,18 @@ class SsoToken extends Token
 
     /**
      * Creates an instance of SsoToken from a token data.
-     *
-     * @param $tokenData
-     *
-     * @return SsoToken
      */
     public static function fromTokenData($tokenData): SsoToken
     {
         return new SsoToken(
             $tokenData['accessToken'],
             \strtotime($tokenData['expiresAt']),
-            isset($tokenData['refreshToken']) ? $tokenData['refreshToken'] : null,
-            isset($tokenData['clientId']) ? $tokenData['clientId'] : null,
-            isset($tokenData['clientSecret']) ? $tokenData['clientSecret'] : null,
-            isset($tokenData['registrationExpiresAt']) ? $tokenData['registrationExpiresAt'] : null,
-            isset($tokenData['region']) ? $tokenData['region'] : null,
-            isset($tokenData['startUrl']) ? $tokenData['startUrl'] : null
+            $tokenData['refreshToken'] ?? null,
+            $tokenData['clientId'] ?? null,
+            $tokenData['clientSecret'] ?? null,
+            $tokenData['registrationExpiresAt'] ?? null,
+            $tokenData['region'] ?? null,
+            $tokenData['startUrl'] ?? null
         );
     }
 }
