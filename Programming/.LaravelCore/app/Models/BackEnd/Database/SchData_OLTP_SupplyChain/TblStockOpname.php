@@ -56,7 +56,8 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
         |      ▪ (int)    varSysBaseCurrency_RefID ► System Base Currency Reference ID                                             |
         |        ----------------------------------------                                                                          |
         |      ▪ (string) varDocumentDateTimeTZ ► Document DateTimeTZ                                                              |
-        |      ▪ (string) varType ► Type                                                                                     |
+        |      ▪ (int) varRequesterWorkerJobsPosition_RefID ► Requester                                                            |
+        |      ▪ (string) varType ► Type                                                                                           |
         |        ----------------------------------------                                                                          |
         |      ▪ (array)  varAdditionalData ► Additional Data                                                                      |
         | ▪ Output Variable :                                                                                                      |
@@ -72,6 +73,7 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
             int $varSysBranch_RefID = null,
             $varSysBaseCurrency_RefID = null,
             string $varDocumentDateTimeTZ = null,
+            int $varRequesterWorkerJobsPosition_RefID = null,
             string $varType = null,
             array $varAdditionalData = []
         ) {
@@ -93,6 +95,7 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
                             [$varSysBaseCurrency_RefID, 'bigint'],
 
                             [$varDocumentDateTimeTZ, 'timestamptz'],
+                            [$varRequesterWorkerJobsPosition_RefID, 'bigint'],
                             [$varType, 'varchar'],
 
                             [
@@ -133,7 +136,8 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
         |      ▪ (int)    varSysBaseCurrency_RefID ► System Base Currency Reference ID                                             |
         |        ----------------------------------------                                                                          |
         |      ▪ (string) varDocumentDateTimeTZ ► Document DateTimeTZ                                                              |
-        |      ▪ (string) varType ► Type                                                                                     |
+        |      ▪ (int) varRequesterWorkerJobsPosition_RefID ► Requester                                                            |
+        |      ▪ (string) varType ► Type                                                                                           |
         |        ----------------------------------------                                                                          |
         |      ▪ (array)  varAdditionalData ► Additional Data                                                                      |
         | ▪ Output Variable :                                                                                                      |
@@ -150,6 +154,7 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
             int $varSysBranch_RefID = null,
             $varSysBaseCurrency_RefID = null,
             string $varDocumentDateTimeTZ = null,
+            int $varRequesterWorkerJobsPosition_RefID = null,
             string $varType = null,
             array $varAdditionalData = []
         ) {
@@ -171,6 +176,7 @@ namespace App\Models\Database\SchData_OLTP_SupplyChain {
                             [$varSysBaseCurrency_RefID, 'bigint'],
 
                             [$varDocumentDateTimeTZ, 'timestamptz'],
+                            [$varRequesterWorkerJobsPosition_RefID, 'bigint'],
                             [$varType, 'varchar'],
 
                             [

@@ -21,7 +21,7 @@
                 @include('Inventory.StockOpname.Functions.Menu.index')
 
                 <!-- CONTENT -->
-                <div class="card">
+                <div class="card d-none">
                     <div class="tab-content px-3 pt-4 pb-2" id="nav-tabContent">
                         <div class="row">
                             <div class="col-12">

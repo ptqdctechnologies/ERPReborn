@@ -189,4 +189,68 @@ class StockOpnameController extends Controller
     public function destroy($id)
     {
     }
+
+    public function summary()
+    {
+        $documentTypeRefID = $this->GetBusinessDocumentsTypeFromRedis('Stock Opname Form');
+        $sessionOrganizationalDepartmentName = Session::get('SessionOrganizationalDepartmentName');
+        $sessionOrganizationalJobPositionName = Session::get('SessionOrganizationalJobPositionName');
+
+        $compact = [
+            'documentTypeRefID' => $documentTypeRefID,
+            'sessionOrganizationalDepartmentName' => $sessionOrganizationalDepartmentName,
+            'sessionOrganizationalJobPositionName' => $sessionOrganizationalJobPositionName
+        ];
+
+        return view('Inventory.StockOpname.Reports.summary', $compact);
+    }
+
+    public function summaryStore(Request $request)
+    {
+        try {
+            $limit = $request->input('length', 10);
+            $offset = $request->input('start', 0);
+            $draw = $request->input('draw');
+            $search = $request->input('search.value');
+
+            $type = $request->input('type');
+            $warehouseRefID = $request->input('warehouse_RefID');
+            $date = $request->input('stockOpnameDate');
+
+            $response = $this->stockOpnameService->summary([
+                'type' => $type,
+                'warehouseRefID' => $warehouseRefID,
+                'stockOpnameDate' => $date,
+                'limit' => $limit,
+                'offset' => $offset
+            ]);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Stock Opname Summary Report');
+            }
+
+            $totalRecords = $response['data']['data']['totalRecords'] ?? $response['data']['rowCount'];
+
+            $compact = [
+                'status' => $response['metadata']['HTTPStatusCode'],
+                'data' => $response['data']['data']['items'],
+                'draw' => intval($draw),
+                'recordsTotal' => $totalRecords,
+                'recordsFiltered' => $totalRecords
+            ];
+
+            return response()->json($compact);
+        } catch (\Throwable $th) {
+            Log::error("Report Stock Opname Summary Store Function Error:" . $th->getMessage());
+
+            $compact = [
+                'status' => 500,
+                'message' => $th->getMessage()
+            ];
+
+            return response()->json($compact);
+        }
+
+        return response()->json($request->all());
+    }
 }

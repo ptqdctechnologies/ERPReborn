@@ -45,7 +45,8 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                     //-----[ DATA ]-----( START )-----
                     [
                         'entities' => [
-                            "documentDateTimeTZ" => date('Y-m-d'),
+                            "documentDateTimeTZ" => '2026-12-18',
+                            "requesterWorkerJobsPosition_RefID" => 164000000000561,
                             "type" => 'ALL',
                             "additionalData" => [
                                 "itemList" => [
