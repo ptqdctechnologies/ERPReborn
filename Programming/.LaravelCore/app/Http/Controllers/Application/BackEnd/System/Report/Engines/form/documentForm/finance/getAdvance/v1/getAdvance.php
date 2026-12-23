@@ -61,7 +61,7 @@ namespace App\Http\Controllers\Application\BackEnd\System\Report\Engines\form\do
             try {
                 $varSysDataProcess =
                     \App\Helpers\ZhtHelper\Logger\Helper_SystemLog::setLogOutputMethodProcessHeader($varUserSession, __CLASS__, __FUNCTION__,
-                        'Get Report Form - Advance Document Form (version 1)'
+                        'Get Report Form - Document Form - Advance (version 1)'
                         );
 
                 try {
@@ -71,16 +71,26 @@ namespace App\Http\Controllers\Application\BackEnd\System\Report\Engines\form\do
                             \App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getEngineDataSend_DataRead(
                                 $varUserSession,
                                 (new \App\Models\Database\SchData_OLTP_Finance\General())->getReport_Form_DocumentForm_Advance(
-                                    $varUserSession, 
-                                    (\App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getUserLoginSessionEntityByAPIWebToken($varUserSession))['branchID'],
+                                    //-----[ System Parameter ]-----------------------------------------------------( START POINT )-----
+                                        //---► userSession
+                                            $varUserSession,
+                                        //---► branchID
+                                            (\App\Helpers\ZhtHelper\System\BackEnd\Helper_API::getUserLoginSessionEntityByAPIWebToken(
+                                                $varUserSession
+                                                )
+                                            )['branchID'],
+                                    //-----[ System Parameter ]-----------------------------------------------------(  END POINT  )-----
 
-                                    $varData['parameter']['recordID']
+                                    //-----[ Data Parameter ]-------------------------------------------------------( START POINT )-----
+                                        $varData['parameter']['recordID']
+                                    //-----[ Data Parameter ]-------------------------------------------------------(  END POINT  )-----
                                     ),
                                 FALSE
                                 )
                             ))
                             {
-                            throw new \Exception();
+                            throw
+                                new \Exception();
                             }
 
                         $varReturn =
