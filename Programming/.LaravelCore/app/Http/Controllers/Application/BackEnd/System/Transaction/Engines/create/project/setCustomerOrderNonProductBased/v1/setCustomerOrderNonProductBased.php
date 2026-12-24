@@ -74,10 +74,11 @@ namespace App\Http\Controllers\Application\BackEnd\System\Transaction\Engines\cr
                                     'items' => [
                                             [
                                             'entities' => [
+                                                'underlyingDetail_RefID' => $varData['entities']['underlyingDetail_RefID'],
                                                 'projectSectionItem_RefID' => $varData['entities']['projectSectionItem_RefID'],
                                                 'workStructure_RefID' => null,
                                                 'product_RefID' => 88000000000001,
-                                                'customerProductName' => $varData['entities']['name'],
+                                                'customerProductName' => null,
                                                 'quantity' => 1.00,
                                                 'quantityUnit_RefID' => 73000000000002,
                                                 'customerQuantityUnitName' => null,
@@ -137,6 +138,7 @@ dd (
                                     $varData['entities']['documentDateTimeTZ'],
                                     $varData['entities']['log_FileUpload_Pointer_RefID'],
                                     $varData['entities']['requesterWorkerJobsPosition_RefID'],
+                                    $varData['entities']['name'],
                                     $varData['entities']['remarks'],
 
                                     (\App\Helpers\ZhtHelper\General\Helper_Array::isKeyExist(

@@ -20,8 +20,8 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
         | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGateway        |
         |                     ► http://172.28.0.4/transaction.update.project.setCustomerOrderProductBased.v1_throughAPIGateway     |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0000.0000000                                                                                       |
-        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Version         : 1.0000.0000001                                                                                       |
+        | ▪ Last Update     : 2026-12-24                                                                                           |
         | ▪ Creation Date   : 2026-12-22                                                                                           |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
@@ -50,6 +50,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                             "documentDateTimeTZ" => '2022-03-07',
                             "log_FileUpload_Pointer_RefID" => 91000000000001,
                             "requesterWorkerJobsPosition_RefID" => 164000000000497,
+                            "name" => 'My Name Rev',
                             "remarks" => 'My Remarks Rev',
                             "additionalData" => [
                                 "itemList" => [
@@ -57,6 +58,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             [
                                             "recordID" => 320000000000001,
                                             "entities" => [
+                                                "underlyingDetail_RefID" => null,
 						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000083,
@@ -73,6 +75,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             [
                                             "recordID" => 320000000000002,
                                             "entities" => [
+                                                "underlyingDetail_RefID" => null,
 						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000302,

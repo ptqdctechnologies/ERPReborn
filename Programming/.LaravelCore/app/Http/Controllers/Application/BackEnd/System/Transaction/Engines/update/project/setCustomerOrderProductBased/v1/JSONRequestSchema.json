@@ -57,6 +57,11 @@
                         "minimum": 1,
                         "maximum": 9223372036854775807 
                         },
+                    "name": {
+                        "type": [ "string", "null" ],
+                        "minLength": 1,
+                        "maxLength": 256
+                        },
                     "remarks": {
                         "type": [ "string", "null" ],
                         "minLength": 1,
@@ -84,6 +89,11 @@
                                                         "entities": {
                                                             "type": "object",
                                                             "properties": {
+                                                                "underlyingDetail_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
                                                                 "projectSectionItem_RefID": {
                                                                     "type": [ "integer", "null" ],
                                                                     "minimum": 1,
@@ -138,6 +148,7 @@
                                                                     }
                                                                 },
                                                             "required": [
+                                                                "underlyingDetail_RefID",
                                                                 "projectSectionItem_RefID",
                                                                 "workStructure_RefID",
                                                                 "product_RefID",
@@ -175,6 +186,7 @@
                     "documentDateTimeTZ",
                     "log_FileUpload_Pointer_RefID",
                     "requesterWorkerJobsPosition_RefID",
+                    "name",
                     "remarks"
                     ]    
                 }
