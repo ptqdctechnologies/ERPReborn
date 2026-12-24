@@ -40,19 +40,19 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\rep
                 [
                 'parameter' => [
                     'CombinedBudgetCode' => 'Q000062',
-                    // 'CombinedBudgetSectionCode' => '235',
+                    'CombinedBudgetSectionCode' => '235',
                     'RequesterWorkerJobsPosition_RefID' => 164000000000497,
                     'StartDate' => '2020-01-01',
-                    'EndDate' => '2026-12-23',
+                    'EndDate' => '2026-12-24',
                     'Advance_RefID' => 76000000000965,
-                    // 'AdvanceSettlement_RefID' => 203000000000005,
+                    'AdvanceSettlement_RefID' => 203000000000127,
                     // 'CombinedBudgetCode' => NULL,
-                    'CombinedBudgetSectionCode' => NULL,
+                    // 'CombinedBudgetSectionCode' => NULL,
                     // 'RequesterWorkerJobsPosition_RefID' => NULL,     // ARF Requester
                     // 'StartDate' => NULL,
                     // 'EndDate' => NULL,
                     // 'Advance_RefID' => NULL,
-                    'AdvanceSettlement_RefID' => NULL,
+                    // 'AdvanceSettlement_RefID' => NULL,
                     ],
                 'SQLStatement' => [
                     'paging' => [
