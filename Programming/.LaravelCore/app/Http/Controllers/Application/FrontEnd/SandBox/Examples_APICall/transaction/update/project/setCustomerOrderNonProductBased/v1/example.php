@@ -4,8 +4,8 @@
 +----------------------------------------------------------------------------------------------------------------------------------+
 | ▪ Category    : Example - API Call Controller                                                                                    |
 | ▪ Name Space  : \App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\transaction\update\project                   |
-|                 \setCustomerOrderNonProductBased\v1                                                                                 |
-| ▪ API Key     : transaction.update.project.setCustomerOrderNonProductBased                                                          |
+|                 \setCustomerOrderNonProductBased\v1                                                                              |
+| ▪ API Key     : transaction.update.project.setCustomerOrderNonProductBased                                                       |
 | ▪ API Version : 1                                                                                                                |
 |                                                                                                                                  |
 | ▪ Copyleft 🄯 2026 Zheta (teguhpjs@gmail.com)                                                                                     |
@@ -17,11 +17,11 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
         {
         /*
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setCustomerOrderNonProductBased.v1_throughAPIGateway        |
-        |                     ► http://172.28.0.4/transaction.update.project.setCustomerOrderNonProductBased.v1_throughAPIGateway     |
+        | ▪ Call URL        : http(s)://<HOST>/transaction.update.project.setCustomerOrderNonProductBased.v1_throughAPIGateway     |
+        |                     ► http://172.28.0.4/transaction.update.project.setCustomerOrderNonProductBased.v1_throughAPIGateway  |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0000.0000000                                                                                       |
-        | ▪ Last Update     : 2026-12-22                                                                                           |
+        | ▪ Version         : 1.0000.0000001                                                                                       |
+        | ▪ Last Update     : 2026-12-24                                                                                           |
         | ▪ Creation Date   : 2026-12-22                                                                                           |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
@@ -50,8 +50,9 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                             "documentDateTimeTZ" => '2022-03-07',
                             "log_FileUpload_Pointer_RefID" => 91000000000001,
                             "requesterWorkerJobsPosition_RefID" => 164000000000497,
+                            "name" => 'My Name Rev',
+                            "underlyingDetail_RefID" => null,
                             "projectSectionItem_RefID" => 143000000000305,
-                            "name" => 'Name 1 Rev',
                             "productUnitPriceCurrency_RefID" => 62000000000001,
                             "productUnitPriceCurrencyValue" => 1500000.00,
                             "productUnitPriceCurrencyExchangeRate" => 1.00,

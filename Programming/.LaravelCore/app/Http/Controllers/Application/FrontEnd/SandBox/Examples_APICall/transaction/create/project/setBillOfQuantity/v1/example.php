@@ -20,9 +20,9 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
         | ▪ Call URL        : http(s)://<HOST>/transaction.create.project.setBillOfQuantity.v1_throughAPIGateway                   |
         |                     ► http://172.28.0.4/transaction.create.project.setBillOfQuantity.v1_throughAPIGateway                |
         +--------------------------------------------------------------------------------------------------------------------------+
-        | ▪ Version         : 1.0001.0000000                                                                                       |
-        | ▪ Last Update     : 2026-11-26                                                                                           |
-        | ▪ Creation Date   : 2026-11-26                                                                                           |
+        | ▪ Version         : 1.0001.0000001                                                                                       |
+        | ▪ Last Update     : 2026-12-24                                                                                           |
+        | ▪ Creation Date   : 2026-12-23                                                                                           |
         +--------------------------------------------------------------------------------------------------------------------------+
         */
         public function throughAPIGateway($varAPIWebToken)
@@ -55,6 +55,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                     "items" => [
                                             [
                                             "entities" => [
+                                                "underlyingDetail_RefID" => null,
 						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000083,
@@ -68,6 +69,7 @@ namespace App\Http\Controllers\Application\FrontEnd\SandBox\Examples_APICall\tra
                                             ],
                                             [
                                             "entities" => [
+                                                "underlyingDetail_RefID" => null,
 						"projectSectionItem_RefID" => 143000000000305,
 						"workStructure_RefID" => null,
 						"product_RefID" => 88000000000302,

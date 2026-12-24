@@ -57,15 +57,20 @@
                         "minimum": 1,
                         "maximum": 9223372036854775807 
                         },
-                    "projectSectionItem_RefID": {
+                    "name": {
+                        "type": [ "string", "null" ],
+                        "minLength": 1,
+                        "maxLength": 256
+                        },
+                    "underlyingDetail_RefID": {
                         "type": [ "integer", "null" ],
                         "minimum": 1,
                         "maximum": 9223372036854775807
                         },
-                    "name": {
-                        "type": [ "string", "null" ],
-                        "minLength": 1,
-                        "maxLength": 128
+                    "projectSectionItem_RefID": {
+                        "type": [ "integer", "null" ],
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
                         },
                     "productUnitPriceCurrency_RefID": {
                         "type": [ "integer", "null" ],
@@ -90,8 +95,9 @@
                     "documentDateTimeTZ",
                     "log_FileUpload_Pointer_RefID",
                     "requesterWorkerJobsPosition_RefID",
-                    "projectSectionItem_RefID",
                     "name",
+                    "underlyingDetail_RefID",
+                    "projectSectionItem_RefID",
                     "productUnitPriceCurrency_RefID",
                     "productUnitPriceCurrencyValue",
                     "productUnitPriceCurrencyExchangeRate",
