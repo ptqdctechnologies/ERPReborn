@@ -2,7 +2,10 @@
 @section('main')
     @include('Partials.navbar')
     @include('Partials.sidebar')
+    @include('getFunction.getCurrencies')
     @include('getFunction.getPurchaseOrder')
+    @include('getFunction.getChartOfAccount')
+    @include('getFunction.getPaymentTransfer')
 
     <div class="content-wrapper">
         <section class="content">

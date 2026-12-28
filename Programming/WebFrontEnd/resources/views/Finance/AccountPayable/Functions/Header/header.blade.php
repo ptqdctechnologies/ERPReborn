@@ -31,7 +31,7 @@
             </span>
 
             <!-- VAT NUMBER -->
-            <span>
+            <span class="vat-components" style="display: none;">
                 @include('Components.Forms.vatNumber')
             </span>
 

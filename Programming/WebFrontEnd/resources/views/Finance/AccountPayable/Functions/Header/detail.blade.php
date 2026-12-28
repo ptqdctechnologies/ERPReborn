@@ -62,17 +62,17 @@
             </div>
         </div>
         <div class="col" style="margin-right: 20px; font-size: 0.77rem; color: #212529; font-weight: 600;">
-            <div id="account_payable_details_total" class="col text-right" style="margin-bottom: 0.6rem;">
-                Total Tax Based: 0.00
+            <div class="col text-right" style="margin-bottom: 0.6rem;">
+                Total Tax Based: <span id="account_payable_details_total">0.00</span>
             </div>
-            <div id="account_payable_details_total_vat" class="col text-right" style="margin-bottom: 0.6rem;">
-                Total VAT: 0.00
+            <div class="col text-right" style="margin-bottom: 0.6rem;">
+                Total VAT: <span id="account_payable_details_total_vat">0.00</span>
             </div>
-            <div id="account_payable_details_total_wht" class="col text-right" style="margin-bottom: 0.6rem;">
-                Total WHT: 0.00
+            <div class="col text-right" style="margin-bottom: 0.6rem;">
+                Total WHT: <span id="account_payable_details_total_wht">0.00</span>
             </div>
-            <div id="account_payable_details_total_deduction" class="col text-right" style="margin-bottom: 0.6rem;">
-                Total Deduction: 0.00
+            <div class="col text-right" style="margin-bottom: 0.6rem;">
+                Total Deduction: <span id="account_payable_details_total_deduction">0.00</span>
             </div>
         </div>
     </div>
@@ -82,8 +82,8 @@
     <div class="row">
         <div class="col"></div>
         <div class="col" style="margin-right: 20px; font-size: 0.77rem; color: #212529; font-weight: 600;">
-            <div id="account_payable_details_grand_total" class="col text-right" style="margin-top: 0.6rem;">
-                Grand Total: 0.00
+            <div class="col text-right" style="margin-top: 0.6rem;">
+                Grand Total: <span id="account_payable_details_grand_total">0.00</span>
             </div>
         </div>
     </div>

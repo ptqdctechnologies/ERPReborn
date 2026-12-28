@@ -6,7 +6,7 @@
     <div class="col-5 d-flex">
         <div>
             <span id="payment_to_container" class="input-group-text form-control" data-toggle="modal"
-                data-target="<?= isset($payment_to['preview']) ? '' : '#payment_to_modal'; ?>"
+                data-target="<?= isset($payment_to['preview']) ? '' : '#myGetPaymentTransfer'; ?>"
                 style="border-radius: 0; cursor: <?= isset($payment_to['preview']) ? 'not-allowed' : 'pointer'; ?>;">
                 <i id="payment_to_icon" class="fas fa-gift"></i>
 
@@ -18,15 +18,15 @@
         <div style="flex: 100%;">
             <div class="input-group">
                 <input type="text" id="payment_to_preview" class="form-control"
-                    value="<?= isset($budget['preview']) ? $budget['preview'] : ''; ?>"
-                    style="border-radius:0; background-color: <?= isset($budget['preview']) ? '#e9ecef' : '#fff' ?>;"
-                    readonly />
+                    value="<?= isset($payment_to['preview']) ? $payment_to['preview'] : ''; ?>"
+                    style="border-radius:0; background-color: <?= isset($payment_to['preview']) ? '#e9ecef' : '#fff' ?>;"
+                    disabled />
                 <input type="hidden" class="form-control" id="payment_to_id" name="payment_to_id"
-                    value="<?= isset($budget['id']) ? $budget['id'] : ''; ?>" />
+                    value="<?= isset($payment_to['id']) ? $payment_to['id'] : ''; ?>" />
                 <input type="hidden" class="form-control" id="payment_to_name" name="payment_to_name"
-                    value="<?= isset($budget['name']) ? $budget['name'] : ''; ?>" />
+                    value="<?= isset($payment_to['name']) ? $payment_to['name'] : ''; ?>" />
                 <input type="hidden" class="form-control" id="payment_to_code" name="payment_to_code"
-                    value="<?= isset($budget['code']) ? $budget['code'] : ''; ?>" />
+                    value="<?= isset($payment_to['code']) ? $payment_to['code'] : ''; ?>" />
             </div>
         </div>
     </div>
