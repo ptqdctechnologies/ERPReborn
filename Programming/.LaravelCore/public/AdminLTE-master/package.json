@@ -149,6 +149,6 @@
     "stylelint": "^17.16.0",
     "stylelint-config-twbs-bootstrap": "^16.1.0",
     "terser": "^4.8.0",
-    "vnu-jar": "^20.6.30"
+    "vnu-jar": "^26.12.22"
   }
 }
