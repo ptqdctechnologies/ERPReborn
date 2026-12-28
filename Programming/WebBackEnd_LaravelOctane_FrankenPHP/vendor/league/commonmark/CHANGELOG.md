@@ -6,6 +6,55 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+## [2.11.5] - 2026-12-25
+
+### Changed
+- Text in a footnote whose first indented line has eight or more spaces is now a code block, as on GitHub; indent it by four spaces to keep it a paragraph (#1253)
+
+### Fixed
+- Fixed `<search>` not being recognized as the start of an HTML block in all the places CommonMark 0.31 allows it, and `<source>` still interrupting a paragraph; the tag list change announced in 2.5.3 had missed the regex used for parsing (#1252)
+- Fixed footnotes losing characters from the start of a line when their first indented line is indented by more than four spaces (#1253)
+
+## [2.11.4] - 2026-12-24
+
+### Changed
+- Footnote definitions whose labels differ only in letter case, such as `[^A]:` and `[^a]:`, now count as the same label, as on GitHub: only the first is used, and the others are left out of the output (#1248)
+
+### Fixed
+- Fixed footnote references not matching a definition in a different letter case, such as `[^Note]` and `[^note]:`, which left the reference as text and dropped the footnote; now they match, as on GitHub (#1248)
+
+## [2.11.3] - 2026-12-24
+
+### Changed
+- Text that starts with `[^label]:` and has no space after the colon is now a footnote definition, as on GitHub, which changes the output of some documents (#1247):
+  - `[text][^1]` with `[^1]:https://example.com` is now a footnote reference instead of a link, and likewise for images
+  - Text such as `[^abc]:def` at the start of a paragraph or list item is left out of the output if nothing references it; write `\[^abc]:def` to keep the text
+  - Lines that follow the definition can now be part of the footnote, by the same rules as after a definition with a space; for example, a link reference definition directly below it no longer defines a link
+
+### Fixed
+- Fixed inline links and images not being recognized when a tab separates the parts inside the parentheses, such as between the destination and the title (#1246)
+- Fixed footnote definitions without a space after the colon, such as `[^1]:text`, not being recognized; a single word or URL, as in `[^1]:https://example.com`, was missing from the output entirely (#1247)
+
+## [2.11.2] - 2026-12-23
+
+### Fixed
+- Fixed one-column tables not being recognized when the delimiter row has an alignment colon but no pipe, such as `:-` or `:-:`; now they match GitHub (#1233)
+- Fixed inline footnotes ending at the first `]`, so in a note with brackets, such as `^[See Smith [2019], p. 3]`, the rest of the note was left in the text (#1237)
+- Fixed the autolink extension leaving the `mailto:` or `xmpp:` scheme (and any `xmpp:` resource) outside the link; these are now GFM extended protocol autolinks (#1234)
+- Fixed the later paragraphs, lists and other blocks of a description being moved out of it, or rendered as a code block, when the description list is inside a block quote, a list item or another description (#1235)
+- Fixed front matter being rendered as Markdown when its closing `---` is the last thing in the document, with no newline after it (#1236)
+- Fixed `Node::appendChild()`, `prependChild()` and `replaceChildren()` corrupting the tree when given the node that is already at that end, such as appending the last child again; using a node as its own sibling or replacement now leaves the tree as it was (#1238)
+- Fixed `Node::getDepth()` returning an outdated depth for the descendants of a node that was moved or detached, and for a cloned node; the depth is now counted on each call instead of being stored (#1238)
+- Fixed vertical tabs, U+0085, U+180E, U+2028 and U+2029 counting as whitespace next to emphasis delimiters, so `_a_` right after one of them became emphasis; only the characters the CommonMark spec defines as Unicode whitespace count now (#1238)
+- Fixed form feeds at the end of a paragraph or heading not being trimmed like other whitespace (#1238)
+- Fixed the start and end lines of blocks that take over the lines of a paragraph: a table after paragraph text and each term directly above a description, and the description itself, now start on their own line, the paragraph or term before them no longer ends before it starts, and merged or loose description lists cover all of their lines (#1238)
+- Fixed a blank line after a nested description list not making the list, list item or description around it loose; `Description` and `DescriptionList` blocks no longer include trailing blank lines in their line ranges (#1238)
+- Fixed a description that follows one ending with something other than a paragraph, such as a list, block quote, heading or code block, being added to that block's text or left out of the description list (#1239)
+- Fixed form feeds at the start of a paragraph or heading being removed on PHP 8.6, where `ltrim()` strips them by default (#1240)
+- Fixed paragraphs of a block quote inside a tight description being rendered without their `<p>` tags (#1243)
+- Fixed attributes and `default_attributes` of description lists, terms and descriptions not being rendered, and attributes at the end of a tight description being lost (#1244)
+- Fixed front matter containing characters whose UTF-8 encoding includes the byte `0x85`, such as `х`, `Å` or `⅓`, giving wrong line numbers for the Markdown after it, or ending early when `---` directly follows a character ending in that byte (#1241)
+
 ## [2.11.1] - 2026-12-21
 
 ### Changed
@@ -1021,7 +1070,11 @@ No changes were introduced since the previous release.
     - Alternative 1: Use `CommonMarkConverter` or `GithubFlavoredMarkdownConverter` if you don't need to customize the environment
     - Alternative 2: Instantiate a new `Environment` and add the necessary extensions yourself
 
-[unreleased]: https://github.com/thephpleague/commonmark/compare/2.11.1...HEAD
+[unreleased]: https://github.com/thephpleague/commonmark/compare/2.11.5...HEAD
+[2.11.5]: https://github.com/thephpleague/commonmark/compare/2.11.4...2.11.5
+[2.11.4]: https://github.com/thephpleague/commonmark/compare/2.11.3...2.11.4
+[2.11.3]: https://github.com/thephpleague/commonmark/compare/2.11.2...2.11.3
+[2.11.2]: https://github.com/thephpleague/commonmark/compare/2.11.1...2.11.2
 [2.11.1]: https://github.com/thephpleague/commonmark/compare/2.11.0...2.11.1
 [2.11.0]: https://github.com/thephpleague/commonmark/compare/2.10.16...2.11.0
 [2.10.16]: https://github.com/thephpleague/commonmark/compare/2.10.15...2.10.16
