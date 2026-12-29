@@ -228,7 +228,6 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                             ]
                         )
                     );
-
                 // Extract the result data from the database query response
                 $resultArray = $varReturn['data'];
                 $varReturn['data'] = [];
@@ -237,13 +236,16 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                 $sys_ID = null;
                 $idxArray1 = 0;
                 $idxArray2 = 0;
+                $transactionUnpaid = 0;
 
                 // Iterate through the result array to group data by Sys_ID
-                foreach ($resultArray as $key => $value) {
+                foreach ($resultArray as $value) {
+			if ($value["BusinessDocumentVersion_RefID"] == $value["BusinessDocumentVersion_RefID_Original"]) {
                     // Check if this is a new supplier (different Sys_ID)
                     if ($sys_ID != $value["Journal_RefID"]) {
                         // Reset nested index
                         $idxArray2 = 0;
+                $transactionUnpaid = 0;
                         // Populate Journal Detail information
                         $varReturn['data'][$idxArray1]['sys_ID'] = $value["Journal_RefID"];
                         $varReturn['data'][$idxArray1]['bankAccount_RefID'] = $value["BankAccount_RefID"];
@@ -255,7 +257,12 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varReturn['data'][$idxArray1]['businessDocumentNumber'] = $value["DocumentNumber"];
                         $varReturn['data'][$idxArray1]['transaction_RefID'] = $value["Transaction_RefID"];
                         $varReturn['data'][$idxArray1]['transactionValue'] = $value["TransactionValue"];
-                        $varReturn['data'][$idxArray1]['transactionUnpaid'] = $value["TransactionUnpaid"];
+                        foreach ($resultArray as $value2) {
+                            if ($value2["Transaction_RefID"] == $value["Transaction_RefID"] && $value2["AccountingEntryRecordType_RefID"] == 214000000000002) {
+                                $transactionUnpaid += $value2["AmountCurrencyValue"];
+                            }
+                        }
+			$varReturn['data'][$idxArray1]['transactionUnpaid'] = number_format(($value["TransactionUnpaid"] - $transactionUnpaid), 2, '.', '');
                         $varReturn['data'][$idxArray1]['transactionType'] = $value["Journal_AccountingEntryRecordType_RefID"];
                         $varReturn['data'][$idxArray1]['transactionNumber'] = $value["TransactionNumber"];
                         $varReturn['data'][$idxArray1]['variance'] = $value["Variance"];
@@ -284,10 +291,8 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountAcronym'] = $value["BeneficiaryOrSenderBankAccountAcronym"];
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountNumber'] = $value["BeneficiaryOrSenderBankAccountNumber"];
                         $varReturn['data'][$idxArray1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountName'] = $value["BeneficiaryOrSenderBankAccountName"];
-
                         // Update current Sys_ID for the next iteration
                         $sys_ID = $value["Journal_RefID"];
-
                         // Increment main array index for the next Journal
                         $idxArray1++;
                     } else {
@@ -312,6 +317,7 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varReturn['data'][$idxArray1 - 1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountAcronym'] = $value["BeneficiaryOrSenderBankAccountAcronym"];
                         $varReturn['data'][$idxArray1 - 1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountNumber'] = $value["BeneficiaryOrSenderBankAccountNumber"];
                         $varReturn['data'][$idxArray1 - 1]['entities'][$idxArray2]['beneficiaryOrSenderBankAccountName'] = $value["BeneficiaryOrSenderBankAccountName"];
+                    }                    
                     }
                 }
 
@@ -1549,7 +1555,101 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                 return
                     [];
             }
-        }
+	}
+
+
+        /*
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Method Name     : getReport_Form_DocumentForm_JournalSummary                                                           |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Version         : 1.0000.0000000                                                                                       |
+        | ▪ Last Update     : 2026-12-16                                                                                           |
+        | ▪ Creation Date   : 2026-12-16                                                                                           |
+        | ▪ Description     : Mendapatkan Laporan Form - Form Dokumen Journal                                                      |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        | ▪ Input Variable  :                                                                                                      |
+        |      ▪ (mixed)  varUserSession ► User Session                                                                            |
+        |      ▪ (int)    varSysBranch_RefID ► Branch ID                                                                           |
+        |      ▪ (string)    varCombinedBudgetCode ► Combined Budget Code                                                          |
+        |      ▪ (string)    varCombinedBudgetSectionCode ► CombinedBudgetSectionCode                                              |
+        | ▪ Output Variable :                                                                                                      |
+        |      ▪ (array)  varReturn                                                                                                |
+        +--------------------------------------------------------------------------------------------------------------------------+
+        */
+        public function getReport_Form_DocumentForm_JournalSummary(
+            $varUserSession, int $varSysBranch_RefID, string  $varCombinedBudgetCode = null, int $varBank_RefID = null, string $varStartDate = null, string $varEndDate = null, array $varPagingStatement = null
+            )
+            {
+            try {
+                $varReturn =
+                    \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getQueryExecution(
+                        $varUserSession,
+                        \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
+                            $varUserSession,
+                            'SchData-OLTP-Accounting.Func_GetReport_DocForm_JournalSummary2',
+                            [
+                                [$varCombinedBudgetCode, 'varchar' ],
+                                [$varBank_RefID, 'bigint' ],
+                                [$varStartDate, 'varchar'],
+                                [$varEndDate, 'varchar'],
+                                [$varPagingStatement['limit'], 'varchar'],
+                                [$varPagingStatement['offset'], 'bigint']
+                            ]
+                            )
+                        );
+                // dd($varReturn);
+
+                // Description: Generate API.
+                $resultArray = $varReturn['data'];
+                $varReturn['data'] = [];
+                $idxArray = 0;
+                $businessDocumentVersion_RefID = 0;
+                $chartOfAccountCode = '';
+                foreach ($resultArray as $value) {
+                    // dd($value["BusinessDocumentVersion_RefID"]);
+                    if ($businessDocumentVersion_RefID != $value["BusinessDocumentVersion_RefID"]) {                        
+                        $varReturn['data'][$idxArray]['journalNumber'] = $value["JournalNumber"];
+                        // dd($varReturn['data'][$idxArray]['journalNumber']);
+                        $varReturn['data'][$idxArray]['journalDate'] = $value["JournalDate"];
+                        $varReturn['data'][$idxArray]['chartOfAccountCode'] = $value["ChartOfAccountCode"];
+                        $varReturn['data'][$idxArray]['chartOfAccountName'] = $value["ChartOfAccountName"];
+                        $varReturn['data'][$idxArray]['totalDebit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000001 ? number_format($value["TotalDebit"], 2, '.', '') : "0.00";
+                        $varReturn['data'][$idxArray]['totalCredit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000002 ? number_format($value["TotalCredit"], 2, '.', '') : "0.00";
+                        $varReturn['data'][$idxArray]['currencyISOCode'] = $value["CurrencyISOCode"];
+                        $varReturn['data'][$idxArray]['currencyName'] = $value["CurrencyName"];
+                        $varReturn['data'][$idxArray]['totalRecords'] = $value["TotalRecords"];
+                        $businessDocumentVersion_RefID = $value["BusinessDocumentVersion_RefID"];
+                        $chartOfAccountCode = $value["ChartOfAccountCode"];
+                        // $idxArray++;
+                    } elseif ($businessDocumentVersion_RefID == $value["BusinessDocumentVersion_RefID"] && $chartOfAccountCode == $value["ChartOfAccountCode"]) {
+                        // dd($varReturn['data'][$idxArray]['journalNumber']);
+			    $varReturn['data'][$idxArray]['totalDebit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000001 ? number_format($value["TotalDebit"], 2, '.', '') : "0.00";
+			    // dd($varReturn['data'][$idxArray]['totalDebit']);
+                        $idxArray++;
+                    } elseif ($businessDocumentVersion_RefID == $value["BusinessDocumentVersion_RefID"] && $chartOfAccountCode != $value["ChartOfAccountCode"]) {
+                        $varReturn['data'][$idxArray]['journalNumber'] = $value["JournalNumber"];
+                        $varReturn['data'][$idxArray]['journalDate'] = $value["JournalDate"];
+                        $varReturn['data'][$idxArray]['chartOfAccountCode'] = $value["ChartOfAccountCode"];
+                        $varReturn['data'][$idxArray]['chartOfAccountName'] = $value["ChartOfAccountName"];
+                        $varReturn['data'][$idxArray]['totalDebit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000001 ? number_format($value["TotalDebit"], 2, '.', '') : "0.00";
+                        $varReturn['data'][$idxArray]['totalCredit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000002 ? number_format($value["TotalCredit"], 2, '.', '') : "0.00";
+                        $varReturn['data'][$idxArray]['currencyISOCode'] = $value["CurrencyISOCode"];
+                        $varReturn['data'][$idxArray]['currencyName'] = $value["CurrencyName"];
+                        $varReturn['data'][$idxArray]['totalRecords'] = $value["TotalRecords"];
+                        $businessDocumentVersion_RefID = $value["BusinessDocumentVersion_RefID"];
+                        $chartOfAccountCode = $value["ChartOfAccountCode"];
+                    }
+		}
+
+	            // $varReturn['totalRecords'] = $varReturn['data'][0]['TotalRecords'];
+                $varReturn['totalRecords'] = $varReturn['data'][0]['totalRecords'];
+                $varReturn['rowCount'] = $idxArray;
+                return $varReturn;
+                }
+            catch (\Exception $ex) {
+                return [];
+                }
+            }
 
 
     }
