@@ -5,13 +5,11 @@ namespace Egulias\EmailValidator;
 use Doctrine\Common\Lexer\AbstractLexer;
 use Doctrine\Common\Lexer\Token;
 
-/**
- * @extends AbstractLexer<int, string>
- */
+/** @extends AbstractLexer<int, string> */
 class EmailLexer extends AbstractLexer
 {
     //ASCII values
-    public const S_EMPTY            = null;
+    public const S_EMPTY            = -1;
     public const C_NUL              = 0;
     public const S_HTAB             = 9;
     public const S_LF               = 10;
@@ -50,7 +48,7 @@ class EmailLexer extends AbstractLexer
     public const S_CLOSECURLYBRACES = 125;
     public const S_TILDE            = 126;
     public const C_DEL              = 127;
-    public const INVERT_QUESTIONMARK= 168;
+    public const INVERT_QUESTIONMARK = 168;
     public const INVERT_EXCLAMATION = 173;
     public const GENERIC            = 300;
     public const S_IPV6TAG          = 301;
@@ -63,7 +61,7 @@ class EmailLexer extends AbstractLexer
     /**
      * US-ASCII visible characters not valid for atext (@link http://tools.ietf.org/html/rfc5322#section-3.2.3)
      *
-     * @var array
+     * @var array<string, int>
      */
     protected $charValue = [
         '{'    => self::S_OPENCURLYBRACES,
@@ -113,6 +111,8 @@ class EmailLexer extends AbstractLexer
 
     public const INVALID_CHARS_REGEX = "/[^\p{S}\p{C}\p{Cc}]+/iu";
 
+    private const ASCII_ALNUM = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+
     public const VALID_UTF8_REGEX = '/\p{Cc}+/u';
 
     public const CATCHABLE_PATTERNS = [
@@ -135,38 +135,21 @@ class EmailLexer extends AbstractLexer
     protected $hasInvalidTokens = false;
 
     /**
-     * @var array
-     *
-     * @psalm-var array{value:string, type:null|int, position:int}|array<empty, empty>
+     * @var Token<int, string>
      */
-    protected $previous = [];
+    protected Token $previous;
 
     /**
      * The last matched/seen token.
      *
-     * @var array|Token
-     *
-     * @psalm-suppress NonInvariantDocblockPropertyType
-     * @psalm-var array{value:string, type:null|int, position:int}|Token<int, string>
+     * @var Token<int, string>
      */
-    public $token;
+    public Token $current;
 
     /**
-     * The next token in the input.
-     *
-     * @var array|Token|null
-     *
-     * @psalm-suppress NonInvariantDocblockPropertyType
-     * @psalm-var array{position: int, type: int|null|string, value: int|string}|Token<int, string>|null
+     * @var Token<int, string>
      */
-    public $lookahead;
-
-    /** @psalm-var array{value:'', type:null, position:0} */
-    private static $nullToken = [
-        'value' => '',
-        'type' => null,
-        'position' => 0,
-    ];
+    private Token $nullToken;
 
     /** @var string */
     private $accumulator = '';
@@ -176,15 +159,19 @@ class EmailLexer extends AbstractLexer
 
     public function __construct()
     {
-        $this->previous = $this->token = self::$nullToken;
+        /** @var Token<int, string> $nullToken */
+        $nullToken = new Token('', self::S_EMPTY, 0);
+        $this->nullToken = $nullToken;
+
+        $this->current = $this->previous = $this->nullToken;
         $this->lookahead = null;
     }
 
-    public function reset() : void
+    public function reset(): void
     {
         $this->hasInvalidTokens = false;
         parent::reset();
-        $this->previous = $this->token = self::$nullToken;
+        $this->current = $this->previous = $this->nullToken;
     }
 
     /**
@@ -192,9 +179,8 @@ class EmailLexer extends AbstractLexer
      * @throws \UnexpectedValueException
      * @return boolean
      *
-     * @psalm-suppress InvalidScalarArgument
      */
-    public function find($type) : bool
+    public function find($type): bool
     {
         $search = clone $this;
         $search->skipUntil($type);
@@ -210,22 +196,23 @@ class EmailLexer extends AbstractLexer
      *
      * @return boolean
      */
-    public function moveNext() : bool
+    public function moveNext(): bool
     {
-        if ($this->hasToRecord && $this->previous === self::$nullToken) {
-            $this->accumulator .= ((array) $this->token)['value'];
+        if ($this->hasToRecord && $this->previous === $this->nullToken) {
+            $this->accumulator .= $this->current->value;
         }
 
-        $this->previous = (array) $this->token;
+        $this->previous = $this->current;
 
-        if($this->lookahead === null) {
-            $this->lookahead = self::$nullToken;
+        if ($this->lookahead === null) {
+            $this->lookahead = $this->nullToken;
         }
 
         $hasNext = parent::moveNext();
+        $this->current = $this->token ?? $this->nullToken;
 
         if ($this->hasToRecord) {
-            $this->accumulator .= ((array) $this->token)['value'];
+            $this->accumulator .= $this->current->value;
         }
 
         return $hasNext;
@@ -238,8 +225,16 @@ class EmailLexer extends AbstractLexer
      * @throws \InvalidArgumentException
      * @return integer
      */
-    protected function getType(&$value)
+    protected function getType(&$value): int
     {
+        if (isset($this->charValue[$value])) {
+            return $this->charValue[$value];
+        }
+
+        if ($value !== '' && strspn($value, self::ASCII_ALNUM) === strlen($value)) {
+            return self::GENERIC;
+        }
+
         $encoded = $value;
 
         if (mb_detect_encoding($value, 'auto', true) !== 'UTF-8') {
@@ -259,31 +254,30 @@ class EmailLexer extends AbstractLexer
             return self::INVALID;
         }
 
-
-        return  self::GENERIC;
+        return self::GENERIC;
     }
 
-    protected function isValid(string $value) : bool
+    protected function isValid(string $value): bool
     {
         return isset($this->charValue[$value]);
     }
 
-    protected function isNullType(string $value) : bool
+    protected function isNullType(string $value): bool
     {
         return $value === "\0";
     }
 
-    protected function isInvalidChar(string $value) : bool
+    protected function isInvalidChar(string $value): bool
     {
         return !preg_match(self::INVALID_CHARS_REGEX, $value);
     }
 
-    protected function isUTF8Invalid(string $value) : bool
+    protected function isUTF8Invalid(string $value): bool
     {
         return preg_match(self::VALID_UTF8_REGEX, $value) !== false;
     }
 
-    public function hasInvalidTokens() : bool
+    public function hasInvalidTokens(): bool
     {
         return $this->hasInvalidTokens;
     }
@@ -291,9 +285,9 @@ class EmailLexer extends AbstractLexer
     /**
      * getPrevious
      *
-     * @return array
+     * @return Token<int, string>
      */
-    public function getPrevious() : array
+    public function getPrevious(): Token
     {
         return $this->previous;
     }
@@ -303,7 +297,7 @@ class EmailLexer extends AbstractLexer
      *
      * @return string[]
      */
-    protected function getCatchablePatterns() : array
+    protected function getCatchablePatterns(): array
     {
         return self::CATCHABLE_PATTERNS;
     }
@@ -313,32 +307,32 @@ class EmailLexer extends AbstractLexer
      *
      * @return string[]
      */
-    protected function getNonCatchablePatterns() : array
+    protected function getNonCatchablePatterns(): array
     {
         return self::NON_CATCHABLE_PATTERNS;
     }
 
-    protected function getModifiers() : string
+    protected function getModifiers(): string
     {
         return self::MODIFIERS;
     }
 
-    public function getAccumulatedValues() : string
+    public function getAccumulatedValues(): string
     {
         return $this->accumulator;
     }
 
-    public function startRecording() : void
+    public function startRecording(): void
     {
         $this->hasToRecord = true;
     }
 
-    public function stopRecording() : void
+    public function stopRecording(): void
     {
         $this->hasToRecord = false;
     }
 
-    public function clearRecorded() : void
+    public function clearRecorded(): void
     {
         $this->accumulator = '';
     }
