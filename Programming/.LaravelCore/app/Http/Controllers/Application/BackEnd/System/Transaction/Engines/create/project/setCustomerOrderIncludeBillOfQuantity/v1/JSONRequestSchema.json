@@ -1,0 +1,236 @@
+{
+"title": "JSON Request Schema",
+"description": "JSON Request Schema of transaction.create.project.setCustomerOrderIncludeBillOfQuantity (version 1)",
+"type": "object",
+"properties": {
+    "metadata": {
+        "type": "object",
+        "properties": {
+            "API": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "enum": [ "transaction.create.project.setCustomerOrderIncludeBillOfQuantity" ]
+                        },
+                    "version": {
+                        "type": [ "integer", "string" ],
+                        "minimum": 1,
+                        "minLength": 1
+                        }
+                    },
+                "required": [
+                    "key",
+                    "version"
+                    ]
+                }
+            },
+        "required": [
+            "API"
+            ]
+        },
+    "data": {
+        "type": "object",
+        "properties": {
+            "entities" : {
+                "type": "object",
+                "properties": {
+                    "documentDateTimeTZ": {
+                        "type": [ "string", "null" ],
+                        "format": "string",
+                        "pattern": "^((([0-9]{1,4})((-){1})(0[1-9]|1[0-2])((-){1})(0[1-9]|1[0-9]|2[0-9]|3[0-1]))(([ ]{1,})(([0-9]|0[0-9]|1[0-9]|2[0-3]):([0-9]|[0-5][0-9]):([0-9]|[0-5][0-9]))(([.]{1}[0-9]{1,6}){0,1})((([ ]{0,})([+|-]{1})(([0-9]|0[0-9]|1[0-5]){1})){0,1})){0,1})$",
+                        "minLength": 10,
+                        "maxLength": 30
+                        },
+                    "log_FileUpload_Pointer_RefID": {
+                        "type": [ "integer", "null" ],
+                        "minimum": 0,
+                        "maximum": 9223372036854775807 
+                        },
+                    "requesterWorkerJobsPosition_RefID": {
+                        "type": [ "integer", "null" ],
+                        "minimum": 1,
+                        "maximum": 9223372036854775807 
+                        },
+                    "JSONData": {
+                        "type": [ "string", "null" ],
+                        "contentMediaType": "application/json"
+                        },
+                    "remarks": {
+                        "type": [ "string", "null" ],
+                        "minLength": 1,
+                        "maxLength": 512
+                        },
+                    "additionalData": {
+                        "anyOf": [
+                                {"type": "null"},
+                                {
+                                "type": "object",
+                                "properties": {
+                                    "itemList": {
+                                        "type": "object",
+                                        "properties": {
+                                            "items": {
+                                                "type": [ "array", "null" ],
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "entities": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "underlyingDetail_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "projectSectionItem_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "workStructure_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "CO_Name": {
+                                                                    "type": [ "string", "null" ],
+                                                                    "minLength": 1,
+                                                                    "maxLength": 256
+                                                                    },
+                                                                "CO_Product_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "CO_CustomerProductName": {
+                                                                    "type": [ "string", "null" ],
+                                                                    "minLength": 1,
+                                                                    "maxLength": 128
+                                                                    },
+                                                                "CO_Quantity": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "CO_QuantityUnit_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "CO_CustomerQuantityUnitName": {
+                                                                    "type": [ "string", "null" ],
+                                                                    "minLength": 1,
+                                                                    "maxLength": 64
+                                                                    },
+                                                                "CO_ProductUnitPriceCurrency_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "CO_ProductUnitPriceCurrencyValue": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "CO_ProductUnitPriceCurrencyExchangeRate": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "CO_Remarks": {
+                                                                    "type": [ "string", "null" ],
+                                                                    "minLength": 1,
+                                                                    "maxLength": 512
+                                                                    },
+                                                                "BOQ_Product_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "BOQ_Quantity": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "BOQ_QuantityUnit_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "BOQ_ProductUnitPriceCurrency_RefID": {
+                                                                    "type": [ "integer", "null" ],
+                                                                    "minimum": 1,
+                                                                    "maximum": 9223372036854775807
+                                                                    },
+                                                                "BOQ_ProductUnitPriceCurrencyValue": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "BOQ_ProductUnitPriceCurrencyExchangeRate": {
+                                                                    "type": [ "number", "null" ],
+                                                                    "minimum": 0
+                                                                    },
+                                                                "BOQ_Remarks": {
+                                                                    "type": [ "string", "null" ],
+                                                                    "minLength": 1,
+                                                                    "maxLength": 512
+                                                                    }
+                                                                },
+                                                            "required": [
+                                                                "underlyingDetail_RefID",
+                                                                "projectSectionItem_RefID",
+                                                                "workStructure_RefID",
+                                                                "CO_Name",
+                                                                "CO_Product_RefID",
+                                                                "CO_CustomerProductName",
+                                                                "CO_Quantity",
+                                                                "CO_QuantityUnit_RefID",
+                                                                "CO_CustomerQuantityUnitName",
+                                                                "CO_ProductUnitPriceCurrency_RefID",
+                                                                "CO_ProductUnitPriceCurrencyValue",
+                                                                "CO_ProductUnitPriceCurrencyExchangeRate",
+                                                                "CO_Remarks",
+                                                                "BOQ_Product_RefID",
+                                                                "BOQ_Quantity",
+                                                                "BOQ_QuantityUnit_RefID",
+                                                                "BOQ_ProductUnitPriceCurrency_RefID",
+                                                                "BOQ_ProductUnitPriceCurrencyValue",
+                                                                "BOQ_ProductUnitPriceCurrencyExchangeRate",
+                                                                "BOQ_Remarks"
+                                                                ]
+                                                             }
+                                                        },
+                                                    "required": [
+                                                        "entities"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                        "required": [
+                                            "items"
+                                            ]
+                                        }
+                                    },
+                                "required": [
+                                    "itemList"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                "required": [ 
+                    "documentDateTimeTZ",
+                    "log_FileUpload_Pointer_RefID",
+                    "requesterWorkerJobsPosition_RefID",
+                    "JSONData",
+                    "remarks"
+                    ]    
+                }
+            },
+        "required": [
+            "entities"
+            ]
+        }
+    },
+"required": [
+    "metadata",
+    "data"
+    ]
+}
