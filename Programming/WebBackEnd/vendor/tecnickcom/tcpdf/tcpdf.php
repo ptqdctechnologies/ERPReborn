@@ -2,7 +2,7 @@
 
 //============================================================+
 // File name    : tcpdf.php
-// Version      : 7.1.1
+// Version      : 7.1.3
 // Author       : Nicola Asuni - Tecnick.com LTD - www.tecnick.com - info@tecnick.com
 // License      : GNU-LGPL v3 (https://www.gnu.org/copyleft/lesser.html)
 // Copyright (C): 2002-2026 Nicola Asuni - Tecnick.com LTD
@@ -15,7 +15,7 @@
  * See: https://tcpdf.org
  * @package com.tecnick.tcpdf
  * @author Nicola Asuni
- * @version 7.1.1
+ * @version 7.1.3
  */
 
 // TCPDF configuration
@@ -705,8 +705,6 @@ class TCPDF
             ));
         }
 
-        // @mago-expect analysis:redundant-comparison
-        // @mago-expect analysis:redundant-logical-operation
         if (defined('K_MAX_REMOTE_SIZE') && (int) K_MAX_REMOTE_SIZE > 0) {
             $options['maxRemoteSize'] = (int) K_MAX_REMOTE_SIZE;
         }

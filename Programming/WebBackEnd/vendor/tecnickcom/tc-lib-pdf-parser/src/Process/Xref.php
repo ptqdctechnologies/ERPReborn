@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Com\Tecnick\Pdf\Parser\Process;
 
 use Com\Tecnick\Pdf\Parser\Exception as PPException;
+use Com\Tecnick\Pdf\Parser\LimitException as PPLimitException;
 
 /**
  * Com\Tecnick\Pdf\Parser\Process\Xref
@@ -115,6 +116,12 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
     protected array $mrkoff = [];
 
     /**
+     * Offset of the section declared by the /Prev entry of the last processed section,
+     * or null when there is none.
+     */
+    protected ?int $prevxref = null;
+
+    /**
      * Get content of indirect object.
      *
      * @param string $obj_ref  Object number and generation number separated by underscore character.
@@ -134,9 +141,40 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
      * @return XrefData Xref and trailer data.
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
-     * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
     protected function getXrefData(int $offset = 0, array $xref = []): array
+    {
+        do {
+            $this->prevxref = null;
+            $this->readXrefSection($offset, $xref);
+            $this->budget?->checkMemory();
+            $offset = $this->prevxref;
+
+            // a /Prev of 0 means that there is no previous section
+        } while ($offset !== null && $offset !== 0);
+
+        // the newest section may be empty: only the whole chain has to hold entries
+        if ($xref['xref'] === []) {
+            throw new PPException('Unable to find xref (4)');
+        }
+
+        $xref['trailer'] ??= self::XREF_EMPTY['trailer'];
+
+        return $xref;
+    }
+
+    /**
+     * Read one cross-reference section and its trailer data.
+     *
+     * @param int           $offset Xref offset, 0 to use the last startxref.
+     * @param XrefDataInput $xref   Data of the sections read so far.
+     *
+     * @param-out XrefDataPartial $xref Data including the section.
+     *
+     * @throws \Com\Tecnick\Pdf\Parser\Exception
+     * @SuppressWarnings("PHPMD.CyclomaticComplexity")
+     */
+    private function readXrefSection(int $offset, array &$xref): void
     {
         if (isset($this->mrkoff[$offset])) {
             throw new PPException('LOOP: this XRef offset has been already processed');
@@ -155,7 +193,7 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
         if ($offset === 0) {
             // find last startxref
             $matchCount = \preg_match_all(
-                '/[\r\n][Ss][Tt][Aa][Rr][Tt][Xx][Rr][Ee][Ff][\t\n\x0B\f\r ]*[\r\n]+([0-9]+)[\t\n\x0B\f\r ]*[\r\n]+%%[Ee][Oo][Ff]/',
+                '/[\r\n][Ss][Tt][Aa][Rr][Tt][Xx][Rr][Ee][Ff][\t\n\x0B\f\r ]*+(?<=[\r\n])([0-9]++)[\t\n\x0B\f\r ]*+(?<=[\r\n])%%[Ee][Oo][Ff]/',
                 $this->pdfdata,
                 $matches,
                 PREG_SET_ORDER,
@@ -167,9 +205,9 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
 
             $matches = \array_pop($matches);
             $startxref = (int) ($matches[1] ?? 0);
-        } elseif (($pos = \strpos($this->pdfdata, 'xref', $offset)) !== false && $pos <= ($offset + 4)) {
+        } elseif (($pos = \strpos(\substr($this->pdfdata, $offset, 8), 'xref')) !== false) {
             // Already pointing at the xref table
-            $startxref = $pos;
+            $startxref = $offset + $pos;
         } elseif (\preg_match(
             '/([0-9]+[\t\n\x0B\f\r ][0-9]+[\t\n\x0B\f\r ][Oo][Bb][Jj])/',
             $this->pdfdata,
@@ -180,7 +218,7 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
             // Cross-Reference Stream object
             $startxref = (int) $offset;
         } elseif (\preg_match(
-            '/[\r\n][Ss][Tt][Aa][Rr][Tt][Xx][Rr][Ee][Ff][\t\n\x0B\f\r ]*[\r\n]+([0-9]+)[\t\n\x0B\f\r ]*[\r\n]+%%[Ee][Oo][Ff]/',
+            '/[\r\n][Ss][Tt][Aa][Rr][Tt][Xx][Rr][Ee][Ff][\t\n\x0B\f\r ]*+(?<=[\r\n])([0-9]++)[\t\n\x0B\f\r ]*+(?<=[\r\n])%%[Ee][Oo][Ff]/',
             $this->pdfdata,
             $matches,
             PREG_OFFSET_CAPTURE,
@@ -200,43 +238,29 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
         $xref['xref'] ??= [];
 
         // check xref position (allow leading whitespace before the xref keyword)
-        $xrefPos = \strpos($this->pdfdata, 'xref', $startxref);
-        $hasPlainXref = false;
-        if ($xrefPos !== false && $xrefPos >= $startxref) {
-            $prefixLen = $xrefPos - $startxref;
-            $prefix = $prefixLen > 0 ? \substr($this->pdfdata, $startxref, $prefixLen) : '';
-            if (\trim($prefix, "\x00\x09\x0a\x0c\x0d\x20") === '') {
-                $hasPlainXref = true;
-            }
-        }
-
-        if ($hasPlainXref) {
+        $xrefPos = $startxref + \strspn($this->pdfdata, "\x00\x09\x0a\x0c\x0d\x20", $startxref);
+        if (\substr($this->pdfdata, $xrefPos, 4) === 'xref') {
             // Cross-Reference
-            $xrefStart = \is_int($xrefPos) ? $xrefPos : $startxref;
-            $xref = $this->decodeXref($xrefStart, $xref);
+            $this->decodeXref($xrefPos, $xref);
         } else {
             // Cross-Reference Stream
-            $xref = $this->decodeXrefStream($startxref, $xref);
+            $this->decodeXrefStream($startxref, $xref);
         }
-
-        if ($xref['xref'] === []) {
-            throw new PPException('Unable to find xref (4)');
-        }
-
-        return $xref;
     }
 
     /**
      * Decode the Cross-Reference section.
      *
      * @param int             $startxref Offset of the 'xref' keyword.
-     * @param XrefDataPartial $xref      Previous xref array (if any).
+     * @param XrefDataPartial $xref      Previous xref array (if any), updated with the section.
+     *
+     * @param-out XrefDataPartial $xref
      *
      * @return XrefData Xref and trailer data.
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
      */
-    protected function decodeXref(int $startxref, array $xref): array
+    protected function decodeXref(int $startxref, array &$xref): array
     {
         $startxref = \min($startxref + 4, \strlen($this->pdfdata)); // 4 is the length of the word 'xref'
         // skip initial white space chars:
@@ -303,6 +327,8 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
      * @param int $offset Offset from which to look for the 'trailer' keyword.
      *
      * @return string|null The dictionary content (without the outer delimiters), or null if not found.
+     *
+     * @throws \Com\Tecnick\Pdf\Parser\LimitException
      */
     protected function extractTrailerDict(int $offset): ?string
     {
@@ -319,6 +345,8 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
             if ($content !== null) {
                 return $content;
             }
+
+            $this->budget?->spend(\strlen($this->pdfdata) - $open);
         }
 
         return null;
@@ -505,6 +533,8 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
     /**
      * Decode the un-predicted xref stream rows into xref entry values.
      *
+     * Only the bytes of the declared fields are read from each row.
+     *
      * @param string          $streamData Decoded stream payload.
      * @param int             $rowlen     Number of bytes per row.
      * @param array<int, int> $wbt        Field widths in bytes.
@@ -515,6 +545,19 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
     {
         $rowlen = \max(1, $rowlen);
         $datalen = \strlen($streamData);
+        $entryWidth = \max(1, (int) \array_sum($wbt));
+        if ($rowlen > $entryWidth) {
+            // drop the bytes that follow the entry in each row
+            $entries = '';
+            for ($pos = 0; $pos < $datalen; $pos += $rowlen) {
+                $entries .= \substr($streamData, $pos, $entryWidth);
+            }
+
+            $streamData = $entries;
+            $rowlen = $entryWidth;
+            $datalen = \strlen($streamData);
+        }
+
         $batchlen = $rowlen * static::XREF_ROW_BATCH;
 
         // decode in batches to bound the memory used by unpack()
@@ -536,16 +579,58 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
     }
 
     /**
+     * Decode the rows of a cross-reference stream and store their entries.
+     *
+     * @param XrefData                        $xref          XREF data.
+     * @param string                          $streamData    Decoded stream payload.
+     * @param int                             $rowlen        Number of bytes per row.
+     * @param array<int, int>                 $wbt           Field widths in bytes.
+     * @param array<int, array{0:int, 1:int}> $indexSections Normalized Index sections.
+     *
+     * @throws \Com\Tecnick\Pdf\Parser\Exception
+     */
+    protected function storeXrefStreamRows(
+        array &$xref,
+        string $streamData,
+        int $rowlen,
+        array $wbt,
+        array $indexSections,
+    ): void {
+        $pos = 0;
+        foreach ($indexSections as [$objNum, $left]) {
+            $this->xrefrows += $left;
+            if ($this->xrefrows > static::MAX_XREF_ROWS) {
+                throw new PPLimitException('Maximum number of xref stream rows exceeded: ' . static::MAX_XREF_ROWS);
+            }
+
+            while ($left > 0) {
+                $take = \min($left, static::XREF_ROW_BATCH);
+                $rows = $this->decodeXrefStreamRows(\substr($streamData, $pos, $take * $rowlen), $rowlen, $wbt);
+                foreach ($rows as $row) {
+                    $this->processSingleObjIndex($xref, $objNum, $row);
+                    ++$objNum;
+                }
+
+                $pos += $take * $rowlen;
+                $left -= $take;
+                $this->budget?->checkMemory();
+            }
+        }
+    }
+
+    /**
      * Decode the PDF trailer dictionary data.
      *
-     * @param XrefDataPartial $xref         Previous xref array (if any).
+     * @param XrefDataPartial $xref         Previous xref array (if any), updated with the trailer.
      * @param string          $trailer_data Trailer content string.
+     *
+     * @param-out XrefData $xref
      *
      * @return XrefData Xref and trailer data.
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
      */
-    protected function getTrailerData(array $xref, string $trailer_data): array
+    protected function getTrailerData(array &$xref, string $trailer_data): array
     {
         $matches = [];
         if (($xref['trailer'] ?? []) === []) {
@@ -606,8 +691,7 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
         }
 
         if (\preg_match('/[Pp][Rr][Ee][Vv][\t\n\x0B\f\r ]+([0-9]+)/', $trailer_data, $matches) === 1) {
-            // get previous xref
-            return $this->getXrefData((int) ($matches[1] ?? 0), $xref);
+            $this->prevxref = (int) ($matches[1] ?? 0);
         }
 
         $xref['trailer'] ??= self::XREF_EMPTY['trailer'];
@@ -619,14 +703,16 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
      * Decode the Cross-Reference Stream section.
      *
      * @param int             $startxref Offset at which the xref section starts.
-     * @param XrefDataPartial $xref      Previous xref array (if any).
+     * @param XrefDataPartial $xref      Previous xref array (if any), updated with the section.
+     *
+     * @param-out XrefData $xref
      *
      * @return XrefData Xref and trailer data.
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
-    protected function decodeXrefStream(int $startxref, array $xref): array
+    protected function decodeXrefStream(int $startxref, array &$xref): array
     {
         // try to read Cross-Reference Stream
         $xrefobj = $this->getRawObject($startxref);
@@ -671,6 +757,12 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
         // decode data
         $streamData = $xrefcrs[1][3][0] ?? null;
         if ($valid_crs && \is_string($streamData)) {
+            foreach ($wbt as $width) {
+                if ($width < 0 || $width > static::MAX_XREF_FIELD_WIDTH) {
+                    throw new PPException('Invalid xref stream field width: ' . $width);
+                }
+            }
+
             $entryWidth = \max(1, (int) (($wbt[0] ?? 0) + ($wbt[1] ?? 0) + ($wbt[2] ?? 0)));
             // the filter layer already reversed the predictor: a predicted stream
             // decodes to rows of the geometry declared in DecodeParms
@@ -688,19 +780,13 @@ abstract class Xref extends \Com\Tecnick\Pdf\Parser\Process\XrefStream
 
             // reject a declared coverage the stream cannot hold before allocating for it
             $this->assertXrefStreamCoverage($streamData, $rowlen, $index_sections, $entryWidth);
-            $sdata = $this->decodeXrefStreamRows($streamData, $rowlen, $wbt);
-            $objNumbers = $this->buildXrefObjectNumbers($index_sections);
-            $this->processObjIndexesMap($xref, $objNumbers, $sdata);
+            $this->storeXrefStreamRows($xref, $streamData, $rowlen, $wbt, $index_sections);
         }
 
         // end decoding data
-        $prevxref = $state['prevxref'];
-        if ($prevxref === null) {
-            return $xref;
-        }
+        $this->prevxref = $state['prevxref'];
 
-        // get previous xref
-        return $this->getXrefData($prevxref, $xref);
+        return $xref;
     }
 
     /**

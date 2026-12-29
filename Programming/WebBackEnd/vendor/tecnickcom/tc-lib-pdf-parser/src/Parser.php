@@ -20,6 +20,7 @@ namespace Com\Tecnick\Pdf\Parser;
 use Com\Tecnick\Pdf\Filter\Filter;
 use Com\Tecnick\Pdf\Parser\Exception as PPException;
 use Com\Tecnick\Pdf\Parser\LimitException as PPLimitException;
+use Com\Tecnick\Pdf\Parser\Process\Budget;
 
 /**
  * Com\Tecnick\Pdf\Parser\Parser
@@ -51,12 +52,27 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
     protected const int MAX_RESOLUTION_DEPTH = 64;
 
     /**
+     * Maximum number of filters applied to a stream.
+     */
+    protected const int MAX_FILTERS = 32;
+
+    /**
+     * Memory in bytes reserved for each byte of a predictor row while the filter layer runs.
+     */
+    private const int PREDICTOR_MEMORY = 128;
+
+    /**
+     * Number of compressed bytes inflated at a time when measuring a Flate stream.
+     */
+    private const int INFLATE_CHUNK = 1024;
+
+    /**
      * Header of an indirect object, anchored at the offset the match starts from.
      *
      * The object number, the generation number and the "obj" keyword are separated by
-     * any non-empty run of the white-space characters of PDF 32000-1 Table 1.
+     * a run of up to 256 of the white-space characters of PDF 32000-1 Table 1.
      */
-    protected const string OBJECT_HEADER = '/\G([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+([0-9]+)[\x00\x09\x0a\x0c\x0d\x20]+obj/';
+    protected const string OBJECT_HEADER = '/\G([0-9]{1,32})[\x00\x09\x0a\x0c\x0d\x20]{1,256}([0-9]{1,32})[\x00\x09\x0a\x0c\x0d\x20]{1,256}obj/';
 
     /**
      * Limit event kind: the resolution depth limit left a reference unresolved.
@@ -82,6 +98,12 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      * If true, a limit event raises a LimitException instead of being recorded.
      */
     private bool $strictLimits = false;
+
+    /**
+     * Maximum memory growth in bytes while parsing, 0 means unlimited, null means a default
+     * derived from the PHP memory_limit.
+     */
+    private ?int $maxMemory = null;
 
     /**
      * Limit events recorded while parsing, keyed by event kind. One entry per kind
@@ -125,6 +147,9 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      *                                     regular indirect objects;
      *                                     'max_stream_size': maximum size in bytes of a single decoded
      *                                     stream, 0 means unlimited;
+     *                                     'max_memory': maximum memory growth in bytes while parsing,
+     *                                     0 means unlimited; by default three quarters of the memory
+     *                                     PHP has left, or 1GB when PHP has no memory_limit;
      *                                     'max_resolution_depth': maximum number of indirect object
      *                                     resolutions in flight at once, values below 1 are clamped to 1;
      *                                     'max_nesting_depth': maximum nesting depth of array and
@@ -149,6 +174,10 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
 
         if (\array_key_exists('max_nesting_depth', $cfg)) {
             $this->maxNestingDepth = \max(1, (int) $cfg['max_nesting_depth']);
+        }
+
+        if (\array_key_exists('max_memory', $cfg)) {
+            $this->maxMemory = \max(0, (int) $cfg['max_memory']);
         }
 
         if (\array_key_exists('strict_limits', $cfg)) {
@@ -189,16 +218,9 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
 
         // get PDF content string
         $this->pdfdata = \substr($data, $trimpos);
-        // reset per-document state so the same instance can be reused for multiple parses
-        $this->mrkoff = [];
-        $this->xrefdone = [];
-        $this->objstmCache = [];
-        $this->resolving = [];
-        $this->limitEvents = [];
-        $this->nesting = 0;
-        $this->streamDataStart = -1;
-        $this->objects = [];
-        $this->xref = self::XREF_EMPTY;
+        $this->resetState();
+        $budget = Budget::forDocument(\strlen($this->pdfdata), $this->maxMemory);
+        $this->budget = $budget;
 
         try {
             // get xref and trailer data
@@ -206,6 +228,7 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
             // parse all document objects
             $decodeStreams = $this->cfg['decode_streams'] ?? true;
             foreach ($this->xref['xref'] as $obj => $offset) {
+                $budget->checkMemory();
                 // an object resolved as a side effect of another one is cached without
                 // decoding its stream: keep it only when nothing is left to decode
                 if (
@@ -235,9 +258,31 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
         } finally {
             // never keep the document data on the instance
             $this->pdfdata = '';
+            $this->objstmCache = [];
+            $this->budget = null;
         }
 
         return [$this->xref, $this->objects];
+    }
+
+    /**
+     * Reset the per-document state, so the same instance can be reused for multiple parses.
+     */
+    private function resetState(): void
+    {
+        $this->mrkoff = [];
+        $this->prevxref = null;
+        $this->xrefdone = [];
+        $this->xrefrows = 0;
+        $this->objstmCache = [];
+        $this->resolving = [];
+        $this->limitEvents = [];
+        $this->nesting = 0;
+        $this->streamDataStart = -1;
+        $this->endstreamMemo = null;
+        $this->objects = [];
+        $this->xref = self::XREF_EMPTY;
+        $this->budget = null;
     }
 
     /**
@@ -309,8 +354,8 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
     /**
      * Match the "objnum gennum obj" header of an indirect object at the given offset.
      *
-     * The three tokens are separated by any non-empty run of the white-space characters
-     * of PDF 32000-1 Table 1, and each number may carry leading zeros.
+     * The three tokens are separated by a run of the white-space characters of
+     * PDF 32000-1 Table 1, and each number may carry leading zeros.
      *
      * @param string $num    Object number.
      * @param string $gen    Generation number.
@@ -358,8 +403,10 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
         do {
             $oldoffset = $offset;
 
-            $element = $this->getRawObject($offset);
+            $element = $this->getStreamByLength($prevElement, $offset) ?? $this->getRawObject($offset);
             $offset = $element[2];
+            $this->budget?->spend($offset - $oldoffset);
+            $this->budget?->checkMemory();
             // capture the stream payload start before any nested tokenization can clobber it
             $streamDataStart = $this->streamDataStart;
             // decode stream using stream's dictionary information
@@ -393,7 +440,7 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
                 }
             }
 
-            if ($element[0] === 'endobj') {
+            if ($element[0] === 'endobj' || $element[0] === 'obj') {
                 // closing delimiter reached: consumed but not stored
                 break;
             }
@@ -410,6 +457,37 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
 
         // return raw object content
         return $objdata;
+    }
+
+    /**
+     * Read the stream that follows a dictionary using the declared /Length.
+     *
+     * @param RawObjectArray|null $dict   Element that precedes the offset.
+     * @param int                 $offset Offset at which the "stream" keyword is expected.
+     *
+     * @return RawObjectArray|null Stream object, or null when there is no stream at the offset
+     *                             or its /Length does not lead to the "endstream" keyword.
+     *
+     * @throws \Com\Tecnick\Pdf\Parser\Exception
+     */
+    private function getStreamByLength(?array $dict, int $offset): ?array
+    {
+        if ($dict === null || $dict[0] !== '<<' || !\is_array($dict[1])) {
+            return null;
+        }
+
+        $offset += \strspn($this->pdfdata, "\x00\x09\x0a\x0c\x0d\x20", $offset);
+        $matches = [];
+        if (\preg_match('/\Gstream[\x20\x09]*+\r?\n/', $this->pdfdata, $matches, 0, $offset) !== 1) {
+            return null;
+        }
+
+        $dataStart = $offset + \strlen($matches[0] ?? '');
+        /** @var array<int, RawObjectArray> $sdic */
+        $sdic = $dict[1];
+        $slice = $this->sliceStream($this->getDeclaredLength($sdic), $dataStart);
+
+        return $slice === null ? null : ['stream', $slice['stream'], $slice['offset']];
     }
 
     /**
@@ -433,11 +511,31 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
             return null;
         }
 
-        $pdfLen = \strlen($this->pdfdata);
-        $end = $dataStart + $length;
-        if ($dataStart < 0 || $end > $pdfLen) {
+        return $this->sliceStream($length, $dataStart);
+    }
+
+    /**
+     * Extract a stream payload of the declared length.
+     *
+     * @param int|null $length    Declared /Length, or null when it cannot be determined.
+     * @param int      $dataStart Offset where the stream payload starts.
+     *
+     * @return array{stream: string, offset: int}|null Payload and offset of the "endstream"
+     *                                                 keyword, or null when the keyword does
+     *                                                 not follow the payload.
+     */
+    private function sliceStream(?int $length, int $dataStart): ?array
+    {
+        if ($length === null || $length < 0) {
             return null;
         }
+
+        $pdfLen = \strlen($this->pdfdata);
+        if ($dataStart < 0 || $length > ($pdfLen - $dataStart)) {
+            return null;
+        }
+
+        $end = $dataStart + $length;
 
         // the declared length must be followed (after optional EOL) by the real "endstream"
         $tailStart = $end + \strspn($this->pdfdata, "\x00\x09\x0a\x0c\x0d\x20", $end);
@@ -736,22 +834,32 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      * @param int    $first       Byte offset where object bodies begin.
      *
      * @return array{objNums: array<int, int>, objOffsets: array<int, int>}|null Index, or null when invalid.
+     *
+     * @throws \Com\Tecnick\Pdf\Parser\LimitException
      */
     private function readObjectStreamIndex(string $decodedData, int $n, int $first): ?array
     {
-        $header = \substr($decodedData, 0, $first);
-        $meta = \preg_split('/[\t\n\x0B\f\r ]+/', \trim($header));
-        if (!\is_array($meta) || \count($meta) < (2 * $n)) {
-            return null;
-        }
+        $blank = "\x00\x09\x0a\x0b\x0c\x0d\x20";
+        $limit = \min($first, \strlen($decodedData));
+        $pos = 0;
 
         $objNums = [];
         $objOffsets = [];
         for ($idx = 0; $idx < $n; ++$idx) {
-            $numTok = $meta[2 * $idx] ?? null;
-            $offTok = $meta[(2 * $idx) + 1] ?? null;
-            if (!\is_string($numTok) || !\is_string($offTok) || !\is_numeric($numTok) || !\is_numeric($offTok)) {
+            $pos += \strspn($decodedData, $blank, $pos, $limit - $pos);
+            $len = \strcspn($decodedData, $blank, $pos, $limit - $pos);
+            $numTok = \substr($decodedData, $pos, $len);
+            $pos += $len;
+            $pos += \strspn($decodedData, $blank, $pos, $limit - $pos);
+            $len = \strcspn($decodedData, $blank, $pos, $limit - $pos);
+            $offTok = \substr($decodedData, $pos, $len);
+            $pos += $len;
+            if (!\is_numeric($numTok) || !\is_numeric($offTok)) {
                 return null;
+            }
+
+            if (($idx & 1023) === 0) {
+                $this->budget?->checkMemory();
             }
 
             $objNums[$idx] = (int) $numTok;
@@ -779,23 +887,25 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
     private function extractObjectsFromStream(string $decodedData, int $first, array $objNums, array $objOffsets): array
     {
         $result = [];
-        $n = \count($objNums);
-        $streamLen = \strlen($decodedData);
-        for ($idx = 0; $idx < $n; ++$idx) {
-            $start = $first + ($objOffsets[$idx] ?? 0);
-            $nextStart = $idx < ($n - 1) ? $first + ($objOffsets[$idx + 1] ?? 0) : $streamLen;
-            if ($start < 0 || $nextStart < $start || $start > $streamLen) {
+        $size = \strlen($decodedData) - $first;
+        // walk the bodies backwards: each one ends where the following one starts, so no
+        // byte belongs to more than one body whatever the order of the entries
+        \arsort($objOffsets);
+        $start = $size;
+        $miniObj = null;
+        foreach ($objOffsets as $idx => $offset) {
+            if ($offset < 0 || $offset >= $size) {
                 continue;
             }
 
-            $body = \trim(\substr($decodedData, $start, $nextStart - $start));
-            if ($body === '') {
-                continue;
+            if ($offset !== $start) {
+                $body = \trim(\substr($decodedData, $first + $offset, $start - $offset));
+                $miniObj = $body === '' ? null : $this->parseObjectBody($body);
+                $start = $offset;
             }
 
-            $miniObj = $this->parseObjectBody($body);
             $key = ($objNums[$idx] ?? 0) . '_0';
-            if ($key !== '0_0' && $miniObj !== null) {
+            if ($key !== '0_0' && $miniObj !== null && !isset($result[$key])) {
                 $result[$key] = $miniObj;
             }
         }
@@ -940,7 +1050,7 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
         );
 
         try {
-            $obj = $parser->parseStandaloneObject($body);
+            $obj = $parser->parseStandaloneObject($body, $this->budget);
         } finally {
             // the nested instance is discarded here: keep what it recorded
             $this->mergeLimitEvents($parser->limitEvents);
@@ -955,23 +1065,17 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      * The body is tokenized as-is: wrapping it in a synthetic "n 0 obj" envelope would
      * make any reference to that object number look like a cycle.
      *
-     * @param string $body Raw object body (the content between "obj" and "endobj").
+     * @param string      $body   Raw object body (the content between "obj" and "endobj").
+     * @param Budget|null $budget Budget of the document that holds the body.
      *
      * @return array<int, RawObjectArray> Object data.
      *
      * @throws \Com\Tecnick\Pdf\Parser\Exception
      */
-    protected function parseStandaloneObject(string $body): array
+    protected function parseStandaloneObject(string $body, ?Budget $budget = null): array
     {
-        $this->mrkoff = [];
-        $this->xrefdone = [];
-        $this->objstmCache = [];
-        $this->resolving = [];
-        $this->limitEvents = [];
-        $this->nesting = 0;
-        $this->streamDataStart = -1;
-        $this->objects = [];
-        $this->xref = self::XREF_EMPTY;
+        $this->resetState();
+        $this->budget = $budget?->forBody(\strlen($body));
         $this->pdfdata = $body;
 
         try {
@@ -1008,12 +1112,14 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
         // a dictionary is a flat list of key/value pairs: only even positions are keys,
         // otherwise a value that happens to be the name /Length is taken for a key
         $count = \count($sdic);
+        $seen = [];
         for ($key = 0; $key < $count; $key += 2) {
             $val = $sdic[$key] ?? null;
-            if (!\is_array($val) || $val[0] !== '/' || !\is_string($val[1])) {
+            if (!\is_array($val) || $val[0] !== '/' || !\is_string($val[1]) || isset($seen[$val[1]])) {
                 continue;
             }
 
+            $seen[$val[1]] = true;
             $nextSdic = $sdic[$key + 1] ?? null;
             if ($val[1] === 'Length' && \is_array($nextSdic)) {
                 // get declared stream length
@@ -1023,6 +1129,10 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
             } elseif ($val[1] === 'DecodeParms' && $nextSdic !== null) {
                 $params = $this->getDecodeParms($sdic, $key);
             }
+        }
+
+        if (\count($filters) > static::MAX_FILTERS) {
+            throw new PPLimitException('Maximum number of stream filters exceeded: ' . static::MAX_FILTERS);
         }
 
         return $this->getDecodedStream($filters, $stream, $params);
@@ -1147,7 +1257,7 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
     private function buildDecodeParmsList(array $parmarr): array
     {
         $params = [];
-        foreach ($parmarr as $parm) {
+        foreach (\array_slice($parmarr, 0, static::MAX_FILTERS) as $parm) {
             // resolve indirect references
             $parmval = $this->getObjectVal($parm);
             $params[] = $parmval[0] === '<<' && \is_array($parmval[1]) ? $this->buildDecodeParms($parmval[1]) : [];
@@ -1238,16 +1348,139 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      */
     protected function getDecodedStream(array $filters, string $stream, array $params = []): array
     {
+        $cap = $this->maxStreamSize;
+        $memoryBound = false;
+        $left = $this->budget?->memoryLeft();
+        if ($left !== null) {
+            // the filter layer needs up to twice the decoded size while it runs
+            $rowMemory = $this->maxPredictorRow($params) * self::PREDICTOR_MEMORY;
+            // a predictor row that does not fit in the memory left caps the data below its length
+            $left = \max(1, \intdiv($left, $rowMemory > $left ? self::PREDICTOR_MEMORY : 2));
+            $memoryBound = $cap <= 0 || $left < $cap;
+            $cap = $memoryBound ? $left : $cap;
+        }
+
         // decode the stream: the filter layer also reverses the predictor declared in DecodeParms
         try {
-            return [(new Filter())->decodeAll($filters, $stream, $this->capDecodeParms($params, \count($filters))), []];
+            return [
+                (new Filter())->decodeAll($filters, $stream, $this->capDecodeParms($params, \count($filters), $cap)),
+                [],
+            ];
         } catch (\Com\Tecnick\Pdf\Filter\Exception $exception) {
+            if ($memoryBound && $this->isSizeCapError($exception->getMessage(), $filters, $stream, $cap)) {
+                throw new PPLimitException('Maximum parsing memory exceeded while decoding a stream');
+            }
+
             if (!($this->cfg['ignore_filter_errors'] ?? false)) {
                 throw new PPException($exception->getMessage());
             }
         }
 
         return [$stream, $filters];
+    }
+
+    /**
+     * Return the length in bytes of the longest predictor row declared in the DecodeParms.
+     *
+     * @param array<array-key, mixed> $params DecodeParms: a single dictionary applied to
+     *                                        every filter, or one dictionary per filter.
+     *
+     * @return int Bytes per row, or 0 when no predictor is declared.
+     */
+    private function maxPredictorRow(array $params): int
+    {
+        $max = 0;
+        /** @var array<int, array<string, int|string|bool>|null> $dicts */
+        $dicts = \array_is_list($params) ? $params : [$params];
+        foreach ($dicts as $dict) {
+            if ($dict === null || (int) ($dict['Predictor'] ?? 1) <= 1) {
+                continue;
+            }
+
+            $max = \max($max, $this->predictedRowLength(
+                (int) ($dict['Colors'] ?? 1),
+                (int) ($dict['BitsPerComponent'] ?? 8),
+                (int) ($dict['Columns'] ?? 1),
+            ));
+        }
+
+        return $max;
+    }
+
+    /**
+     * Check whether a filter failed because the decoded data exceeds the size cap.
+     *
+     * The Flate filter reports a corrupt stream and a capped one with the same message. They
+     * are told apart when Flate is the first filter, otherwise the stream counts as corrupt.
+     *
+     * @param string        $message Message of the filter exception.
+     * @param array<string> $filters Decoding filters applied.
+     * @param string        $stream  Encoded stream.
+     * @param int           $cap     Decoded-size cap in bytes.
+     */
+    private function isSizeCapError(string $message, array $filters, string $stream, int $cap): bool
+    {
+        if (!\str_contains($message, 'MaxOutputSize')) {
+            return false;
+        }
+
+        if (!\str_starts_with($message, 'invalid code')) {
+            return true;
+        }
+
+        if (!\in_array(\reset($filters), ['FlateDecode', 'Fl'], true)) {
+            return false;
+        }
+
+        // the encodings accepted by the Flate filter
+        return (
+            $this->inflatesTo(ZLIB_ENCODING_DEFLATE, $stream, $cap)
+            || $this->inflatesTo(ZLIB_ENCODING_RAW, $stream, $cap)
+            || $this->inflatesTo(ZLIB_ENCODING_RAW, \substr($stream, 2), $cap)
+            || $this->inflatesTo(ZLIB_ENCODING_GZIP, $stream, $cap)
+        );
+    }
+
+    /**
+     * Check whether compressed data inflates to at least the given size, without keeping
+     * the output.
+     *
+     * @param int    $encoding One of the ZLIB_ENCODING_* constants.
+     * @param string $data     Compressed data.
+     * @param int    $size     Size in bytes.
+     */
+    private function inflatesTo(int $encoding, string $data, int $size): bool
+    {
+        $context = \inflate_init($encoding);
+        if ($context === false) {
+            return false;
+        }
+
+        // invalid data raises a warning
+        \set_error_handler(static fn(): bool => true);
+        try {
+            $total = 0;
+            $len = \strlen($data);
+            for ($pos = 0; $pos < $len; $pos += self::INFLATE_CHUNK) {
+                $output = \inflate_add($context, \substr($data, $pos, self::INFLATE_CHUNK));
+                if ($output === false) {
+                    return false;
+                }
+
+                $total += \strlen($output);
+                if ($total >= $size) {
+                    return true;
+                }
+
+                if (\inflate_get_status($context) === ZLIB_STREAM_END) {
+                    return false;
+                }
+            }
+        } finally {
+            \restore_error_handler();
+        }
+
+        return false;
     }
 
     /**
@@ -1258,16 +1491,17 @@ class Parser extends \Com\Tecnick\Pdf\Parser\Process\Xref
      * @param array<array-key, mixed> $params      DecodeParms: a single dictionary applied to
      *                                             every filter, or one dictionary per filter.
      * @param int                     $filterCount Number of filters in the chain.
+     * @param int                     $limit       Decoded-size cap in bytes, 0 means unlimited.
      *
      * @return array<array-key, mixed> DecodeParms with the cap applied.
      */
-    private function capDecodeParms(array $params, int $filterCount): array
+    private function capDecodeParms(array $params, int $filterCount, int $limit): array
     {
-        if ($this->maxStreamSize <= 0) {
+        if ($limit <= 0) {
             return $params;
         }
 
-        $cap = ['MaxOutputSize' => $this->maxStreamSize];
+        $cap = ['MaxOutputSize' => $limit];
         // a non-empty list is the per-filter form: every position needs its own cap,
         // including the positions the document left out
         if ($params !== [] && \array_is_list($params)) {

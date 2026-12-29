@@ -116,8 +116,8 @@ class CurlMultiHandler
     private $_mh;
 
     /**
-     * @var int Depth of nested guarded native operations (execution and
-     *          handle removal, both of which can run user callbacks). A
+     * @var int Depth of nested guarded native operations (execution, handle
+     *          removal and closing, all of which can run user callbacks). A
      *          callback can re-enter tick(), and the nested frame must not
      *          clear the outer frame's guard; deferred work stays parked
      *          until the outermost frame unwinds.
@@ -329,11 +329,16 @@ class CurlMultiHandler
     public function __destruct()
     {
         if (isset($this->_mh)) {
+            // Closing performs the final progress update of every transfer
+            // still in flight, so it is guarded like native execution.
+            ++$this->multiExecDepth;
+
             try {
                 \curl_multi_close($this->_mh);
             } catch (\Throwable $e) {
                 // Destructors must not throw.
             } finally {
+                --$this->multiExecDepth;
                 unset($this->_mh);
             }
         }
@@ -341,6 +346,7 @@ class CurlMultiHandler
         // Nothing can drive these transfers once the multi handle is gone.
         $this->handles = [];
         $this->delays = [];
+        $this->deferredCancels = [];
         $this->deferredAdds = [];
         $this->activeProxyTunnelSignatures = [];
         $this->activeProxyTunnelHandles = [];
@@ -770,6 +776,7 @@ class CurlMultiHandler
             if (isset($this->_mh)) {
                 \curl_multi_close($this->_mh);
                 unset($this->_mh);
+                $this->active = 0;
             }
             $this->proxyTunnelOwner = $signature;
 
@@ -823,13 +830,15 @@ class CurlMultiHandler
      * update that can run a user progress callback.
      *
      * @param resource|\CurlHandle $handle
+     *
+     * @return bool Whether libcurl detached the transfer
      */
-    private function removeHandleFromMulti($handle): void
+    private function removeHandleFromMulti($handle): bool
     {
         ++$this->multiExecDepth;
 
         try {
-            \curl_multi_remove_handle($this->_mh, $handle);
+            return \CURLM_OK === \curl_multi_remove_handle($this->_mh, $handle);
         } finally {
             --$this->multiExecDepth;
             $this->finishDeferredWork();
@@ -1095,7 +1104,7 @@ class CurlMultiHandler
         while ($this->handles || !$queue->isEmpty()) {
             // If there are no transfers, then sleep for the next delay,
             // unless ready queue work could change what is pending.
-            if (!$this->active && $this->delays && $queue->isEmpty()) {
+            if ($this->hasOnlyDelayedTransfers() && $queue->isEmpty()) {
                 \usleep($this->timeToNext());
             }
             $this->tick();
@@ -1119,9 +1128,9 @@ class CurlMultiHandler
         $queue = P\Utils::queue();
 
         while ($this->hasRequest($id, $waitToken)) {
-            // If the transfer is delayed, then sleep until it is due, unless
-            // ready queue work could cancel or replace it first.
-            if (!$this->active && isset($this->delays[$id]) && $queue->isEmpty()) {
+            // If every transfer is delayed, then sleep until the next is due,
+            // unless ready queue work could cancel or replace the target first.
+            if ($this->hasOnlyDelayedTransfers() && $queue->isEmpty()) {
                 \usleep($this->timeToNext());
             }
             $this->tickFor($id, $waitToken);
@@ -1344,11 +1353,12 @@ class CurlMultiHandler
     private function cleanupCancelledHandle(EasyHandle $easy, bool $attached): void
     {
         $handle = $easy->handle;
+        $detached = true;
         $failure = null;
 
         if ($attached) {
             try {
-                $this->removeHandleFromMulti($handle);
+                $detached = $this->removeHandleFromMulti($handle);
             } catch (\Throwable $e) {
                 // The native detach completes even when its final progress
                 // callback throws; finish this entry before rethrowing.
@@ -1356,7 +1366,24 @@ class CurlMultiHandler
             }
         }
 
+        // Nothing else will report what a callback of this transfer threw.
+        $failure = $failure ?? $easy->callbackException;
+
         $this->unmarkProxyTunnelActive($easy);
+
+        if ($detached) {
+            // The callbacks capture the easy handle, which holds this
+            // handle, so the request would live until garbage collection.
+            // libcurl may still run a handle it would not detach.
+            \curl_setopt($handle, \CURLOPT_HEADERFUNCTION, null);
+            \curl_setopt($handle, \CURLOPT_READFUNCTION, null);
+            \curl_setopt($handle, \CURLOPT_WRITEFUNCTION, null);
+            \curl_setopt($handle, \CURLOPT_PROGRESSFUNCTION, null);
+
+            if (\defined('CURLOPT_PREREQFUNCTION')) {
+                \curl_setopt($handle, (int) \constant('CURLOPT_PREREQFUNCTION'), null);
+            }
+        }
 
         if (PHP_VERSION_ID < 80000) {
             try {
@@ -1427,6 +1454,14 @@ class CurlMultiHandler
         } finally {
             --$this->messageProcessingDepth;
         }
+    }
+
+    /**
+     * The last cURL count can include pushes and miss newly attached transfers.
+     */
+    private function hasOnlyDelayedTransfers(): bool
+    {
+        return !$this->active && $this->delays !== [] && \count($this->delays) === \count($this->handles);
     }
 
     /**
