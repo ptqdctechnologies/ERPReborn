@@ -230,28 +230,31 @@
                                                         <td>850,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            850,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                850,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 72.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 612,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 559,980,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 503,982,000.00 <!-- HERE -->
                                                             </span>
@@ -285,28 +288,31 @@
                                                         <td>11,056,882,563.86</td>
                                                         <td>1,380,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            12,436,882,563.86
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                12,436,882,563.86
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 78.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 9,700,768,399.81 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 9,250,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 8,325,000,000.00 <!-- HERE -->
                                                             </span>
@@ -340,28 +346,31 @@
                                                         <td>420,000,000.00</td>
                                                         <td>35,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            455,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                455,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 60.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 273,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 250,068,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 225,061,200.00 <!-- HERE -->
                                                             </span>
@@ -395,28 +404,31 @@
                                                         <td>640,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            640,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                640,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 85.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 544,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 516,800,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 465,120,000.00 <!-- HERE -->
                                                             </span>
@@ -450,28 +462,31 @@
                                                         <td>375,000,000.00</td>
                                                         <td>25,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            400,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                400,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 50.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 200,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 180,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 162,000,000.00 <!-- HERE -->
                                                             </span>
@@ -505,28 +520,31 @@
                                                         <td>180,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            180,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                180,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 70.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 126,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 113,400,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 102,060,000.00 <!-- HERE -->
                                                             </span>
@@ -560,28 +578,31 @@
                                                         <td>96,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            96,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                96,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 75.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 72,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 64,800,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 58,320,000.00 <!-- HERE -->
                                                             </span>
@@ -650,28 +671,31 @@
                                                         <td>2,437,654,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            2,437,654,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                2,437,654,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 79.03 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,926,477,956.20 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,926,477,956.20 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,830,154,058.39 <!-- HERE -->
                                                             </span>
@@ -705,28 +729,31 @@
                                                         <td>1,825,200,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,825,200,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,825,200,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 80.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,460,160,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,387,152,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,248,436,800.00 <!-- HERE -->
                                                             </span>
@@ -760,28 +787,31 @@
                                                         <td>942,500,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            942,500,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                942,500,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 65.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 612,625,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 551,362,500.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 496,226,250.00 <!-- HERE -->
                                                             </span>
@@ -815,28 +845,31 @@
                                                         <td>1,667,376,000.00</td>
                                                         <td>120,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,787,376,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,787,376,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 55.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 983,056,800.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 884,751,120.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 796,276,008.00 <!-- HERE -->
                                                             </span>
@@ -870,28 +903,31 @@
                                                         <td>156,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            156,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                156,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 100.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 156,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 156,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 148,200,000.00 <!-- HERE -->
                                                             </span>
@@ -960,28 +996,31 @@
                                                         <td>1,890,000,000.00</td>
                                                         <td>85,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,975,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,975,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 73.19 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,445,500,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,342,950,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td rowspan="4" style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 1,229,655,000.00 <!-- HERE -->
                                                             </span>
@@ -1015,7 +1054,10 @@
                                                         <td>420,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            420,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                420,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td>344,400,000.00</td>
                                                         <td>0.00</td>
@@ -1046,7 +1088,10 @@
                                                         <td>1,260,000,000.00</td>
                                                         <td>85,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,345,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,345,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td>1,033,200,000.00</td>
                                                         <td>69,700,000.00</td>
@@ -1077,7 +1122,10 @@
                                                         <td>210,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            210,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                210,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td>172,200,000.00</td>
                                                         <td>0.00</td>
@@ -1108,28 +1156,31 @@
                                                         <td>1,540,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,540,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,540,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 60.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 924,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 831,600,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 748,440,000.00 <!-- HERE -->
                                                             </span>
@@ -1163,28 +1214,31 @@
                                                         <td>1,120,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            1,120,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                1,120,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 35.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 392,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 352,800,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 317,520,000.00 <!-- HERE -->
                                                             </span>
@@ -1218,28 +1272,31 @@
                                                         <td>350,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            350,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                350,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 0.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 0.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 0.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 0.00 <!-- HERE -->
                                                             </span>
@@ -1308,28 +1365,31 @@
                                                         <td>480,000,000.00</td>
                                                         <td>60,000,000.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            540,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                540,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 60.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 324,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 291,600,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 262,440,000.00 <!-- HERE -->
                                                             </span>
@@ -1363,28 +1423,31 @@
                                                         <td>300,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            300,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                300,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 75.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 225,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 202,500,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 182,250,000.00 <!-- HERE -->
                                                             </span>
@@ -1418,28 +1481,31 @@
                                                         <td>72,000,000.00</td>
                                                         <td>0.00</td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            72,000,000.00
+                                                            <span data-toggle="modal" data-target="#revised_summary_modal"
+                                                                style="cursor: pointer;">
+                                                                72,000,000.00
+                                                            </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 50.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 36,000,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 32,400,000.00 <!-- HERE -->
                                                             </span>
                                                         </td>
                                                         <td style="text-decoration: underline; color: blue;">
-                                                            <span data-toggle="modal" data-target="#budget_summary_modal"
+                                                            <span data-toggle="modal" data-target="#progress_summary_modal"
                                                                 style="cursor: pointer;">
                                                                 29,160,000.00 <!-- HERE -->
                                                             </span>
@@ -1503,74 +1569,97 @@
         </section>
     </div>
 
-    <div class="modal fade" id="budget_summary_modal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="progress_summary_modal" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-lg" role="document"
             style="min-height: calc(100vh - 3.5rem); display: flex; align-items: center;">
             <div class="modal-content">
                 <div class="modal-header">
                     <h3 style="margin: 0px;font-weight:bold;">
-                        <!-- Are you sure you want to save this data? -->
+                        % Complete – Progress per Sub Budget
                     </h3>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="wrapper-budget card-body table-responsive p-0" style="max-height:200px;">
-                        <table class="table table-head-fixed text-nowrap table-sm" id="budget_summary_table"
+                    <h4 class="text-bold">2001 Tower T1 – T7</h4>
+                    <div class="wrapper-budget card-body table-responsive p-0">
+                        <table class="table table-head-fixed text-nowrap" id="budget_summary_table"
                             style="border: 1px solid #dee2e6;">
                             <thead>
                                 <tr>
-                                    <th>Product ID</th>
-                                    <th>Qty</th>
-                                    <th>Cost</th>
-                                    <th>UOM</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Document Number</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Date</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">% Complete</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>
-                                        2001257 - 1.0 Jasa Pemasangan Conductors, including All Joint and Jumper Connections
+                                        PRG/QDC/2026/12/0013
                                     </td>
                                     <td>
-                                        3
+                                        19 Dec 2026
                                     </td>
                                     <td>
-                                        50,000,000.00
-                                    </td>
-                                    <td>
-                                        Is
+                                        15.04
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
-                                        Box Panel ACPDB
+                                        PRG/QDC/2026/12/0022
                                     </td>
                                     <td>
-                                        5
+                                        20 Dec 2026
                                     </td>
                                     <td>
-                                        30,000,000.00
-                                    </td>
-                                    <td>
-                                        Ea
+                                        30.31
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
-                                        Heat Detector
+                                        PRG/QDC/2026/12/0031
                                     </td>
                                     <td>
-                                        1
+                                        21 Dec 2026
                                     </td>
                                     <td>
-                                        5,000,000.00
+                                        49.45
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        PRG/QDC/2026/12/0054
                                     </td>
                                     <td>
-                                        Ea
+                                        23 Dec 2026
+                                    </td>
+                                    <td>
+                                        68.05
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        PRG/QDC/2026/12/0070
+                                    </td>
+                                    <td>
+                                        24 Dec 2026
+                                    </td>
+                                    <td>
+                                        79.03
                                     </td>
                                 </tr>
                             </tbody>
+                            <tfoot>
+                                <tr style="background-color: #FDF3C4;">
+                                    <th colspan="2">
+                                        Total
+                                    </th>
+                                    <th>
+                                        79.03
+                                    </th>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                     <!-- <div class="card-body">
@@ -1581,20 +1670,111 @@
                         </div>
                     </div> -->
                 </div>
-                <!-- <div class="modal-footer">
+                <div class="modal-footer">
                     <button type="button" id="cancel_summary" class="btn btn-default btn-sm" data-dismiss="modal"
                         aria-label="close_sumamry" style="background-color:#e9ecef;border:1px solid #ced4da;">
-                        <img src="{{ asset('AdminLTE-master/dist/img/cancel.png') }}" width="13" alt="cancel-summary"
-                            title="Cancel Summary" /> No, cancel
+                        Close
                     </button>
-                    <button type="button" id="submit_summary" class="btn btn-default btn-sm" data-dismiss="modal"
-                        onclick="commentWorkflow()"
-                        style="margin-right: 5px;background-color:#e9ecef;border:1px solid #ced4da;">
-                        <img src="{{ asset('AdminLTE-master/dist/img/save.png') }}" width="13" alt="submit-summary"
-                            title="Save Summary" />
-                        Yes, save it
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="revised_summary_modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document"
+            style="min-height: calc(100vh - 3.5rem); display: flex; align-items: center;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 style="margin: 0px;font-weight:bold;">
+                        Revised CO – Customer Order & Variation
+                    </h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
                     </button>
-                </div> -->
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-bold">2004 - Insulator & Fitting · W-05 - Stringing · 1004135 - Tension set quadruple string</h4>
+                    <div class="wrapper-budget card-body table-responsive p-0">
+                        <table class="table table-head-fixed text-nowrap" id="budget_summary_table"
+                            style="border: 1px solid #dee2e6;">
+                            <thead>
+                                <tr>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Document Number</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Date</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Notes</th>
+                                    <th style="background-color: #4B586A; color: #fff; padding: .70rem;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        CBQ/QDC/2026/12/0001
+                                    </td>
+                                    <td>
+                                        18 Dec 2026
+                                    </td>
+                                    <td>
+                                        Order awal – Tension set quadruple string
+                                    </td>
+                                    <td>
+                                        1,667,376,000.00
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        MDF/QDC/2026/12/0004
+                                    </td>
+                                    <td>
+                                        21 Dec 2026
+                                    </td>
+                                    <td>
+                                        Tambahan lingkup pekerjaan
+                                    </td>
+                                    <td>
+                                        70,300,000.00
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        MDF/QDC/2026/12/0010
+                                    </td>
+                                    <td>
+                                        22 Dec 2026
+                                    </td>
+                                    <td>
+                                        Tambahan lingkup pekerjaan
+                                    </td>
+                                    <td>
+                                        49,700,000.00
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background-color: #FDF3C4;">
+                                    <th colspan="3">
+                                        Total
+                                    </th>
+                                    <th>
+                                        1,787,376,000.00
+                                    </th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <!-- <div class="card-body">
+                        <div class="row">
+                            <div class="col text-right p-0" style="font-size: 0.77rem; color: #212529; font-weight: 600;">
+                                Total : <span id="budget_summary_total_table">0.00</span>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancel_summary" class="btn btn-default btn-sm" data-dismiss="modal"
+                        aria-label="close_sumamry" style="background-color:#e9ecef;border:1px solid #ced4da;">
+                        Close
+                    </button>
+                </div>
             </div>
         </div>
     </div>
