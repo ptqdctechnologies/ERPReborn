@@ -49,12 +49,28 @@ use Com\Tecnick\Pdf\Parser\Exception as PPException;
 abstract class XrefStream extends \Com\Tecnick\Pdf\Parser\Process\RawObject
 {
     /**
+     * Maximum number of cross-reference stream rows in a document, equal to the maximum
+     * number of indirect objects (PDF 32000-1 Annex C).
+     */
+    protected const int MAX_XREF_ROWS = 8_388_607;
+
+    /**
+     * Maximum width in bytes of a cross-reference stream field, equal to the size of an integer.
+     */
+    protected const int MAX_XREF_FIELD_WIDTH = 8;
+
+    /**
      * Object numbers already decided by a newer section of the /Prev chain,
      * used as a set keyed by object number.
      *
      * @var array<int, bool>
      */
     protected array $xrefdone = [];
+
+    /**
+     * Number of cross-reference stream rows declared by the sections processed so far.
+     */
+    protected int $xrefrows = 0;
 
     /**
      * Return the integer value of a raw token value, or 0 when it is not a string.
@@ -95,35 +111,6 @@ abstract class XrefStream extends \Com\Tecnick\Pdf\Parser\Process\RawObject
     protected function freeXrefEntry(int $objNum): void
     {
         $this->xrefdone[$objNum] = true;
-    }
-
-    /**
-     * Process object indexes using explicit object numbers.
-     *
-     * @param XrefData                    $xref       XREF data.
-     * @param array<int, int>             $objNumbers Object number of each row.
-     * @param array<int, array<int, int>> $sdata      Decoded entry values.
-     *
-     * @throws \Com\Tecnick\Pdf\Parser\Exception
-     */
-    protected function processObjIndexesMap(array &$xref, array $objNumbers, array $sdata): void
-    {
-        $objCount = \count($objNumbers);
-        $rowCount = \count($sdata);
-        if ($rowCount !== $objCount) {
-            throw new PPException(
-                'Invalid xref stream row count: expected ' . $objCount . ' rows from Index, got ' . $rowCount,
-            );
-        }
-
-        foreach ($objNumbers as $idx => $objNum) {
-            $row = $sdata[$idx] ?? null;
-            if (!\is_array($row)) {
-                throw new PPException('Invalid xref stream row at index ' . $idx);
-            }
-
-            $this->processSingleObjIndex($xref, $objNum, $row);
-        }
     }
 
     /**
@@ -300,32 +287,14 @@ abstract class XrefStream extends \Com\Tecnick\Pdf\Parser\Process\RawObject
                 throw new PPException('Invalid xref stream Index array: values must be non-negative');
             }
 
+            if ($count > static::MAX_XREF_ROWS || $startObj > (PHP_INT_MAX - $count)) {
+                throw new PPException('Invalid xref stream Index array: values out of range');
+            }
+
             $sections[] = [$startObj, $count];
         }
 
         return $sections;
-    }
-
-    /**
-     * Build the full object-number map for decoded xref stream rows.
-     *
-     * @param array<int, array{0:int, 1:int}> $indexSections Normalized Index sections.
-     *
-     * @return array<int, int> Object number of each row.
-     */
-    protected function buildXrefObjectNumbers(array $indexSections): array
-    {
-        $objNumbers = [];
-        foreach ($indexSections as $section) {
-            $startObj = $section[0];
-            $count = $section[1];
-            $limit = $startObj + $count;
-            for ($objNum = $startObj; $objNum < $limit; ++$objNum) {
-                $objNumbers[] = $objNum;
-            }
-        }
-
-        return $objNumbers;
     }
 
     /**

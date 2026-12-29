@@ -92,6 +92,7 @@ namespace Com\Tecnick\Pdf;
  *     lastseg?: int,
  *     lastbottom?: float,
  *     minheight?: float,
+ *     continued?: bool,
  *     bordext?: THTMLEdgeWidths,
  *     range?: THTMLCaptureRange
  * }
@@ -183,6 +184,7 @@ namespace Com\Tecnick\Pdf;
  *     frag?: bool,
  *     segindex?: int,
  *     segbuffers?: array<int, string>,
+ *     continued?: bool,
  *     bordext?: THTMLEdgeWidths,
  *     mark?: THTMLCaptureMark
  * }
@@ -342,6 +344,7 @@ namespace Com\Tecnick\Pdf;
  *     explicit: array<int, bool>,
  *     firstrow: array<int, bool>,
  *     weights: array<int, float>,
+ *     minwidths: array<int, float>,
  *     hasexplicit: bool,
  *     hascontent: bool
  * }
@@ -397,6 +400,7 @@ namespace Com\Tecnick\Pdf;
  *     'bcellctx': array<int, THTMLTableCellContext>,
  *     'blockbuf': array<int, THTMLBlockBuf>,
  *     'pageout'?: array<int, array{pid: int, out: string}>,
+ *     'breakafter'?: string,
  *     'linkstack': array<int, array{href: string, desc: string}>,
  *     'listack': array<int, array{
  *         originx: float,

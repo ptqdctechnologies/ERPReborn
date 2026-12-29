@@ -781,6 +781,7 @@ trait TagClose
                 'bstyles' => $cellctx['bstyles'],
                 'fillstyle' => $cellctx['fillstyle'],
                 'buffer' => $cellctx['buffer'],
+                'continued' => $cellctx['continued'] ?? false,
             ];
             if (isset($cellctx['radius'])) {
                 $table['rowspans'][\array_key_last($table['rowspans'])]['radius'] = $cellctx['radius'];
@@ -827,6 +828,8 @@ trait TagClose
             }
             $first = $table['frag']['segments'][0] ?? null;
             if ($first !== null) {
+                $lastrx = $table['frag']['segments'][$segindex]['rx'] ?? $first['rx'];
+                $hrc['cellctx']['regionoffset'] = ($hrc['cellctx']['regionoffset'] ?? 0.0) + $first['rx'] - $lastrx;
                 $this->setCurrentPage($first['pid']);
                 $this->page->selectRegion($first['region']);
             }
@@ -841,6 +844,7 @@ trait TagClose
                 'bstyles' => $cellctx['bstyles'],
                 'fillstyle' => $cellctx['fillstyle'],
                 'buffer' => $cellctx['buffer'],
+                'continued' => $cellctx['continued'] ?? false,
             ];
             if (isset($cellctx['radius'])) {
                 $table['cells'][\array_key_last($table['cells'])]['radius'] = $cellctx['radius'];
@@ -910,7 +914,7 @@ trait TagClose
         }
 
         if (($table['frag'] ?? null) !== null) {
-            return $this->closeHTMLFragmentedRow($hrc, $tableidx, $tpx, $tpy, $tpw);
+            return $this->closeHTMLFragmentedRow($hrc, $key, $tableidx, $tpx, $tpy, $tpw);
         }
 
         $rowheight = $this->getHTMLTableRowHeight($hrc, $key, $table);
@@ -982,27 +986,38 @@ trait TagClose
 
         // Enforce explicit table height by expanding the final row when needed.
         // This gives vertical-align (e.g. middle/bottom) usable free space.
-        $tableDomKey = $table['domkey'];
-        $tableMinHeight = $table['minheight'];
-        if ($tableMinHeight > 0.0 && isset($hrc['dom'][$tableDomKey])) {
-            $rowOpenKey = $hrc['dom'][$key]['parent'] ?? null;
-            if (\is_int($rowOpenKey) && $rowOpenKey > 0) {
-                $trids = $this->getHTMLDOMNode($hrc['dom'], $tableDomKey)['trids'] ?? [];
-                if ($trids !== []) {
-                    $lastTrKey = \array_pop($trids);
-                    if ($lastTrKey === $rowOpenKey) {
-                        $currentHeight =
-                            $table['rowtop'] + $rowheight + $table['cellspacingv'] + ($table['frame']['B'] ?? 0.0)
-                            - $table['originy'];
-                        if ($currentHeight < $tableMinHeight) {
-                            $rowheight += $tableMinHeight - $currentHeight;
-                        }
-                    }
-                }
+        $tableMinHeight = $this->getHTMLTableLastRowMinHeight($hrc, $key, $table);
+        if ($tableMinHeight > 0.0) {
+            $currentHeight =
+                $table['rowtop'] + $rowheight + $table['cellspacingv'] + ($table['frame']['B'] ?? 0.0)
+                - $table['originy'];
+            if ($currentHeight < $tableMinHeight) {
+                $rowheight += $tableMinHeight - $currentHeight;
             }
         }
 
         return $rowheight;
+    }
+
+    /**
+     * Returns the explicit height of the table when the closed row is its last one;
+     * 0 otherwise.
+     *
+     * @param THTMLRenderContext $hrc HTML render context.
+     * @param int $key DOM index of the closing TR tag.
+     * @param THTMLTableState $table Active table state.
+     */
+    protected function getHTMLTableLastRowMinHeight(array &$hrc, int $key, array $table): float
+    {
+        $tablekey = $table['domkey'];
+        $rowkey = $hrc['dom'][$key]['parent'] ?? 0;
+        if ($table['minheight'] <= 0.0 || $rowkey <= 0 || !isset($hrc['dom'][$tablekey])) {
+            return 0.0;
+        }
+
+        $trids = $this->getHTMLDOMNode($hrc['dom'], $tablekey)['trids'] ?? [];
+
+        return $trids !== [] && \array_pop($trids) === $rowkey ? $table['minheight'] : 0.0;
     }
 
     /**
@@ -1019,7 +1034,15 @@ trait TagClose
         $out = '';
         if ($table['cells'] !== []) {
             foreach ($table['cells'] as $cell) {
-                $radii = $this->getHTMLSlicedRadii($cell['radius'] ?? null, $cell['cellw'], $rowheight, false, false);
+                $continued = $cell['continued'] ?? false;
+                $radii = $this->getHTMLSlicedRadii(
+                    $cell['radius'] ?? null,
+                    $cell['cellw'],
+                    $rowheight,
+                    $continued,
+                    false,
+                );
+                $bstyles = $this->sliceHTMLCellBorderStyles($cell['bstyles'], $continued, false);
                 $out .= $this->renderHTMLTableCell(
                     $cell['cellx'],
                     $table['rowtop'],
@@ -1041,11 +1064,11 @@ trait TagClose
                         $table['rowtop'],
                         $cell['cellw'],
                         $rowheight,
-                        $cell['bstyles'],
+                        $bstyles,
                         $radii,
                         $cell['bordext'] ?? [],
                     ),
-                    $cell['bstyles'],
+                    $bstyles,
                 );
                 $table['borderbuf'] = $borderbuf;
             }
