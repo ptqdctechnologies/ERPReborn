@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.2",
         "dragonmantank/cron-expression": "^3.0",
+        "egulias/email-validator": "^4.0",
         "elibyy/tcpdf-laravel": "^11.0",
         "fakerphp/faker": "^1.21",
         "guzzlehttp/guzzle": "^7.0.1",
