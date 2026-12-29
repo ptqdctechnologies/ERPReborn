@@ -66,7 +66,7 @@ $varUserSession =
     \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System();
 
 $varAPIWebToken =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoid2lzbnUudHJlbmdnb25vIiwiaWF0IjoxNzk4MDgxMTc3fQ.MzIzOTQ0NjExNjlhYjM2MGE0NjA2ZWRjMWEyOGFjYmE5ZjAwYmU4MGZhMTkwNjA2MjNiODJkOGFjMmY0ODgzZQ';
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoid2lzbnUudHJlbmdnb25vIiwiaWF0IjoxNzk4NTIwOTc0fQ.OThiZTg4ZjJkNTgwYjJmM2U3NGI3M2RhZjUyMmE5MTZhYjBhNzVjYThmMmZkYTFkMWE1ZTRkYzIzZmFkZjU3YQ';
 
 \App\Helpers\ZhtHelper\System\FrontEnd\Helper_LaravelRoute::setDynamicRoute_Examples_APICall(
     \App\Helpers\ZhtHelper\System\Helper_Environment::getUserSessionID_System(),
