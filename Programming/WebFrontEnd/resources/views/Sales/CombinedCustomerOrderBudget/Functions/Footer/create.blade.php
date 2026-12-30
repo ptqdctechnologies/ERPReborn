@@ -247,25 +247,13 @@
                         </div>
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
+                        <input type="text" class="form-control number-without-negative" />
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
+                        <input type="text" class="form-control number-without-negative" />
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
-                    </td>
-                    <td>
-                        <div class="input-group">
-                            <div class="input-group-append">
-                                <span class="input-group-text form-control" style="cursor:pointer;">
-                                    <a href="javascript:;" data-toggle="modal" data-target="#mySites" onclick="pickSubBudget(${index})" style="color: #000;">
-                                        <i class="fas fa-gift"></i>
-                                    </a>
-                                </span>
-                            </div>
-                            <input type="text" class="form-control" />
-                        </div>
+                        <input type="text" class="form-control number-without-negative" readonly />
                     </td>
                     <td>
                         <div class="input-group">
@@ -280,13 +268,25 @@
                         </div>
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
+                        <div class="input-group">
+                            <div class="input-group-append">
+                                <span class="input-group-text form-control" style="cursor:pointer;">
+                                    <a href="javascript:;" data-toggle="modal" data-target="#mySites" onclick="pickSubBudget(${index})" style="color: #000;">
+                                        <i class="fas fa-gift"></i>
+                                    </a>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" />
+                        </div>
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
+                        <input type="text" class="form-control number-without-negative" />
                     </td>
                     <td>
-                        <input type="text" class="form-control" />
+                        <input type="text" class="form-control number-without-negative" />
+                    </td>
+                    <td>
+                        <input type="text" class="form-control number-without-negative" readonly />
                     </td>
                     <td>
                         <div class="input-group">
