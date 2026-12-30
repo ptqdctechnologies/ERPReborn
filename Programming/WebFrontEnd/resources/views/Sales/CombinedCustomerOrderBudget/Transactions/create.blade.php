@@ -4,8 +4,8 @@
     @include('Partials.sidebar')
     @include('getFunction.getBudgetCode')
     @include('getFunction.getSites')
-    @include('getFunction.getProductss')
     @include('getFunction.getWorks')
+    @include('getFunction.getProductss')
     @include('getFunction.getCurrencies')
 
     <div class="content-wrapper">
@@ -54,7 +54,7 @@
                             </div>
                         </div>
 
-                        <!-- ADVANCE ATTACHMENT -->
+                        <!-- ATTACHMENT -->
                         <div class="tab-content px-3 pb-2" id="nav-tabContent">
                             <div class="row">
                                 <div class="col-12">
@@ -95,7 +95,7 @@
                             </div>
                         </div>
 
-                        <!-- IMPORT FROM EXCEL -->
+                        <!-- DETAIL -->
                         <div class="tab-content px-3 pb-2" id="nav-tabContent">
                             <div class="row">
                                 <div class="col-12">
@@ -121,7 +121,7 @@
                         </div>
 
                         <!-- TIMELINE -->
-                        <div class="tab-content px-3 pb-2" id="nav-tabContent">
+                        <div class="tab-content px-3 pb-2" id="nav-tabContent" data-type="container_timeline" style="display: none;">
                             <div class="row">
                                 <div class="col-12">
                                     <div class="card">
