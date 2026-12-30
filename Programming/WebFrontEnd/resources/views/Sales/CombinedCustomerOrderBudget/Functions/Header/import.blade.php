@@ -115,58 +115,59 @@
     <div class="col-12 p-0" id="container_table_customer_order_budget" style="display: none;">
       <div class="row">
         <div class="card-body table-responsive p-0" style="height: 230px; border: 1px solid #e9ecef;">
-          <table class="table table-head-fixed text-nowrap table-sm" id="table_customer_order_budget">
+          <table class="table table-head-fixed" id="table_customer_order_budget">
             <thead>
               <tr>
-                <th rowspan="2" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;width: 70px;">
+                <th rowspan="2" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;vertical-align:middle;width: 70px;">
                   Action
                 </th>
+                <th rowspan="2" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;vertical-align:middle;">
+                  Sub Budget
+                </th>
+                <th rowspan="2" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;vertical-align:middle;">
+                  Work ID
+                </th>
+                <th colspan="5" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;vertical-align:middle;">
+                  Customer Order
+                </th>
+                <th colspan="5" style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;border-left:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;vertical-align:middle;">
+                  Budget
+                </th>
               </tr>
-              <tr>
+              <tr style="position: sticky; top: 32px; z-index: 10;">
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Sub Budget
+                  Product ID
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Work ID
+                  Qty
+                </th>
+                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
+                  Price
+                </th>
+                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
+                  Total
+                </th>
+                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
+                  Currency
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
                   Product ID
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Qty CO
+                  Qty
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Price CO
+                  Price
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Total CO
+                  Total
                 </th>
                 <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Currency CO
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Sub Budget
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Work ID
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Product ID
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Qty Budget
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Price Budget
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Total Budget
-                </th>
-                <th style="padding-top: 10px;padding-bottom: 10px;border-right:1px solid #e9ecef;text-align: center;background-color: #4B586A;color: #fff;">
-                  Currency Budget
+                  Currency
                 </th>
               </tr>
             </thead>
+            <tbody id="table_tbody_customer_order_budget"></tbody>
           </table>
         </div>
       </div>
