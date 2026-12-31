@@ -7,6 +7,7 @@
     @include('getFunction.getWorks')
     @include('getFunction.getProductss')
     @include('getFunction.getCurrencies')
+    @include('Sales.CombinedCustomerOrderBudget.Functions.PopUp.summary')
 
     <div class="content-wrapper">
         <section class="content">
@@ -27,6 +28,7 @@
 
                     <input type="hidden" id="workflow_path_id" name="workflow_path_id" />
                     <input type="hidden" id="workflow_comment" name="workflow_comment" />
+                    <input type="hidden" id="data_store" name="data_store" />
 
                     <div class="card">
                         <!-- HEADER -->

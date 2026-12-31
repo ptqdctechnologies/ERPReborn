@@ -63,6 +63,27 @@ class CombinedCustomerOrderBudgetController extends Controller
 
     public function store(Request $request)
     {
+        try {
+            $response = $this->combinedCustomerOrderBudgetService->create($request);
+
+            if ($response['metadata']['HTTPStatusCode'] !== 200) {
+                throw new \Exception('Failed to fetch Create Combined Customer Order & Budget => ' . $response['data']['message']);
+            }
+
+            $workflowPathID = $request->input('workflow_path_id');
+            $workflowComment = $request->input('workflow_comment');
+
+            $compact = [
+                "documentNumber" => $response['data']['businessDocument']['documentNumber'],
+                "status" => $response['metadata']['HTTPStatusCode'],
+            ];
+
+            return response()->json($compact);
+        } catch (\Throwable $th) {
+            Log::error("Store Combined Customer Order & Budget Function Error: " . $th->getMessage());
+
+            return response()->json(["status" => 500]);
+        }
     }
 
     public function show($id)
