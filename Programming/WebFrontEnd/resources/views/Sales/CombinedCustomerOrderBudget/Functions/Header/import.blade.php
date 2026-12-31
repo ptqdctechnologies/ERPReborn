@@ -1,5 +1,5 @@
 <div class="card-body">
-  <div class="row py-3" style="gap: 1rem;">
+  <div class="row pt-3" style="gap: 1rem;">
     <!-- UPLOAD FILE -->
     <div class="col-md-12 col-lg-5">
       <div class="row">
@@ -172,6 +172,25 @@
             </thead>
             <tbody id="table_tbody_customer_order_budget"></tbody>
           </table>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="card-body">
+          <div class="row">
+            <div class="col">
+              <div class="row text-red" id="table_customer_order_budget_message" style="display: none;">
+                Please input at least one item.
+              </div>
+            </div>
+            <div class="col" style="margin-right: 20px; font-size: 0.77rem; color: #212529; font-weight: 600;">
+              <div class="col text-right" style="margin-bottom: 0.6rem;">
+                Total Customer Order: <span id="table_customer_order_total">0.00</span>
+              </div>
+              <div class="col text-right">
+                Total Budget: <span id="table_budget_total">0.00</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

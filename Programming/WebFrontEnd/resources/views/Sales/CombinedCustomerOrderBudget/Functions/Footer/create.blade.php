@@ -397,6 +397,48 @@
         return `Total Budget (${budgets.length}):<br>${lines.join('<br>')}`;
     }
 
+    function calculateCustomerOrderTotal() {
+        let total = 0;
+
+        dataExcel.forEach((row, coIndex) => {
+            // if (!hasExcelValue(row.productCOId)) return;
+
+            const totalEl = document.getElementById(`co_total_${coIndex}`);
+            const value = totalEl ? toNumberOrNull(totalEl.value) : null;
+            if (value !== null) {
+                total += value;
+            }
+        });
+
+        const footerTotalEl = document.getElementById('table_customer_order_total');
+        if (footerTotalEl) {
+            footerTotalEl.textContent = Utils.formatCurrency(Number(total.toFixed(2)));
+        }
+    }
+
+    function calculateBudgetTotal() {
+        let total = 0;
+
+        dataExcel.forEach((row, coIndex) => {
+            if (!Array.isArray(row.budgets)) return;
+
+            row.budgets.forEach((budget, budgetIndex) => {
+                if (!hasExcelValue(budget.productBudgetId)) return;
+
+                const totalEl = document.getElementById(`budget_total_${coIndex}_${budgetIndex}`);
+                const value = totalEl ? toNumberOrNull(totalEl.value) : null;
+                if (value !== null) {
+                    total += value;
+                }
+            });
+        });
+
+        const footerTotalEl = document.getElementById('table_budget_total');
+        if (footerTotalEl) {
+            footerTotalEl.textContent = Utils.formatCurrency(Number(total.toFixed(2)));
+        }
+    }
+
     function updateCONumber(coIndex, field, rawValue, inputEl) {
         const row = dataExcel[coIndex];
         if (!row) return;
@@ -416,6 +458,8 @@
         if (inputEl && parsed !== null) {
             inputEl.value = Utils.formatCurrency(parsed);
         }
+
+        calculateCustomerOrderTotal();
     }
 
     function previewCONumber(coIndex, field, rawValue) {
@@ -431,6 +475,8 @@
         if (totalEl) {
             totalEl.value = formatDisplayNumber(row.totalCO);
         }
+
+        calculateCustomerOrderTotal();
     }
 
     function updateBudgetNumber(coIndex, budgetIndex, field, rawValue, inputEl) {
@@ -457,6 +503,8 @@
         if (inputEl && parsed !== null) {
             inputEl.value = Utils.formatCurrency(parsed);
         }
+
+        calculateBudgetTotal();
     }
 
     function previewBudgetNumber(coIndex, budgetIndex, field, rawValue) {
@@ -477,6 +525,8 @@
         if (summaryEl) {
             summaryEl.innerHTML = buildBudgetSummaryHtml(dataExcel[coIndex].budgets);
         }
+
+        calculateBudgetTotal();
     }
 
     function renderTable() {
@@ -700,6 +750,9 @@
             </td>
         `;
         tbody.appendChild(addRowTr);
+
+        calculateCustomerOrderTotal();
+        calculateBudgetTotal();
     }
 
     function getCustomSites(Project_RefID) {
@@ -1303,6 +1356,8 @@
                     .val(label)
                     .attr('title', label)
                     .css({ 'background-color': '#e9ecef', 'border-color': '#ced4da' });
+
+                calculateBudgetTotal();
             } else {
                 const row = dataExcel[coIndex];
                 row.productCOId = dataRow.sys_ID;
@@ -1315,6 +1370,8 @@
                     .val(label)
                     .attr('title', label)
                     .css({ 'background-color': '#e9ecef', 'border-color': '#ced4da' });
+
+                calculateCustomerOrderTotal();
             }
 
             indexProduct = null;
