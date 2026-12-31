@@ -1586,7 +1586,7 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varUserSession,
                         \App\Helpers\ZhtHelper\Database\Helper_PostgreSQL::getBuildStringLiteral_StoredProcedure(
                             $varUserSession,
-                            'SchData-OLTP-Accounting.Func_GetReport_DocForm_JournalSummary2',
+                            'SchData-OLTP-Accounting.Func_GetReport_DocForm_JournalSummary',
                             [
                                 [$varCombinedBudgetCode, 'varchar' ],
                                 [$varBank_RefID, 'bigint' ],
@@ -1597,8 +1597,6 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                             ]
                             )
                         );
-                // dd($varReturn);
-
                 // Description: Generate API.
                 $resultArray = $varReturn['data'];
                 $varReturn['data'] = [];
@@ -1606,10 +1604,8 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                 $businessDocumentVersion_RefID = 0;
                 $chartOfAccountCode = '';
                 foreach ($resultArray as $value) {
-                    // dd($value["BusinessDocumentVersion_RefID"]);
                     if ($businessDocumentVersion_RefID != $value["BusinessDocumentVersion_RefID"]) {                        
                         $varReturn['data'][$idxArray]['journalNumber'] = $value["JournalNumber"];
-                        // dd($varReturn['data'][$idxArray]['journalNumber']);
                         $varReturn['data'][$idxArray]['journalDate'] = $value["JournalDate"];
                         $varReturn['data'][$idxArray]['chartOfAccountCode'] = $value["ChartOfAccountCode"];
                         $varReturn['data'][$idxArray]['chartOfAccountName'] = $value["ChartOfAccountName"];
@@ -1620,11 +1616,8 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $varReturn['data'][$idxArray]['totalRecords'] = $value["TotalRecords"];
                         $businessDocumentVersion_RefID = $value["BusinessDocumentVersion_RefID"];
                         $chartOfAccountCode = $value["ChartOfAccountCode"];
-                        // $idxArray++;
                     } elseif ($businessDocumentVersion_RefID == $value["BusinessDocumentVersion_RefID"] && $chartOfAccountCode == $value["ChartOfAccountCode"]) {
-                        // dd($varReturn['data'][$idxArray]['journalNumber']);
-			    $varReturn['data'][$idxArray]['totalDebit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000001 ? number_format($value["TotalDebit"], 2, '.', '') : "0.00";
-			    // dd($varReturn['data'][$idxArray]['totalDebit']);
+			    		$varReturn['data'][$idxArray]['totalDebit'] = $value["AccountingEntryRecordType_RefID"] == 214000000000001 ? number_format($value["TotalDebit"], 2, '.', '') : "0.00";
                         $idxArray++;
                     } elseif ($businessDocumentVersion_RefID == $value["BusinessDocumentVersion_RefID"] && $chartOfAccountCode != $value["ChartOfAccountCode"]) {
                         $varReturn['data'][$idxArray]['journalNumber'] = $value["JournalNumber"];
@@ -1639,9 +1632,7 @@ namespace App\Models\Database\SchData_OLTP_Accounting {
                         $businessDocumentVersion_RefID = $value["BusinessDocumentVersion_RefID"];
                         $chartOfAccountCode = $value["ChartOfAccountCode"];
                     }
-		}
-
-	            // $varReturn['totalRecords'] = $varReturn['data'][0]['TotalRecords'];
+				}
                 $varReturn['totalRecords'] = $varReturn['data'][0]['totalRecords'];
                 $varReturn['rowCount'] = $idxArray;
                 return $varReturn;
